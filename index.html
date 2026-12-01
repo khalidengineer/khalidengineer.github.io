@@ -1270,6 +1270,19 @@
       will-change: transform, opacity;
     }
 
+    .reveal-word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+
+    .reveal-word-inner {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+
     .vel-skew {
       will-change: transform;
     }
@@ -2902,29 +2915,6 @@
     </div>
   </div>
 
-  <!-- Live Status Widget (Bottom Right, Collapsible, Decorative Demo) -->
-  <aside class="status-widget" id="status-widget" aria-label="Simulated live infrastructure telemetry">
-    <div class="status-widget-head">
-      <div class="status-pill">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span data-i18n="statusOnline">ALL SYSTEMS ONLINE</span>
-      </div>
-      <button type="button" class="status-toggle-btn" id="status-toggle-btn" aria-expanded="true" aria-label="Collapse status widget">−</button>
-    </div>
-    <div class="status-widget-body">
-      <div class="status-row">
-        <span>UPTIME</span>
-        <strong id="status-uptime">142d 07h 31m 09s</strong>
-      </div>
-      <div class="status-row">
-        <span>SLA / LATENCY</span>
-        <strong id="status-latency">99.9% • 11ms</strong>
-      </div>
-      <canvas id="status-sparkline" width="220" height="28" aria-hidden="true"></canvas>
-      <div class="status-demo-tag" data-i18n="demoLabel">DEMO TELEMETRY • SAMPLE DATA</div>
-    </div>
-  </aside>
-
   <!-- Custom Cursor, Particle Trail, Spotlight & Follow Preview -->
   <canvas id="mouse-particles" aria-hidden="true"></canvas>
   <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
@@ -3370,7 +3360,7 @@
       sound: true,
       cursor: true,
       palette: true,
-      statusWidget: true,
+      statusWidget: false,
       preloader: true,
       shaders: true
     };
@@ -4265,7 +4255,10 @@
       decorateContactHeadline();
 
       if (window.ScrollTrigger) {
-        setTimeout(() => window.ScrollTrigger.refresh(), 80);
+        setTimeout(() => {
+          if (typeof window.__refreshHeadingReveals === 'function') window.__refreshHeadingReveals();
+          window.ScrollTrigger.refresh();
+        }, animate ? 680 : 80);
       }
     }
 
@@ -4714,29 +4707,30 @@
        MODULE: cursor (Dot + Ring + Particle Trail + Spotlight + Follow Image + 3D Tilt)
     ========================================================================= */
     function initCursor() {
+      if (!FEATURES.cursor || liteMode.active || !window.gsap) return;
       const isFine = window.matchMedia('(pointer: fine)').matches;
-      if (!FEATURES.cursor || !isFine || liteMode.active || !window.gsap) return;
-      document.body.classList.add('has-custom-cursor');
+      if (isFine) document.body.classList.add('has-custom-cursor');
 
-      const dot = document.getElementById('cursor-dot');
-      const ring = document.getElementById('cursor-ring');
+      const dot = isFine ? document.getElementById('cursor-dot') : null;
+      const ring = isFine ? document.getElementById('cursor-ring') : null;
       const spotlight = document.getElementById('cursor-spotlight');
-      const followBox = document.getElementById('mouse-follow-img');
-      const followImg = document.getElementById('mouse-follow-el');
-      const followCap = document.getElementById('mouse-follow-cap');
+      const followBox = isFine ? document.getElementById('mouse-follow-img') : null;
+      const followImg = isFine ? document.getElementById('mouse-follow-el') : null;
+      const followCap = isFine ? document.getElementById('mouse-follow-cap') : null;
 
-      const xDot = window.gsap.quickTo(dot, 'x', { duration: 0.08, ease: 'power3.out' });
-      const yDot = window.gsap.quickTo(dot, 'y', { duration: 0.08, ease: 'power3.out' });
-      const xRing = window.gsap.quickTo(ring, 'x', { duration: 0.28, ease: 'power3.out' });
-      const yRing = window.gsap.quickTo(ring, 'y', { duration: 0.28, ease: 'power3.out' });
+      const xDot = dot ? window.gsap.quickTo(dot, 'x', { duration: 0.08, ease: 'power3.out' }) : null;
+      const yDot = dot ? window.gsap.quickTo(dot, 'y', { duration: 0.08, ease: 'power3.out' }) : null;
+      const xRing = ring ? window.gsap.quickTo(ring, 'x', { duration: 0.28, ease: 'power3.out' }) : null;
+      const yRing = ring ? window.gsap.quickTo(ring, 'y', { duration: 0.28, ease: 'power3.out' }) : null;
       const xFol = followBox ? window.gsap.quickTo(followBox, 'x', { duration: 0.32, ease: 'power3.out' }) : null;
       const yFol = followBox ? window.gsap.quickTo(followBox, 'y', { duration: 0.32, ease: 'power3.out' }) : null;
       const rFol = followBox ? window.gsap.quickTo(followBox, 'rotation', { duration: 0.35, ease: 'power2.out' }) : null;
 
-      // Mouse Particle Trail + Click Burst
+      // Universal Cursor & Touch Particle Trail + Heading Reveal Spark Emitter (PC + Mobile)
       const pCanvas = document.getElementById('mouse-particles');
       const pCtx = pCanvas?.getContext('2d');
       const sparks = [];
+      const palette = ['242, 92, 5', '255, 138, 61', '255, 198, 128'];
       const resizeSparks = () => {
         if (!pCanvas || !pCtx) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -4750,17 +4744,33 @@
       const spawnSparks = (x, y, count = 2, burst = false) => {
         for (let i = 0; i < count; i++) {
           const a = Math.random() * Math.PI * 2;
-          const spd = burst ? (1.4 + Math.random() * 4.2) : (0.3 + Math.random() * 1.2);
+          const spd = burst ? (1.1 + Math.random() * 3.8) : (0.35 + Math.random() * 1.4);
           sparks.push({
             x, y,
             vx: Math.cos(a) * spd,
-            vy: Math.sin(a) * spd,
-            sz: burst ? (2 + Math.random() * 2.6) : (1.2 + Math.random() * 2),
+            vy: Math.sin(a) * spd - (burst ? 0.35 : 0),
+            sz: burst ? (2.2 + Math.random() * 2.8) : (1.4 + Math.random() * 2.2),
+            rgb: palette[Math.floor(Math.random() * palette.length)],
             life: 1,
-            decay: burst ? 0.024 : 0.032
+            decay: burst ? 0.015 : 0.028
           });
         }
-        if (sparks.length > 120) sparks.splice(0, sparks.length - 120);
+        if (sparks.length > 180) sparks.splice(0, sparks.length - 180);
+      };
+
+      window.__spawnSparks = spawnSparks;
+      window.__emitHeadingParticles = (el, total = 22) => {
+        if (!el || !pCtx) return;
+        const r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.bottom < 0 || r.top > window.innerHeight) return;
+        const minX = Math.max(12, r.left);
+        const maxX = Math.min(window.innerWidth - 12, r.right);
+        const spanW = Math.max(40, maxX - minX);
+        for (let i = 0; i < total; i++) {
+          const px = minX + (spanW * (i / Math.max(1, total - 1))) + (Math.random() - 0.5) * 18;
+          const py = r.top + r.height * (0.25 + Math.random() * 0.55);
+          spawnSparks(px, py, 2, true);
+        }
       };
 
       const tickSparks = () => {
@@ -4776,7 +4786,7 @@
             if (s.life <= 0) { sparks.splice(i, 1); continue; }
             pCtx.beginPath();
             pCtx.arc(s.x, s.y, s.sz * s.life, 0, Math.PI * 2);
-            pCtx.fillStyle = `rgba(242, 92, 5, ${s.life * 0.78})`;
+            pCtx.fillStyle = `rgba(${s.rgb}, ${s.life * 0.86})`;
             pCtx.fill();
           }
         }
@@ -4785,29 +4795,45 @@
       requestAnimationFrame(tickSparks);
 
       let prevX = 0;
-      window.addEventListener('pointerdown', (e) => spawnSparks(e.clientX, e.clientY, 14, true));
+      const emitMoveAt = (x, y, targetEl, countBase = 2) => {
+        if (spotlight) {
+          spotlight.style.setProperty('--gx', `${x}px`);
+          spotlight.style.setProperty('--gy', `${y}px`);
+        }
+        const onHeading = targetEl && targetEl.closest && targetEl.closest('h1, h2');
+        spawnSparks(x, y, onHeading ? 4 : countBase, !!onHeading);
+      };
+
+      window.addEventListener('pointerdown', (e) => spawnSparks(e.clientX, e.clientY, 14, true), { passive: true });
+      window.addEventListener('touchstart', (e) => {
+        const t = e.touches && e.touches[0];
+        if (t) emitMoveAt(t.clientX, t.clientY, e.target, 8);
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        const t = e.touches && e.touches[0];
+        if (t) emitMoveAt(t.clientX, t.clientY, e.target, 2);
+      }, { passive: true });
 
       window.addEventListener('pointermove', (e) => {
         const dx = e.clientX - prevX;
         prevX = e.clientX;
-        dot.style.opacity = '1';
-        ring.style.opacity = '1';
-        xDot(e.clientX);
-        yDot(e.clientY);
-        xRing(e.clientX);
-        yRing(e.clientY);
-
-        if (spotlight) {
-          spotlight.style.setProperty('--gx', `${e.clientX}px`);
-          spotlight.style.setProperty('--gy', `${e.clientY}px`);
+        if (isFine && dot && ring) {
+          dot.style.opacity = '1';
+          ring.style.opacity = '1';
+          xDot(e.clientX);
+          yDot(e.clientY);
+          xRing(e.clientX);
+          yRing(e.clientY);
         }
-        if (e.pointerType === 'mouse') spawnSparks(e.clientX, e.clientY, 2, false);
-        if (xFol && yFol && rFol && followBox.classList.contains('is-visible')) {
+        emitMoveAt(e.clientX, e.clientY, e.target, 2);
+        if (xFol && yFol && rFol && followBox?.classList.contains('is-visible')) {
           xFol(e.clientX + 24);
           yFol(e.clientY - 56);
           rFol(Math.max(-8, Math.min(8, dx * 0.35)));
         }
       }, { passive: true });
+
+      if (!isFine) return;
 
       document.addEventListener('pointerover', (e) => {
         const target = e.target.closest('[data-cursor]');
@@ -5214,25 +5240,41 @@
 
       const heroOutline = document.getElementById('hero-title-outline');
       const heroFill = document.getElementById('hero-title-fill');
+      const heroH1 = heroOutline?.closest('h1');
       if (heroOutline) {
         const splitHero = new SplitTextLite(heroOutline, { type: 'chars' });
         gsap.from(splitHero.chars, {
-          yPercent: 40,
+          yPercent: 45,
           opacity: 0,
           filter: 'blur(12px)',
           duration: 1.0,
           stagger: 0.05,
-          ease: 'expo.out'
+          ease: 'expo.out',
+          onStart: () => {
+            if (window.__emitHeadingParticles && heroH1) window.__emitHeadingParticles(heroH1, 24);
+          }
         });
       }
 
+      let prevHeroSparkP = 0;
       const heroTl = gsap.timeline({
         scrollTrigger: {
           trigger: '#ch-hero',
           start: 'top top',
           end: 'bottom bottom',
           scrub: 0.35,
-          onUpdate: (self) => { webglController.heroProgress = self.progress; }
+          onUpdate: (self) => {
+            webglController.heroProgress = self.progress;
+            if (heroH1 && window.__spawnSparks && self.isActive && Math.abs(self.progress - prevHeroSparkP) > 0.018 && self.progress < 0.72) {
+              prevHeroSparkP = self.progress;
+              const r = heroH1.getBoundingClientRect();
+              if (r.width > 0 && r.bottom > 0 && r.top < window.innerHeight) {
+                const sweepX = r.left + Math.min(1, self.progress / 0.65) * r.width;
+                const sweepY = r.top + r.height * (0.3 + Math.random() * 0.45);
+                window.__spawnSparks(sweepX, sweepY, 3, true);
+              }
+            }
+          }
         }
       });
 
@@ -5244,6 +5286,83 @@
         .to('#letterbox-bottom', { scaleY: 0, ease: 'power2.inOut' }, 0.15)
         .to('.hero-content', { y: -70, opacity: 0, ease: 'power2.inOut' }, 0.55)
         .to('.hero-scroll-hint', { opacity: 0 }, 0.2);
+
+      // Universal Scroll-Triggered Masked Text Reveal + Particle Sweep on ALL visible H2s (PC + Mobile)
+      const wrapWordsInNode = (el) => {
+        if (el.querySelector('.reveal-word-inner')) return [...el.querySelectorAll('.reveal-word-inner')];
+        const wrapWordText = (txt) => {
+          const frag = document.createDocumentFragment();
+          txt.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(' '));
+            } else {
+              const mask = document.createElement('span');
+              mask.className = 'reveal-word-mask';
+              const inner = document.createElement('span');
+              inner.className = 'reveal-word-inner';
+              inner.textContent = part;
+              mask.appendChild(inner);
+              frag.appendChild(mask);
+            }
+          });
+          return frag;
+        };
+
+        const children = [...el.childNodes];
+        children.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            if (node.textContent.trim()) node.replaceWith(wrapWordText(node.textContent));
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            if (node.querySelector('.hover-char')) {
+              const mask = document.createElement('span');
+              mask.className = 'reveal-word-mask';
+              const inner = document.createElement('span');
+              inner.className = 'reveal-word-inner';
+              node.parentNode.insertBefore(mask, node);
+              inner.appendChild(node);
+              mask.appendChild(inner);
+            } else {
+              node.replaceChildren(wrapWordText(node.textContent));
+            }
+          }
+        });
+        return [...el.querySelectorAll('.reveal-word-inner')];
+      };
+
+      const initHeadingReveals = () => {
+        ST.getAll().forEach((st) => {
+          if (st.vars && typeof st.vars.id === 'string' && st.vars.id.startsWith('h-reveal-')) {
+            st.kill();
+          }
+        });
+        document.querySelectorAll('h2:not(.sr-only)').forEach((h2, idx) => {
+          const words = wrapWordsInNode(h2);
+          if (!words.length) return;
+          const capWrap = h2.closest('#ch-capabilities');
+          gsap.fromTo(words,
+            { yPercent: 115, opacity: 0, filter: 'blur(8px)' },
+            {
+              yPercent: 0,
+              opacity: 1,
+              filter: 'blur(0px)',
+              duration: 0.85,
+              stagger: 0.055,
+              ease: 'power4.out',
+              scrollTrigger: {
+                id: `h-reveal-${idx}`,
+                trigger: capWrap || h2,
+                start: 'top 94%',
+                end: capWrap ? 'bottom 8%' : 'bottom 8%',
+                toggleActions: 'play none restart reset',
+                onEnter: () => window.__emitHeadingParticles?.(h2, 24),
+                onEnterBack: () => window.__emitHeadingParticles?.(h2, 24)
+              }
+            }
+          );
+        });
+      };
+      window.__refreshHeadingReveals = initHeadingReveals;
 
       // Chapter line reveals (bidirectional)
       document.querySelectorAll('.chapter-line').forEach((line) => {
@@ -5274,7 +5393,7 @@
         }
       });
 
-      document.querySelectorAll('.split-lines').forEach((el) => {
+      document.querySelectorAll('.split-lines:not(h1):not(h2)').forEach((el) => {
         const split = new SplitTextLite(el, { type: 'lines' });
         gsap.from(split.lines, {
           yPercent: 110,
@@ -5524,6 +5643,7 @@
         });
       });
 
+      initHeadingReveals();
       ST.sort();
       ST.refresh();
       window.addEventListener('load', () => ST.refresh(), { once: true });
