@@ -959,9 +959,12 @@ function applyLanguage(lang, animate = false) {
   renderNavAndDots(dict);
   decorateContactHeadline();
 
-  if (window.ScrollTrigger) {
+  if (liteMode.active) {
+    setTimeout(() => initLiteScrollReveals(), 60);
+  } else if (window.ScrollTrigger) {
     setTimeout(() => {
-      if (typeof window.__refreshHeadingReveals === 'function') window.__refreshHeadingReveals();
+      if (typeof window.__refreshTextReveals === 'function') window.__refreshTextReveals(true);
+      else if (typeof window.__refreshHeadingReveals === 'function') window.__refreshHeadingReveals();
       window.ScrollTrigger.refresh();
     }, animate ? 680 : 80);
   }
@@ -1010,9 +1013,10 @@ function initScrollSystem() {
   const header = document.getElementById('site-header');
   const updateGlobalScroll = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = max > 0 ? window.scrollY / max : 0;
-    if (progressBar) progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, pct))})`;
+    const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (progressBar) progressBar.style.transform = `scaleX(${pct})`;
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 36);
+    document.documentElement.style.setProperty('--scroll-p', pct.toFixed(4));
   };
   window.addEventListener('scroll', updateGlobalScroll, { passive: true });
   updateGlobalScroll();
@@ -1079,7 +1083,7 @@ const webglController = {
       return;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setScissorTest(true);
@@ -1322,6 +1326,8 @@ const webglController = {
         const fadeOut = 1 - Math.min(1, Math.max(0, (this.heroProgress - 0.76) / 0.24));
         if (ptsMaterial) ptsMaterial.opacity = 0.85 * fadeOut;
         if (lineMat) lineMat.opacity = 0.26 * fadeOut;
+        heroScene.rotation.x += ((this.scrollVelocity * 0.0028) - heroScene.rotation.x) * 0.08;
+        heroScene.rotation.y = this.heroProgress * 0.22;
         const mx = mouseNDC.x * 6.5;
         const my = mouseNDC.y * 4.0;
 
@@ -1909,8 +1915,28 @@ function initStatusWidget() {
   if (!liteMode.active) setInterval(updateHud, 1200);
 }
 
+function initLiteScrollReveals() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll('.glass-card:not(.is-in), section:not(#ch-hero) h2:not(.sr-only):not(.is-in), .timeline-item:not(.is-in), .about-secondary-media:not(.is-in), .leadership-media:not(.is-in), #security-shader-box:not(.is-in)');
+  if (!targets.length) return;
+  targets.forEach((el) => el.classList.add('lite-reveal'));
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  targets.forEach((el) => obs.observe(el));
+}
+
 function initSectionsChoreography() {
-  if (liteMode.active || !window.gsap || !window.ScrollTrigger) return;
+  if (liteMode.active || !window.gsap || !window.ScrollTrigger) {
+    initLiteScrollReveals();
+    return;
+  }
   const gsap = window.gsap;
   const ST = window.ScrollTrigger;
 
@@ -1950,11 +1976,13 @@ function initSectionsChoreography() {
   if (heroOutline) {
     const splitHero = new SplitTextLite(heroOutline, { type: 'chars' });
     gsap.from(splitHero.chars, {
-      yPercent: 45,
+      yPercent: 55,
+      rotateX: -30,
+      transformPerspective: 700,
       opacity: 0,
       filter: 'blur(12px)',
-      duration: 1.0,
-      stagger: 0.05,
+      duration: 1.05,
+      stagger: 0.045,
       ease: 'expo.out',
       onStart: () => {
         if (window.__emitHeadingParticles && heroH1) window.__emitHeadingParticles(heroH1, 24);
@@ -1962,38 +1990,16 @@ function initSectionsChoreography() {
     });
   }
 
-  let prevHeroSparkP = 0;
-  const heroTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '#ch-hero',
-      start: 'top top',
-      end: 'bottom bottom',
-      scrub: 0.35,
-      onUpdate: (self) => {
-        webglController.heroProgress = self.progress;
-        if (heroH1 && window.__spawnSparks && self.isActive && Math.abs(self.progress - prevHeroSparkP) > 0.018 && self.progress < 0.72) {
-          prevHeroSparkP = self.progress;
-          const r = heroH1.getBoundingClientRect();
-          if (r.width > 0 && r.bottom > 0 && r.top < window.innerHeight) {
-            const sweepX = r.left + Math.min(1, self.progress / 0.65) * r.width;
-            const sweepY = r.top + r.height * (0.3 + Math.random() * 0.45);
-            window.__spawnSparks(sweepX, sweepY, 3, true);
-          }
-        }
-      }
-    }
-  });
+  // Hero supporting text 2026 kinetic entrance
+  const heroTag = document.querySelector('.hero-chapter-tag');
+  if (heroTag) {
+    gsap.fromTo(heroTag,
+      { opacity: 0, letterSpacing: '0.38em', filter: 'blur(6px)', y: 12 },
+      { opacity: 1, letterSpacing: '0.2em', filter: 'blur(0px)', y: 0, duration: 0.9, delay: 0.1, ease: 'expo.out' }
+    );
+  }
 
-  heroTl
-    .to('#hero-video', { scale: 1.15, ease: 'power2.inOut' }, 0)
-    .to('#hero-scrim', { opacity: 0.96, ease: 'none' }, 0)
-    .to('#hero-title-fill', { clipPath: 'inset(0 0% 0 0)', ease: 'power2.inOut' }, 0.05)
-    .to('#letterbox-top', { scaleY: 0, ease: 'power2.inOut' }, 0.15)
-    .to('#letterbox-bottom', { scaleY: 0, ease: 'power2.inOut' }, 0.15)
-    .to('.hero-content', { y: -70, opacity: 0, ease: 'power2.inOut' }, 0.55)
-    .to('.hero-scroll-hint', { opacity: 0 }, 0.2);
-
-  // Universal Scroll-Triggered Masked Text Reveal + Particle Sweep on ALL visible H2s (PC + Mobile)
+  // Helper: wrap words into .reveal-word-mask > .reveal-word-inner
   const wrapWordsInNode = (el) => {
     if (el.querySelector('.reveal-word-inner')) return [...el.querySelectorAll('.reveal-word-inner')];
     const wrapWordText = (txt) => {
@@ -2036,39 +2042,245 @@ function initSectionsChoreography() {
     return [...el.querySelectorAll('.reveal-word-inner')];
   };
 
-  const initHeadingReveals = () => {
+  // Helper: wrap plain-text paragraph words for 2026 scroll-scrubbed reading highlight
+  const wrapScrubWords = (el) => {
+    if (el.querySelector('.scrub-word')) return [...el.querySelectorAll('.scrub-word')];
+    const txt = el.textContent.trim();
+    if (!txt) return [];
+    const frag = document.createDocumentFragment();
+    txt.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) {
+        frag.appendChild(document.createTextNode(' '));
+      } else {
+        const span = document.createElement('span');
+        span.className = 'scrub-word';
+        span.textContent = part;
+        frag.appendChild(span);
+      }
+    });
+    el.replaceChildren(frag);
+    return [...el.querySelectorAll('.scrub-word')];
+  };
+
+  const heroSub = document.querySelector('.hero-subtitle');
+  if (heroSub) {
+    const subWords = wrapWordsInNode(heroSub);
+    if (subWords.length) {
+      gsap.fromTo(subWords,
+        { yPercent: 115, rotateX: -22, skewY: 3, opacity: 0, filter: 'blur(8px)' },
+        { yPercent: 0, rotateX: 0, skewY: 0, opacity: 1, filter: 'blur(0px)', duration: 0.85, stagger: 0.045, delay: 0.22, ease: 'power4.out' }
+      );
+    }
+  }
+
+  const heroTagline = document.querySelector('.hero-tagline');
+  if (heroTagline) {
+    const tagWords = wrapWordsInNode(heroTagline);
+    if (tagWords.length) {
+      gsap.fromTo(tagWords,
+        { yPercent: 105, opacity: 0, filter: 'blur(6px)' },
+        { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.75, stagger: 0.025, delay: 0.38, ease: 'power4.out' }
+      );
+    }
+  }
+
+  const heroConsole = document.querySelector('.hero-console-line');
+  if (heroConsole) {
+    gsap.fromTo(heroConsole,
+      { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
+      { clipPath: 'inset(0 0% 0 0)', opacity: 1, duration: 0.8, delay: 0.45, ease: 'expo.out' }
+    );
+  }
+
+  let prevHeroSparkP = 0;
+  const heroTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '#ch-hero',
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.35,
+      onUpdate: (self) => {
+        webglController.heroProgress = self.progress;
+        if (heroH1 && window.__spawnSparks && self.isActive && Math.abs(self.progress - prevHeroSparkP) > 0.018 && self.progress < 0.72) {
+          prevHeroSparkP = self.progress;
+          const r = heroH1.getBoundingClientRect();
+          if (r.width > 0 && r.bottom > 0 && r.top < window.innerHeight) {
+            const sweepX = r.left + Math.min(1, self.progress / 0.65) * r.width;
+            const sweepY = r.top + r.height * (0.3 + Math.random() * 0.45);
+            window.__spawnSparks(sweepX, sweepY, 3, true);
+          }
+        }
+      }
+    }
+  });
+
+  heroTl
+    .to('#hero-video', { scale: 1.15, ease: 'power2.inOut' }, 0)
+    .to('#hero-scrim', { opacity: 0.96, ease: 'none' }, 0)
+    .to('#hero-title-fill', { clipPath: 'inset(0 0% 0 0)', ease: 'power2.inOut' }, 0.05)
+    .to('.hero-title', { scale: 1.05, y: -22, ease: 'power1.inOut' }, 0.05)
+    .to('#letterbox-top', { scaleY: 0, ease: 'power2.inOut' }, 0.15)
+    .to('#letterbox-bottom', { scaleY: 0, ease: 'power2.inOut' }, 0.15)
+    .to('.hero-scroll-hint', { opacity: 0, y: 12 }, 0.18)
+    .to('.hero-chapter-tag', { y: -26, opacity: 0, ease: 'power2.inOut' }, 0.44)
+    .to('.hero-subtitle', { y: -36, opacity: 0, ease: 'power2.inOut' }, 0.48)
+    .to('.hero-tagline', { y: -46, opacity: 0, ease: 'power2.inOut' }, 0.52)
+    .to('.hero-console-line', { y: -56, opacity: 0, ease: 'power2.inOut' }, 0.56)
+    .to('.hero-content', { y: -32, opacity: 0, ease: 'power2.inOut' }, 0.65);
+
+  // Universal 2026 Text Choreography across ALL headings, paragraphs, cards, labels & pills
+  const initTextChoreography = (isRefresh = false) => {
     ST.getAll().forEach((st) => {
-      if (st.vars && typeof st.vars.id === 'string' && st.vars.id.startsWith('h-reveal-')) {
+      if (st.vars && typeof st.vars.id === 'string' && (st.vars.id.startsWith('h-reveal-') || st.vars.id.startsWith('t-reveal-'))) {
         st.kill();
       }
     });
-    document.querySelectorAll('h2:not(.sr-only)').forEach((h2, idx) => {
-      const words = wrapWordsInNode(h2);
+
+    let tid = 0;
+    const nextId = (prefix = 't-reveal-') => `${prefix}${tid++}`;
+
+    // 1. Masked 3D Kinetic Blur + Skew Reveal on ALL visible H2s & Leadership Lead H3
+    document.querySelectorAll('h2:not(.sr-only), h3.about-lead').forEach((heading, idx) => {
+      const words = wrapWordsInNode(heading);
       if (!words.length) return;
-      const capWrap = h2.closest('#ch-capabilities');
+      const capWrap = heading.closest('#ch-capabilities');
       gsap.fromTo(words,
-        { yPercent: 115, opacity: 0, filter: 'blur(8px)' },
+        { yPercent: 115, rotateX: -24, skewY: 3, opacity: 0, filter: 'blur(8px)' },
         {
           yPercent: 0,
+          rotateX: 0,
+          skewY: 0,
           opacity: 1,
           filter: 'blur(0px)',
           duration: 0.85,
-          stagger: 0.055,
+          stagger: 0.045,
           ease: 'power4.out',
           scrollTrigger: {
             id: `h-reveal-${idx}`,
-            trigger: capWrap || h2,
+            trigger: capWrap || heading,
             start: 'top 94%',
-            end: capWrap ? 'bottom 8%' : 'bottom 8%',
+            end: 'bottom 8%',
             toggleActions: 'play none restart reset',
-            onEnter: () => window.__emitHeadingParticles?.(h2, 24),
-            onEnterBack: () => window.__emitHeadingParticles?.(h2, 24)
+            onEnter: () => window.__emitHeadingParticles?.(heading, 24),
+            onEnterBack: () => window.__emitHeadingParticles?.(heading, 24)
           }
         }
       );
     });
+
+    // 2. Scroll-Scrubbed Reading Word Highlight on narrative copy (About & Leadership)
+    document.querySelectorAll('#ch-about .about-copy, .leadership-grid .about-copy').forEach((para) => {
+      const scrubWords = wrapScrubWords(para);
+      if (!scrubWords.length) return;
+      gsap.fromTo(scrubWords,
+        { opacity: 0.24, filter: 'blur(2px)' },
+        {
+          opacity: 1,
+          filter: 'blur(0px)',
+          stagger: 0.05,
+          ease: 'none',
+          scrollTrigger: {
+            id: nextId(),
+            trigger: para,
+            start: 'top 90%',
+            end: 'top 52%',
+            scrub: 0.35
+          }
+        }
+      );
+    });
+
+    // 3. Chapter Labels & HUD Badges: clip wipe + tracking settle
+    document.querySelectorAll('.chapter-label, .cc-hud-badge, .security-badge-danger').forEach((lbl) => {
+      gsap.fromTo(lbl,
+        { clipPath: 'inset(0 100% 0 0)', x: -12, opacity: 0 },
+        {
+          clipPath: 'inset(0 0% 0 0)',
+          x: 0,
+          opacity: 1,
+          duration: 0.75,
+          ease: 'expo.out',
+          scrollTrigger: {
+            id: nextId(),
+            trigger: lbl,
+            start: 'top 94%',
+            end: 'bottom 8%',
+            toggleActions: 'play none restart none'
+          }
+        }
+      );
+    });
+
+    // 4. Staggered Blur-Up helper for grouped card/list text
+    const animateTextGroup = (triggerEl, selector, { stagger = 0.04, start = 'top 93%', once = false } = {}) => {
+      const els = [...document.querySelectorAll(selector)];
+      if (!els.length || !triggerEl) return;
+      gsap.fromTo(els,
+        { y: 16, opacity: 0, filter: 'blur(6px)' },
+        {
+          y: 0,
+          opacity: 1,
+          filter: 'blur(0px)',
+          duration: 0.7,
+          stagger,
+          ease: 'power4.out',
+          scrollTrigger: {
+            id: nextId(),
+            trigger: triggerEl,
+            start,
+            end: 'bottom 8%',
+            toggleActions: once ? 'play none none none' : 'play none restart none'
+          }
+        }
+      );
+    };
+
+    animateTextGroup(document.getElementById('about-stats'), '#about-stats .stat-label', { stagger: 0.06 });
+    animateTextGroup(document.querySelector('.currently-card'), '.currently-card .currently-item span, .currently-card .currently-item strong', { stagger: 0.04 });
+    animateTextGroup(document.getElementById('ch-capabilities'), '#cap-track .cap-card h3, #cap-track .cap-card p, #cap-track .cap-card .chip', { stagger: 0.018 });
+    animateTextGroup(document.getElementById('skill-rings-grid'), '#skill-rings-grid .ring-label, #skill-rings-grid .ring-val', { stagger: 0.04 });
+    animateTextGroup(document.getElementById('skills-matrix'), '#skills-matrix .skill-pill', { stagger: 0.025 });
+    animateTextGroup(document.getElementById('kpi-grid'), '#kpi-grid .kpi-top span, .sample-note', { stagger: 0.05 });
+    animateTextGroup(document.getElementById('security-pillars'), '#security-pillars .pillar-card h4, #security-pillars .pillar-card p', { stagger: 0.04 });
+    animateTextGroup(document.getElementById('cases-grid'), '#cases-grid .case-tag, #cases-grid h4, #cases-grid .case-metric, #cases-grid .case-par, #cases-grid .case-cta', { stagger: 0.022 });
+    animateTextGroup(document.getElementById('lead-stats-row'), '#lead-stats-row .lead-stat strong, #lead-stats-row .lead-stat span', { stagger: 0.05 });
+
+    // 5. Timeline Cards Text Stagger (per timeline item)
+    document.querySelectorAll('.timeline-item').forEach((item) => {
+      const targets = [...item.querySelectorAll('.timeline-year, .timeline-card h3, .timeline-card p')];
+      if (!targets.length) return;
+      gsap.fromTo(targets,
+        { y: 16, opacity: 0, filter: 'blur(6px)' },
+        {
+          y: 0,
+          opacity: 1,
+          filter: 'blur(0px)',
+          duration: 0.7,
+          stagger: 0.06,
+          ease: 'power4.out',
+          scrollTrigger: {
+            id: nextId(),
+            trigger: item,
+            start: 'top 92%',
+            end: 'bottom 8%',
+            toggleActions: 'play none restart none'
+          }
+        }
+      );
+    });
+
+    // 6. Contact & Footer Text Reveals (trigger near bottom safely)
+    animateTextGroup(document.getElementById('contact-stage'), '.contact-inner .about-copy, .contact-links .pill-btn, .contact-form .field-group label', { stagger: 0.04, start: 'top 96%', once: true });
+    animateTextGroup(document.querySelector('.site-footer'), '.footer-copy, .back-top-btn', { stagger: 0.06, start: 'top 98%', once: true });
+
+    if (isRefresh) {
+      // Ensure hero remains crisp if language toggled mid-page
+      gsap.set('.hero-subtitle .reveal-word-inner, .hero-tagline .reveal-word-inner', { clearProps: 'transform,opacity,filter' });
+    }
   };
-  window.__refreshHeadingReveals = initHeadingReveals;
+  window.__refreshHeadingReveals = () => initTextChoreography(true);
+  window.__refreshTextReveals = (isRefresh) => initTextChoreography(isRefresh);
 
   // Chapter line reveals (bidirectional)
   document.querySelectorAll('.chapter-line').forEach((line) => {
@@ -2099,7 +2311,7 @@ function initSectionsChoreography() {
     }
   });
 
-  document.querySelectorAll('.split-lines:not(h1):not(h2)').forEach((el) => {
+  document.querySelectorAll('.split-lines:not(h1):not(h2):not(.about-copy)').forEach((el) => {
     const split = new SplitTextLite(el, { type: 'lines' });
     gsap.from(split.lines, {
       yPercent: 110,
@@ -2193,7 +2405,53 @@ function initSectionsChoreography() {
         else alpha = p >= 0.84 ? 1 : Math.max(0, 1 - (0.84 - p) / 0.25);
         cap.style.opacity = String(alpha);
         cap.style.filter = `blur(${((1 - alpha) * 12).toFixed(1)}px)`;
+        cap.style.transform = `translateY(${((1 - alpha) * 18).toFixed(1)}px) scale(${(0.97 + alpha * 0.03).toFixed(3)})`;
       });
+    }
+  });
+
+  // CH.02 ABOUT: Scroll-scrubbed media clip & staggered card depth
+  gsap.fromTo('.about-secondary-media',
+    { clipPath: 'inset(10% 4% 10% 4% round 16px)', scale: 0.96 },
+    {
+      clipPath: 'inset(0% 0% 0% 0% round 16px)',
+      scale: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.about-secondary-media',
+        start: 'top 90%',
+        end: 'top 42%',
+        scrub: 0.4
+      }
+    }
+  );
+
+  gsap.from('#about-stats .stat-card', {
+    y: 34,
+    scale: 0.94,
+    opacity: 0,
+    duration: 0.75,
+    stagger: 0.08,
+    ease: 'power4.out',
+    scrollTrigger: {
+      trigger: '#about-stats',
+      start: 'top 92%',
+      end: 'bottom 8%',
+      toggleActions: 'play none restart none'
+    }
+  });
+
+  gsap.from('.currently-card', {
+    y: 28,
+    scale: 0.97,
+    opacity: 0,
+    duration: 0.8,
+    ease: 'expo.out',
+    scrollTrigger: {
+      trigger: '.currently-card',
+      start: 'top 92%',
+      end: 'bottom 8%',
+      toggleActions: 'play none restart none'
     }
   });
 
@@ -2214,10 +2472,12 @@ function initSectionsChoreography() {
         scrub: 0.6,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          const total = Math.max(1, capTrack.children.length);
+          const cards = [...capTrack.children];
+          const total = Math.max(1, cards.length);
           const idx = Math.min(total, Math.max(1, Math.round(self.progress * (total - 1)) + 1));
           if (capCounter) capCounter.textContent = `${String(idx).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
           if (capFill) capFill.style.transform = `scaleX(${Math.max(1 / total, self.progress)})`;
+          cards.forEach((c, cIdx) => c.classList.toggle('is-focus', cIdx === idx - 1));
         }
       }
     });
@@ -2239,7 +2499,36 @@ function initSectionsChoreography() {
     });
   });
 
-  // CH.05 RADIAL SKILL RINGS
+  // CH.05 RADIAL SKILL RINGS & TERMINAL
+  gsap.from('#skill-rings-grid .ring-card', {
+    y: 28,
+    scale: 0.92,
+    opacity: 0,
+    duration: 0.7,
+    stagger: 0.06,
+    ease: 'power4.out',
+    scrollTrigger: {
+      trigger: '#skill-rings-grid',
+      start: 'top 92%',
+      end: 'bottom 8%',
+      toggleActions: 'play none restart none'
+    }
+  });
+
+  gsap.from('.noc-terminal', {
+    y: 36,
+    scale: 0.97,
+    opacity: 0,
+    duration: 0.85,
+    ease: 'expo.out',
+    scrollTrigger: {
+      trigger: '.noc-terminal',
+      start: 'top 92%',
+      end: 'bottom 8%',
+      toggleActions: 'play none restart none'
+    }
+  });
+
   document.querySelectorAll('.ring-fill').forEach((circle) => {
     const pct = Number(circle.dataset.pct || 80);
     const offset = 264 - (264 * pct) / 100;
@@ -2258,7 +2547,22 @@ function initSectionsChoreography() {
     });
   });
 
-  // CH.06 COMMAND CENTER: Circle Clip-Path Reveal + KPI Count-up
+  // CH.06 COMMAND CENTER: Circle Clip-Path Reveal, Stage Scale & KPI Count-up
+  gsap.fromTo('#cc-visual-stage',
+    { scale: 0.94, y: 24 },
+    {
+      scale: 1,
+      y: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#cc-visual-stage',
+        start: 'top 90%',
+        end: 'top 40%',
+        scrub: 0.35
+      }
+    }
+  );
+
   gsap.to('#cc-reveal-vid', {
     clipPath: 'circle(90% at 50% 50%)',
     ease: 'power2.inOut',
@@ -2267,6 +2571,21 @@ function initSectionsChoreography() {
       start: 'top 78%',
       end: 'bottom 30%',
       scrub: 0.35
+    }
+  });
+
+  gsap.from('#kpi-grid .kpi-card', {
+    y: 30,
+    scale: 0.94,
+    opacity: 0,
+    duration: 0.75,
+    stagger: 0.08,
+    ease: 'power4.out',
+    scrollTrigger: {
+      trigger: '#kpi-grid',
+      start: 'top 92%',
+      end: 'bottom 8%',
+      toggleActions: 'play none restart none'
     }
   });
 
@@ -2295,7 +2614,22 @@ function initSectionsChoreography() {
     });
   });
 
-  // CH.07 SECURITY SHIELD + PILLARS
+  // CH.07 SECURITY SHIELD, SHADER CLIP, PILLARS & CASE STUDIES
+  gsap.fromTo('#security-shader-box',
+    { clipPath: 'inset(12% 0% 12% 0% round 16px)', scale: 0.96 },
+    {
+      clipPath: 'inset(0% 0% 0% 0% round 16px)',
+      scale: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#security-shader-box',
+        start: 'top 90%',
+        end: 'top 42%',
+        scrub: 0.4
+      }
+    }
+  );
+
   gsap.to('.shield-draw', {
     strokeDashoffset: 0,
     duration: 1.1,
@@ -2323,7 +2657,23 @@ function initSectionsChoreography() {
     }
   });
 
-  // CH.08 TIMELINE SPINE & ITEMS
+  gsap.from('#cases-grid .case-card', {
+    y: 36,
+    rotateX: -10,
+    transformPerspective: 800,
+    opacity: 0,
+    duration: 0.8,
+    stagger: 0.09,
+    ease: 'power4.out',
+    scrollTrigger: {
+      trigger: '#cases-grid',
+      start: 'top 92%',
+      end: 'bottom 8%',
+      toggleActions: 'play none restart none'
+    }
+  });
+
+  // CH.08 TIMELINE SPINE, LEADERSHIP, CONTACT & FOOTER
   gsap.to('#timeline-spine-fill', {
     scaleY: 1,
     ease: 'none',
@@ -2350,13 +2700,79 @@ function initSectionsChoreography() {
     });
   });
 
-  initHeadingReveals();
+  gsap.fromTo('.leadership-media',
+    { clipPath: 'inset(10% 4% 10% 4% round 18px)', scale: 0.96 },
+    {
+      clipPath: 'inset(0% 0% 0% 0% round 18px)',
+      scale: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.leadership-media',
+        start: 'top 90%',
+        end: 'top 44%',
+        scrub: 0.4
+      }
+    }
+  );
+
+  gsap.from('#lead-stats-row .lead-stat', {
+    y: 22,
+    scale: 0.94,
+    opacity: 0,
+    duration: 0.7,
+    stagger: 0.08,
+    ease: 'power4.out',
+    scrollTrigger: {
+      trigger: '#lead-stats-row',
+      start: 'top 92%',
+      end: 'bottom 8%',
+      toggleActions: 'play none restart none'
+    }
+  });
+
+  gsap.fromTo('#contact-stage',
+    { scale: 0.96, y: 28 },
+    {
+      scale: 1,
+      y: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#contact-stage',
+        start: 'top 94%',
+        end: 'top 55%',
+        scrub: 0.35
+      }
+    }
+  );
+
+  gsap.from('#contact-form', {
+    y: 26,
+    opacity: 0,
+    duration: 0.85,
+    ease: 'expo.out',
+    scrollTrigger: {
+      trigger: '#contact-form',
+      start: 'top 95%',
+      toggleActions: 'play none none none'
+    }
+  });
+
+  initTextChoreography(false);
   ST.sort();
   ST.refresh();
   window.addEventListener('load', () => ST.refresh(), { once: true });
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => ST.refresh());
   }
+
+  // Keep pinned scroll sections calibrated across mobile address-bar resize & tablet rotation
+  let resizeTimer = null;
+  const onViewportChange = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => ST.refresh(), 180);
+  };
+  window.addEventListener('resize', onViewportChange, { passive: true });
+  window.addEventListener('orientationchange', onViewportChange, { passive: true });
 }
 
 /* =========================================================================
