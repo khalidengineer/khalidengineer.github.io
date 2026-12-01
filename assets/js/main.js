@@ -49,8 +49,8 @@ const CONTENT = {
     statusOnline: 'ALL SYSTEMS ONLINE',
     demoLabel: 'DEMO TELEMETRY • SAMPLE DATA',
     scrollHint: 'SCROLL TO INITIALIZE',
-    heroRole: 'Senior IT Administrator',
-    tagline: 'I keep critical systems alive, secure, and invisible.',
+    heroRole: 'Senior IT Executive & Web Developer',
+    tagline: 'I keep enterprise IT operations online, secure, and build web platforms that scale.',
     ch01Label: '01 / COMMAND INITIALIZATION',
     ch02Label: '02 / OPERATOR PROFILE',
     ch03Label: '03 / INFRASTRUCTURE',
@@ -59,26 +59,26 @@ const CONTENT = {
     ch06Label: '06 / COMMAND CENTER',
     ch07Label: '07 / SECURITY & CASE STUDIES',
     ch08Label: '08 / JOURNEY, TEAM & CONTACT',
-    aboutLead: 'Eight years of engineering zero-downtime infrastructure, resilient networks, and calm incident command.',
-    aboutBody: 'From bare-metal racks and Active Directory forests to hybrid Azure clusters and automated security frameworks, I design enterprise operations where reliability feels effortless to 1,500+ users and 10,000+ resolved incidents stay invisible to the business.',
+    aboutLead: 'Eight years of leading enterprise IT operations, resilient networks, cybersecurity, and full-stack web development.',
+    aboutBody: 'From bare-metal racks, Active Directory, and IT asset & vendor governance to hybrid Azure clusters, Zero-Trust security, and responsive web applications, I manage end-to-end IT operations where reliability feels effortless to 1,500+ users and 10,000+ resolved tickets stay invisible to the business.',
     statYears: 'Years Experience',
     statUptime: 'Core Uptime',
     statUsers: 'Users Supported',
     statServers: 'Servers Managed',
     currRoleLbl: 'CURRENT ROLE',
-    currRoleVal: 'Senior IT Administrator',
+    currRoleVal: 'Senior IT Executive',
     currFocusLbl: 'ACTIVE FOCUS',
-    currFocusVal: 'Zero-Trust & Hybrid Cloud',
+    currFocusVal: 'IT Ops, Security & Web Dev',
     currLocLbl: 'BASE LOCATION',
     currLocVal: 'Delhi, India',
     currAvailLbl: 'AVAILABILITY',
-    currAvailVal: 'Leadership & Advisory',
+    currAvailVal: 'Leadership & Web Projects',
     infra1Title: 'DESIGN',
-    infra1Desc: 'Fault-tolerant topologies, dual-homed WAN, and deterministic failover built before traffic ever arrives.',
+    infra1Desc: 'Fault-tolerant network topologies, dual-homed WAN, and modern web architectures built to scale.',
     infra2Title: 'DEPLOY',
-    infra2Desc: 'Standardized VMware, Hyper-V, Windows Server, Linux, and Azure workloads automated from day zero.',
+    infra2Desc: 'Standardized Windows Server, Linux, M365, Azure workloads, and full-stack web portals automated from day zero.',
     infra3Title: 'DEFEND',
-    infra3Desc: 'Continuous patching, segmented firewalls, and immutable recovery pipelines protecting every endpoint.',
+    infra3Desc: 'Continuous patching, segmented firewalls, IT audit compliance, and immutable recovery protecting every asset.',
     capHeadingA: 'CORE',
     capHeadingB: 'SYSTEMS',
     skillsHeadingA: 'OPERATIONAL',
@@ -92,12 +92,12 @@ const CONTENT = {
     secHeadingB: 'DEPTH',
     journeyHeadingA: 'CAREER',
     journeyHeadingB: 'TIMELINE',
-    leadTag: 'ITSM & TEAM LEADERSHIP',
-    leadHeading: 'Leading calm, accountable engineering teams under pressure.',
-    leadBody: 'Mentoring service desk and systems engineers through clear runbooks, blameless post-mortems, and measurable SLA ownership.',
+    leadTag: 'ITSM, VENDOR & TEAM LEADERSHIP',
+    leadHeading: 'Leading calm, accountable IT teams & vendor delivery under pressure.',
+    leadBody: 'Mentoring service desk and systems engineers through clear runbooks, IT asset governance, blameless post-mortems, and measurable SLA ownership.',
     contactEyebrow: 'DIRECT CHANNEL • DELHI, INDIA',
-    contactHeadline: 'LET’S BUILD RESILIENT SYSTEMS.',
-    contactSub: 'Available for Senior IT Administration leadership, enterprise infrastructure architecture, and security modernization.',
+    contactHeadline: 'LET’S BUILD RESILIENT IT & WEB SYSTEMS.',
+    contactSub: 'Available for Senior IT Executive leadership, enterprise IT infrastructure, cybersecurity modernization, and full-stack web development.',
     btnEmail: 'Email',
     btnPhone: 'Phone',
     btnCV: 'Download CV',
@@ -105,7 +105,7 @@ const CONTENT = {
     formEmail: 'Email',
     formMsg: 'Message',
     formSubmit: 'Transmit Message',
-    footerCopy: '© 2026 Khalid — Senior IT Administrator • Delhi, India. All rights reserved.',
+    footerCopy: '© 2026 MD Khalid — Senior IT Executive & Web Developer • Delhi, India. All rights reserved.',
     backToTop: 'BACK TO TOP',
     chapters: [
       { id: '#ch-hero', num: '01', name: 'Initialization', img: 'hero' },
@@ -133,45 +133,54 @@ const CONTENT = {
         svg: '<circle cx="18" cy="8" r="3" class="draw-path"/><circle cx="8" cy="26" r="3" class="draw-path"/><circle cx="28" cy="26" r="3" class="draw-path"/><path d="M18 11v6m0 0l-8 6m8-6l8 6" class="draw-path"/>'
       },
       {
-        title: 'Cybersecurity & Hardening',
-        desc: 'Automated patch pipelines, Active Directory Group Policy baselines, EDR, and least-privilege access.',
+        title: 'Cybersecurity & Compliance',
+        desc: 'Automated patch pipelines, Active Directory GPO baselines, EDR, IT audits, and least-privilege access.',
         img: 'security',
-        tags: ['Zero-Trust', 'Patching', 'AD / GPO', 'EDR'],
+        tags: ['Zero-Trust', 'Patching', 'AD / GPO', 'EDR / Audits'],
         svg: '<path d="M18 4L7 8v9c0 7.5 4.8 13.6 11 15 6.2-1.4 11-7.5 11-15V8L18 4z" class="draw-path"/><path d="M13 18l3.5 3.5L24 14" class="draw-path"/>'
       },
       {
         title: 'Cloud & Microsoft 365',
-        desc: 'Hybrid Entra ID synchronization, Exchange Online governance, Conditional Access, and Azure VMs.',
+        desc: 'Hybrid Entra ID synchronization, Exchange Online governance, Conditional Access, Intune MDM, and Azure VMs.',
         img: 'cloud',
-        tags: ['Microsoft 365', 'Azure', 'Entra ID', 'Intune'],
+        tags: ['Microsoft 365', 'Azure', 'Entra ID', 'Intune MDM'],
         svg: '<path d="M10 26h17a5 5 0 0 0 .8-9.9A7 7 0 0 0 14 14a5.5 5.5 0 0 0-4 12z" class="draw-path"/>'
       },
       {
         title: 'Monitoring & Observability',
-        desc: 'Proactive alerting with Zabbix, PRTG, and Nagios catching anomalies before users notice.',
+        desc: 'Proactive alerting with Zabbix, PRTG, and Nagios catching infrastructure and web anomalies early.',
         img: 'commandCenter',
         tags: ['Zabbix', 'PRTG', 'Nagios', 'SNMP'],
         svg: '<path d="M4 22h6l4-10 5 14 4-8 3 4h6" class="draw-path"/>'
       },
       {
-        title: 'Automation & ITSM',
-        desc: 'PowerShell, Bash, and Python runbooks paired with disciplined ITIL incident & helpdesk leadership.',
+        title: 'ITSM, Assets & Automation',
+        desc: 'ITIL service desk leadership, IT asset & vendor lifecycle management, plus PowerShell, Bash & Python automation.',
         img: 'serverRoom',
-        tags: ['PowerShell', 'Bash', 'Python', 'ITSM'],
+        tags: ['ITSM / SLA', 'Asset Mgmt', 'Vendor Ops', 'PowerShell'],
         svg: '<path d="M9 11l6 6-6 6M19 23h8" class="draw-path"/><rect x="4" y="5" width="28" height="26" rx="4" class="draw-path"/>'
+      },
+      {
+        title: 'Full-Stack Web Development',
+        desc: 'Responsive company websites, internal IT portals, REST APIs, and custom operational dashboards.',
+        img: 'network',
+        tags: ['HTML / CSS / JS', 'React / Node', 'PHP / SQL', 'REST APIs'],
+        svg: '<path d="M13 12l-6 6 6 6M23 12l6 6-6 6M20 9l-4 18" class="draw-path"/>'
       }
     ],
     rings: [
-      { label: 'Windows Server & Linux', pct: 95 },
+      { label: 'IT Infra & Servers', pct: 95 },
       { label: 'Networking & Firewall', pct: 92 },
-      { label: 'Cybersecurity', pct: 90 },
-      { label: 'Cloud & M365', pct: 85 },
-      { label: 'Automation', pct: 80 }
+      { label: 'Cybersecurity & Audits', pct: 90 },
+      { label: 'Web Development', pct: 88 },
+      { label: 'Cloud & M365', pct: 86 },
+      { label: 'ITSM & Automation', pct: 85 }
     ],
     skillsList: [
       'Windows Server & Linux', 'Active Directory & Group Policy', 'VMware / Hyper-V Virtualization',
-      'Microsoft 365 & Azure', 'LAN / WAN / VPN / Firewall', 'Cybersecurity & Patch Management',
-      'Backup & Disaster Recovery', 'Monitoring (Zabbix / PRTG / Nagios)', 'ITSM & Helpdesk Leadership',
+      'Microsoft 365, Azure & Intune', 'LAN / WAN / VPN / Firewall', 'Cybersecurity & Patch Management',
+      'Backup, DR & IT Audit Compliance', 'ITSM, Asset & Vendor Management', 'Monitoring (Zabbix / PRTG / Nagios)',
+      'HTML5 / CSS3 / Tailwind', 'JavaScript / React / Node.js', 'PHP / MySQL / REST APIs',
       'PowerShell / Bash / Python Automation'
     ],
     kpis: [
@@ -182,22 +191,22 @@ const CONTENT = {
     ],
     pillars: [
       { title: 'Patch Management', desc: 'Staged ring deployments ensuring critical CVEs close within 48 hours.' },
-      { title: 'Zero-Trust Access', desc: 'MFA, Conditional Access, and strict RBAC across servers and SaaS.' },
-      { title: 'Backup & DR', desc: '3-2-1 immutable backups with quarterly bare-metal recovery drills.' },
-      { title: 'Compliance', desc: 'Auditable GPO baselines, SIEM log retention, and change control.' }
+      { title: 'Zero-Trust Access', desc: 'MFA, Conditional Access, Intune MDM, and strict RBAC across servers and apps.' },
+      { title: 'Backup & DR', desc: '3-2-1 immutable backups with quarterly bare-metal and web database recovery drills.' },
+      { title: 'Compliance & Governance', desc: 'Auditable GPO baselines, IT asset tracking, SIEM log retention, and vendor SLAs.' }
     ],
     caseStudies: [
       {
         tag: 'CASE 01 // VIRTUALIZATION & CLOUD',
-        title: 'Hybrid Cloud Migration',
+        title: 'Hybrid Cloud & M365 Migration',
         metric: '42% Lower TCO',
         summary: 'Consolidated aging physical hosts into redundant virtualization & Azure.',
         problem: 'Fragmented single-point-of-failure servers caused unplanned maintenance windows and rising hardware costs.',
-        action: 'Architected a dual-node VMware/Hyper-V cluster integrated with Microsoft 365 & Azure AD hybrid identity and zero-downtime cutover.',
+        action: 'Architected a dual-node VMware/Hyper-V cluster integrated with Microsoft 365 & Entra ID hybrid identity and zero-downtime cutover.',
         result: 'Achieved 99.9% availability, 42% infrastructure cost reduction, and sub-15-minute VM recovery.'
       },
       {
-        tag: 'CASE 02 // OBSERVABILITY',
+        tag: 'CASE 02 // OBSERVABILITY & SLA',
         title: 'Enterprise Monitoring Rollout',
         metric: '64% Faster MTTR',
         summary: 'Unified Zabbix, PRTG, and Nagios telemetry across 120+ servers.',
@@ -206,21 +215,30 @@ const CONTENT = {
         result: 'Cut Mean Time to Resolution by 64% and prevented recurring storage and certificate expirations.'
       },
       {
-        tag: 'CASE 03 // CYBERSECURITY',
+        tag: 'CASE 03 // CYBERSECURITY & AUDITS',
         title: 'Security Hardening & Framework',
         metric: '0 Breaches',
         summary: 'Company-wide Zero-Trust identity, GPO hardening, and backup resilience.',
         problem: 'Remote workforce expansion increased phishing exposure, inconsistent patching, and lateral-movement risk.',
-        action: 'Enforced MFA, Conditional Access, automated patch rings, segmented VPN zones, and immutable off-site backups.',
+        action: 'Enforced MFA, Conditional Access, Intune MDM, automated patch rings, segmented VPN zones, and immutable off-site backups.',
         result: '100% endpoint compliance across 1,500+ users and verified disaster-recovery readiness.'
+      },
+      {
+        tag: 'CASE 04 // WEB DEVELOPMENT & AUTOMATION',
+        title: 'IT Asset & Self-Service Web Portal',
+        metric: '3x Faster Onboarding',
+        summary: 'Built a full-stack web portal unifying IT asset inventory, tickets, and onboarding.',
+        problem: 'Manual spreadsheets and email-based IT approvals slowed laptop provisioning, license audits, and employee onboarding.',
+        action: 'Developed a responsive web application (HTML/CSS/JS, Node/PHP & SQL REST APIs) connected to Active Directory and ITSM workflows.',
+        result: 'Cut employee IT onboarding time by 3x and achieved 100% real-time hardware & software license visibility.'
       }
     ],
     timeline: [
-      { year: '2016', role: 'IT Support Engineer', desc: 'Frontline hardware, OS, and user operations across enterprise endpoints.' },
-      { year: '2018', role: 'Network & Systems Administrator', desc: 'Managed core Windows/Linux servers, Active Directory, VPNs, and firewall rules.' },
-      { year: '2021', role: 'Virtualization & Cloud Migration Lead', desc: 'Led enterprise VMware/Hyper-V consolidation and Microsoft 365 / Azure adoption.' },
-      { year: '2023', role: 'Senior IT Administrator', desc: 'Stepped up to lead the IT engineering team, ITSM SLAs, and 120+ server fleet.' },
-      { year: '2025', role: 'Monitoring & Security Architect', desc: 'Built company-wide observability (Zabbix/PRTG) and Zero-Trust security framework.' }
+      { year: '2016', role: 'IT Support Executive', desc: 'Frontline hardware, OS, endpoint support, and IT asset lifecycle operations.' },
+      { year: '2018', role: 'IT Executive (Network & Systems)', desc: 'Managed core Windows/Linux servers, Active Directory, VPNs, firewall rules, and web hosting.' },
+      { year: '2021', role: 'IT Operations & Web Systems Lead', desc: 'Led VMware/Hyper-V consolidation, Microsoft 365/Azure adoption, and internal web portals.' },
+      { year: '2023', role: 'Senior IT Executive', desc: 'Leading enterprise IT operations, vendor/asset governance, ITSM SLAs, 120+ servers, and web platforms.' },
+      { year: '2025', role: 'IT Security, Web & Automation Architect', desc: 'Driving Zero-Trust security, company-wide observability, and modern web engineering.' }
     ],
     leadStats: [
       { val: '12+', label: 'Engineers Mentored' },
@@ -234,8 +252,8 @@ const CONTENT = {
     statusOnline: 'सभी सिस्टम ऑनलाइन',
     demoLabel: 'डेमो टेलीमेट्री • सैंपल डेटा',
     scrollHint: 'शुरू करने के लिए स्क्रॉल करें',
-    heroRole: 'सीनियर आईटी एडमिनिस्ट्रेटर',
-    tagline: 'Main un systems ko zinda, surakshit aur invisible rakhta hoon jin par business tikta hai.',
+    heroRole: 'सीनियर आईटी एग्जीक्यूटिव और वेब डेवलपर',
+    tagline: 'Main enterprise IT operations ko online, surakshit rakhta hoon aur scalable web platforms build karta hoon.',
     ch01Label: '01 / कमांड इनिशियलाइज़ेशन',
     ch02Label: '02 / ऑपरेटर प्रोफ़ाइल',
     ch03Label: '03 / इन्फ्रास्ट्रक्चर',
@@ -244,26 +262,26 @@ const CONTENT = {
     ch06Label: '06 / कमांड सेंटर',
     ch07Label: '07 / सुरक्षा और केस स्टडी',
     ch08Label: '08 / सफ़र, टीम और संपर्क',
-    aboutLead: 'ज़्यादातर लोग तब तक आईटी को नहीं देखते जब तक सब कुछ परफ़ेक्ट चलता है — यही मेरा काम है।',
-    aboutBody: 'बरे-मेटल सर्वर और Active Directory से लेकर हाइब्रिड Azure क्लस्टर और ऑटोमेटेड सुरक्षा फ्रेमवर्क तक, 8+ वर्षों में 1,500+ यूज़र्स और 10,000+ हल किए गए इंसिडेंट्स के साथ बिना रुकावट सिस्टम चलाया है।',
+    aboutLead: '8 वर्षों से एंटरप्राइज आईटी ऑपरेशंस, मज़बूत नेटवर्क, साइबर सुरक्षा और वेब डेवलपमेंट का नेतृत्व।',
+    aboutBody: 'बरे-मेटल सर्वर, Active Directory और IT एसेट व वेंडर प्रबंधन से लेकर हाइब्रिड Azure क्लस्टर, ज़ीरो-ट्रस्ट सुरक्षा और रिस्पॉन्सिव वेब एप्लिकेशन तक — 1,500+ यूज़र्स और 10,000+ हल किए गए टिकट्स के साथ निर्बाध संचालन।',
     statYears: 'वर्षों का अनुभव',
     statUptime: 'कोर अपटाइम',
     statUsers: 'यूज़र्स सपोर्टेड',
     statServers: 'सर्वर मैनेज्ड',
     currRoleLbl: 'वर्तमान भूमिका',
-    currRoleVal: 'Senior IT Administrator',
+    currRoleVal: 'Senior IT Executive',
     currFocusLbl: 'मुख्य फ़ोकस',
-    currFocusVal: 'Zero-Trust और Hybrid Cloud',
+    currFocusVal: 'IT Ops, Security व Web Dev',
     currLocLbl: 'स्थान',
     currLocVal: 'Delhi, India',
     currAvailLbl: 'उपलब्धता',
-    currAvailVal: 'लीडरशिप व एडवाइज़री',
+    currAvailVal: 'लीडरशिप व वेब प्रोजेक्ट्स',
     infra1Title: 'डिज़ाइन',
-    infra1Desc: 'फ़ॉल्ट-टॉलरेंट नेटवर्क टोपोलॉजी और रीडंडेंट फेलओवर आर्किटेक्चर।',
+    infra1Desc: 'फ़ॉल्ट-टॉलरेंट नेटवर्क टोपोलॉजी, रीडंडेंट फेलओवर और स्केलेबल वेब आर्किटेक्चर।',
     infra2Title: 'डिप्लॉय',
-    infra2Desc: 'VMware, Hyper-V, Windows Server, Linux और Azure पर ऑटोमेटेड डिप्लॉयमेंट।',
+    infra2Desc: 'Windows Server, Linux, M365, Azure और फुल-स्टैक वेब पोर्टल का ऑटोमेटेड डिप्लॉयमेंट।',
     infra3Title: 'डिफ़ेंड',
-    infra3Desc: 'निरंतर पैचिंग, फ़ायरवॉल सेगमेंटेशन और इम्यूटेबल बैकअप सुरक्षा।',
+    infra3Desc: 'निरंतर पैचिंग, फ़ायरवॉल सेगमेंटेशन, IT ऑडिट कम्प्लायंस और इम्यूटेबल बैकअप सुरक्षा।',
     capHeadingA: 'कोर',
     capHeadingB: 'सिस्टम्स',
     skillsHeadingA: 'ऑपरेशनल',
@@ -277,12 +295,12 @@ const CONTENT = {
     secHeadingB: 'सुरक्षा',
     journeyHeadingA: 'करियर',
     journeyHeadingB: 'टाइमलाइन',
-    leadTag: 'ITSM और टीम लीडरशिप',
-    leadHeading: 'दबाव में भी शांत और ज़िम्मेदार इंजीनियरिंग टीम का नेतृत्व।',
-    leadBody: 'स्पष्ट रनबुक्स, पोस्ट-मॉर्टम और SLA ओनरशिप के साथ आईटी टीम को सशक्त बनाना।',
+    leadTag: 'ITSM, वेंडर और टीम लीडरशिप',
+    leadHeading: 'दबाव में भी शांत और ज़िम्मेदार आईटी टीम व वेंडर डिलीवरी का नेतृत्व।',
+    leadBody: 'स्पष्ट रनबुक्स, IT एसेट गवर्नेंस, पोस्ट-मॉर्टम और SLA ओनरशिप के साथ आईटी टीम को सशक्त बनाना।',
     contactEyebrow: 'सीधा संपर्क • दिल्ली, भारत',
-    contactHeadline: 'आइए मज़बूत सिस्टम बनाएं।',
-    contactSub: 'Senior IT Administration, इन्फ्रास्ट्रक्चर आर्किटेक्चर और सुरक्षा आधुनिकीकरण के लिए संपर्क करें।',
+    contactHeadline: 'आइए मज़बूत IT और वेब सिस्टम बनाएं।',
+    contactSub: 'Senior IT Executive लीडरशिप, एंटरप्राइज इन्फ्रास्ट्रक्चर, साइबर सुरक्षा और वेब डेवलपमेंट के लिए संपर्क करें।',
     btnEmail: 'ईमेल',
     btnPhone: 'फ़ोन',
     btnCV: 'CV डाउनलोड',
@@ -290,7 +308,7 @@ const CONTENT = {
     formEmail: 'ईमेल',
     formMsg: 'संदेश',
     formSubmit: 'संदेश भेजें',
-    footerCopy: '© 2026 Khalid — Senior IT Administrator • Delhi, India. सर्वाधिकार सुरक्षित।',
+    footerCopy: '© 2026 MD Khalid — Senior IT Executive & Web Developer • Delhi, India. सर्वाधिकार सुरक्षित।',
     backToTop: 'ऊपर जाएं',
     chapters: [
       { id: '#ch-hero', num: '01', name: 'प्रारंभ', img: 'hero' },
@@ -318,17 +336,17 @@ const CONTENT = {
         svg: '<circle cx="18" cy="8" r="3" class="draw-path"/><circle cx="8" cy="26" r="3" class="draw-path"/><circle cx="28" cy="26" r="3" class="draw-path"/><path d="M18 11v6m0 0l-8 6m8-6l8 6" class="draw-path"/>'
       },
       {
-        title: 'साइबर सुरक्षा व हार्डनिंग',
-        desc: 'ऑटोमेटेड पैचिंग, Active Directory GPO और ज़ीरो-ट्रस्ट एक्सेस नियंत्रण।',
+        title: 'साइबर सुरक्षा व कम्प्लायंस',
+        desc: 'ऑटोमेटेड पैचिंग, Active Directory GPO, EDR, IT ऑडिट और ज़ीरो-ट्रस्ट एक्सेस नियंत्रण।',
         img: 'security',
-        tags: ['Zero-Trust', 'Patching', 'AD / GPO', 'EDR'],
+        tags: ['Zero-Trust', 'Patching', 'AD / GPO', 'EDR / Audits'],
         svg: '<path d="M18 4L7 8v9c0 7.5 4.8 13.6 11 15 6.2-1.4 11-7.5 11-15V8L18 4z" class="draw-path"/><path d="M13 18l3.5 3.5L24 14" class="draw-path"/>'
       },
       {
         title: 'क्लाउड और Microsoft 365',
-        desc: 'हाइब्रिड Entra ID, Exchange Online गवर्नेंस और Azure वर्चुअल इंफ्रास्ट्रक्चर।',
+        desc: 'हाइब्रिड Entra ID, Exchange Online गवर्नेंस, Intune MDM और Azure वर्चुअल इंफ्रास्ट्रक्चर।',
         img: 'cloud',
-        tags: ['Microsoft 365', 'Azure', 'Entra ID', 'Intune'],
+        tags: ['Microsoft 365', 'Azure', 'Entra ID', 'Intune MDM'],
         svg: '<path d="M10 26h17a5 5 0 0 0 .8-9.9A7 7 0 0 0 14 14a5.5 5.5 0 0 0-4 12z" class="draw-path"/>'
       },
       {
@@ -339,24 +357,33 @@ const CONTENT = {
         svg: '<path d="M4 22h6l4-10 5 14 4-8 3 4h6" class="draw-path"/>'
       },
       {
-        title: 'ऑटोमेशन और ITSM',
-        desc: 'PowerShell, Bash व Python ऑटोमेशन के साथ हेल्पडेस्क और ITSM नेतृत्व।',
+        title: 'ITSM, एसेट और ऑटोमेशन',
+        desc: 'ITIL हेल्पडेस्क नेतृत्व, IT एसेट व वेंडर प्रबंधन, तथा PowerShell, Bash व Python ऑटोमेशन।',
         img: 'serverRoom',
-        tags: ['PowerShell', 'Bash', 'Python', 'ITSM'],
+        tags: ['ITSM / SLA', 'Asset Mgmt', 'Vendor Ops', 'PowerShell'],
         svg: '<path d="M9 11l6 6-6 6M19 23h8" class="draw-path"/><rect x="4" y="5" width="28" height="26" rx="4" class="draw-path"/>'
+      },
+      {
+        title: 'फुल-स्टैक वेब डेवलपमेंट',
+        desc: 'रिस्पॉन्सिव कंपनी वेबसाइट्स, आंतरिक IT पोर्टल, REST API और कस्टम डैशबोर्ड का निर्माण।',
+        img: 'network',
+        tags: ['HTML / CSS / JS', 'React / Node', 'PHP / SQL', 'REST APIs'],
+        svg: '<path d="M13 12l-6 6 6 6M23 12l6 6-6 6M20 9l-4 18" class="draw-path"/>'
       }
     ],
     rings: [
-      { label: 'Windows Server & Linux', pct: 95 },
+      { label: 'IT Infra & Servers', pct: 95 },
       { label: 'Networking & Firewall', pct: 92 },
-      { label: 'Cybersecurity', pct: 90 },
-      { label: 'Cloud & M365', pct: 85 },
-      { label: 'Automation', pct: 80 }
+      { label: 'Cybersecurity & Audits', pct: 90 },
+      { label: 'Web Development', pct: 88 },
+      { label: 'Cloud & M365', pct: 86 },
+      { label: 'ITSM & Automation', pct: 85 }
     ],
     skillsList: [
       'Windows Server & Linux', 'Active Directory & Group Policy', 'VMware / Hyper-V Virtualization',
-      'Microsoft 365 & Azure', 'LAN / WAN / VPN / Firewall', 'Cybersecurity & Patch Management',
-      'Backup & Disaster Recovery', 'Monitoring (Zabbix / PRTG / Nagios)', 'ITSM & Helpdesk Leadership',
+      'Microsoft 365, Azure & Intune', 'LAN / WAN / VPN / Firewall', 'Cybersecurity & Patch Management',
+      'Backup, DR & IT Audit Compliance', 'ITSM, Asset & Vendor Management', 'Monitoring (Zabbix / PRTG / Nagios)',
+      'HTML5 / CSS3 / Tailwind', 'JavaScript / React / Node.js', 'PHP / MySQL / REST APIs',
       'PowerShell / Bash / Python Automation'
     ],
     kpis: [
@@ -367,22 +394,22 @@ const CONTENT = {
     ],
     pillars: [
       { title: 'पैच प्रबंधन', desc: '48 घंटों में क्रिटिकल CVE पैच करने की स्टेज्ड पाइपलाइन।' },
-      { title: 'ज़ीरो-ट्रस्ट एक्सेस', desc: 'MFA, Conditional Access और सख्त RBAC नीतियां।' },
+      { title: 'ज़ीरो-ट्रस्ट एक्सेस', desc: 'MFA, Conditional Access, Intune MDM और सख्त RBAC नीतियां।' },
       { title: 'बैकअप व DR', desc: '3-2-1 इम्यूटेबल बैकअप और त्रैमासिक रिकवरी ड्रिल्स।' },
-      { title: 'कम्प्लायंस', desc: 'ऑडिटेबल GPO बेसलाइन, SIEM लॉगिंग और चेंज कंट्रोल।' }
+      { title: 'कम्प्लायंस व गवर्नेंस', desc: 'ऑडिटेबल GPO बेसलाइन, IT एसेट ट्रैकिंग, SIEM लॉगिंग और वेंडर SLA।' }
     ],
     caseStudies: [
       {
         tag: 'केस 01 // वर्चुअलाइज़ेशन व क्लाउड',
-        title: 'हाइब्रिड क्लाउड माइग्रेशन',
+        title: 'हाइब्रिड क्लाउड व M365 माइग्रेशन',
         metric: '42% कम लागत',
         summary: 'पुराने सर्वरों को VMware/Hyper-V क्लस्टर और Azure में माइग्रेट किया।',
         problem: 'बिखरे हुए सिंगल-पॉइंट-ऑफ़-फेल्योर सर्वर रखरखाव और लागत बढ़ा रहे थे।',
-        action: 'Microsoft 365 और Azure AD हाइब्रिड आइडेंटिटी के साथ रीडंडेंट क्लस्टर डिज़ाइन किया।',
+        action: 'Microsoft 365 और Entra ID हाइब्रिड आइडेंटिटी के साथ रीडंडेंट क्लस्टर डिज़ाइन किया।',
         result: '99.9% उपलब्धता, 42% लागत बचत और 15 मिनट से कम में रिकवरी हासिल हुई।'
       },
       {
-        tag: 'केस 02 // मॉनिटरिंग',
+        tag: 'केस 02 // मॉनिटरिंग व SLA',
         title: 'एंटरप्राइज मॉनिटरिंग रोलआउट',
         metric: '64% तेज़ MTTR',
         summary: '120+ सर्वरों पर Zabbix, PRTG और Nagios टेलीमेट्री लागू की।',
@@ -391,21 +418,30 @@ const CONTENT = {
         result: 'MTTR में 64% की कमी और बार-बार होने वाली रुकावटें समाप्त हुईं।'
       },
       {
-        tag: 'केस 03 // साइबर सुरक्षा',
+        tag: 'केस 03 // साइबर सुरक्षा व ऑडिट',
         title: 'सिक्योरिटी हार्डनिंग फ्रेमवर्क',
         metric: '0 सुरक्षा उल्लंघन',
         summary: 'कंपनी-व्यापी ज़ीरो-ट्रस्ट आइडेंटिटी और बैकअप सुरक्षा लागू की।',
         problem: 'रिमोट वर्क से फ़िशिंग और अनियंत्रित पैचिंग का जोखिम बढ़ा था।',
-        action: 'MFA, ऑटोमेटेड पैच रिंग्स, सेगमेंटेड VPN और ऑफ़-साइट बैकअप लागू किए।',
+        action: 'MFA, Intune MDM, ऑटोमेटेड पैच रिंग्स, सेगमेंटेड VPN और ऑफ़-साइट बैकअप लागू किए।',
         result: '1,500+ यूज़र्स पर 100% एंडपॉइंट अनुपालन प्राप्त हुआ।'
+      },
+      {
+        tag: 'केस 04 // वेब डेवलपमेंट व ऑटोमेशन',
+        title: 'IT एसेट व सेल्फ़-सर्विस वेब पोर्टल',
+        metric: '3x तेज़ ऑनबोर्डिंग',
+        summary: 'IT एसेट इन्वेंट्री, टिकटिंग और ऑनबोर्डिंग के लिए फुल-स्टैक वेब पोर्टल बनाया।',
+        problem: 'मैन्युअल स्प्रेडशीट और ईमेल अप्रूवल से लैपटॉप व लाइसेंस प्रबंधन धीमा था।',
+        action: 'Active Directory और ITSM वर्कफ़्लो से जुड़ा HTML/CSS/JS, Node/PHP व SQL आधारित वेब ऐप विकसित किया।',
+        result: 'कर्मचारी IT ऑनबोर्डिंग 3 गुना तेज़ हुई और 100% रीयल-टाइम एसेट विज़िबिलिटी मिली।'
       }
     ],
     timeline: [
-      { year: '2016', role: 'IT Support Engineer', desc: 'एंटरप्राइज हार्डवेयर, OS और एंडपॉइंट सपोर्ट की शुरुआत।' },
-      { year: '2018', role: 'Network & Systems Administrator', desc: 'Windows/Linux सर्वर, Active Directory, VPN और फ़ायरवॉल प्रबंधन।' },
-      { year: '2021', role: 'Virtualization & Cloud Migration Lead', desc: 'VMware/Hyper-V और Microsoft 365 / Azure माइग्रेशन का नेतृत्व।' },
-      { year: '2023', role: 'Senior IT Administrator', desc: 'IT टीम, ITSM SLA और 120+ सर्वर इन्फ्रास्ट्रक्चर का नेतृत्व।' },
-      { year: '2025', role: 'Monitoring & Security Framework', desc: 'कंपनी-व्यापी मॉनिटरिंग और सुरक्षा फ्रेमवर्क का निर्माण।' }
+      { year: '2016', role: 'IT Support Executive', desc: 'एंटरप्राइज हार्डवेयर, OS, एंडपॉइंट सपोर्ट और IT एसेट संचालन की शुरुआत।' },
+      { year: '2018', role: 'IT Executive (Network & Systems)', desc: 'Windows/Linux सर्वर, Active Directory, VPN, फ़ायरवॉल और वेब होस्टिंग प्रबंधन।' },
+      { year: '2021', role: 'IT Operations & Web Systems Lead', desc: 'VMware/Hyper-V, Microsoft 365 / Azure माइग्रेशन और आंतरिक वेब पोर्टल्स का नेतृत्व।' },
+      { year: '2023', role: 'Senior IT Executive', desc: 'IT ऑपरेशंस, वेंडर/एसेट गवर्नेंस, ITSM SLA, 120+ सर्वर और वेब प्लेटफॉर्म्स का नेतृत्व।' },
+      { year: '2025', role: 'IT Security, Web & Automation Architect', desc: 'ज़ीरो-ट्रस्ट सुरक्षा, कंपनी-व्यापी मॉनिटरिंग और आधुनिक वेब इंजीनियरिंग।' }
     ],
     leadStats: [
       { val: '12+', label: 'इंजीनियर्स प्रशिक्षित' },
@@ -826,7 +862,7 @@ function renderSecurityAndCases(langData) {
   }
   const cases = document.getElementById('cases-grid');
   if (cases) {
-    const caseImgs = ['cloud', 'commandCenter', 'security'];
+    const caseImgs = ['cloud', 'commandCenter', 'security', 'network'];
     cases.innerHTML = langData.caseStudies.map((c, idx) => `
       <button type="button" class="glass-card case-card" data-case-idx="${idx}" data-cursor="view" data-follow-img="${ASSETS.images[caseImgs[idx] || 'security']}" data-follow-label="${c.title}">
         <span class="case-tag">${c.tag}</span>
@@ -1749,12 +1785,13 @@ function initTerminal() {
   if (!stream || !output || !form || !input) return;
 
   const sampleLogs = [
-    { cls: 'log-ok', msg: '[OK] AD sync complete across DC-01 & DC-02' },
+    { cls: 'log-ok', msg: '[OK] AD & Entra ID sync complete across DC-01 & DC-02' },
     { cls: 'log-ok', msg: '[OK] Backup verified: 3-2-1 immutable snapshot' },
     { cls: 'log-warn', msg: '[WARN] Patch window scheduled: 02:00 IST Ring-B' },
     { cls: 'log-info', msg: '[INFO] Zabbix telemetry: 124/124 hosts healthy' },
+    { cls: 'log-ok', msg: '[OK] IT Portal Web API & SSL healthcheck 200 OK' },
     { cls: 'log-ok', msg: '[OK] IPSec VPN tunnel DEL-BLR latency 11ms' },
-    { cls: 'log-ok', msg: '[OK] Entra ID Conditional Access policy enforced' },
+    { cls: 'log-ok', msg: '[OK] Intune MDM & Conditional Access policy enforced' },
     { cls: 'log-info', msg: '[INFO] PRTG sensor check: Core Switch CPU 14%' }
   ];
 
@@ -1812,7 +1849,7 @@ function initTerminal() {
     if (key === 'help') {
       printOut('Commands: <span class="log-ok">whoami</span>, <span class="log-ok">skills</span>, <span class="log-ok">experience</span>, <span class="log-ok">contact</span>, <span class="log-ok">clear</span>');
     } else if (key === 'whoami') {
-      printOut('Khalid — Senior IT Administrator | Delhi, India | 99.9% uptime across 120+ servers &amp; 1,500+ users.');
+      printOut('MD Khalid — Senior IT Executive &amp; Web Developer | Delhi, India | 99.9% uptime across 120+ servers, 1,500+ users &amp; web platforms.');
     } else if (key === 'skills') {
       printOut(CONTENT[currentLang].skillsList.join(' • '));
     } else if (key === 'experience') {
@@ -2177,9 +2214,10 @@ function initSectionsChoreography() {
         scrub: 0.6,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          const idx = Math.min(6, Math.max(1, Math.round(self.progress * 5) + 1));
-          if (capCounter) capCounter.textContent = `0${idx} / 06`;
-          if (capFill) capFill.style.transform = `scaleX(${Math.max(0.16, self.progress)})`;
+          const total = Math.max(1, capTrack.children.length);
+          const idx = Math.min(total, Math.max(1, Math.round(self.progress * (total - 1)) + 1));
+          if (capCounter) capCounter.textContent = `${String(idx).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+          if (capFill) capFill.style.transform = `scaleX(${Math.max(1 / total, self.progress)})`;
         }
       }
     });
