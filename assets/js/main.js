@@ -926,7 +926,7 @@ function renderNavAndDots(langData) {
 
 function decorateContactHeadline() {
   const h = document.getElementById('contact-giant');
-  if (!h) return;
+  if (!h || h.classList.contains('sim-term-heading')) return;
   const words = h.textContent.trim().split(' ');
   h.innerHTML = words.map((w) =>
     `<span style="display:inline-block; white-space:nowrap;">${[...w].map((c) => `<span class="hover-char">${c}</span>`).join('')}</span>`
@@ -963,6 +963,7 @@ function applyLanguage(lang, animate = false) {
     setTimeout(() => initLiteScrollReveals(), 60);
   } else if (window.ScrollTrigger) {
     setTimeout(() => {
+      if (typeof window.__runSimTerminated === 'function') window.__runSimTerminated();
       if (typeof window.__refreshTextReveals === 'function') window.__refreshTextReveals(true);
       else if (typeof window.__refreshHeadingReveals === 'function') window.__refreshHeadingReveals();
       window.ScrollTrigger.refresh();
@@ -2063,27 +2064,259 @@ function initSectionsChoreography() {
     return [...el.querySelectorAll('.scrub-word')];
   };
 
-  const heroSub = document.querySelector('.hero-subtitle');
-  if (heroSub) {
-    const subWords = wrapWordsInNode(heroSub);
-    if (subWords.length) {
-      gsap.fromTo(subWords,
-        { yPercent: 115, rotateX: -22, skewY: 3, opacity: 0, filter: 'blur(8px)' },
-        { yPercent: 0, rotateX: 0, skewY: 0, opacity: 1, filter: 'blur(0px)', duration: 0.85, stagger: 0.045, delay: 0.22, ease: 'power4.out' }
-      );
-    }
-  }
+  // Shared Swishy "Simulation Terminated" Typewriter + Brackets + Underline + RGB-Split Glitch Controller
+  const createSimBlock = ({
+    blockEl,
+    primaryEl,
+    primaryCur,
+    primaryFallbackKey,
+    secondaryEl = null,
+    secondaryCur = null,
+    secondaryFallbackKey = null,
+    underlineEl = null,
+    primaryDurationMs = 1150,
+    secondaryDurationMs = 1350,
+    initialDelayMs = 180,
+    isActiveCheck = () => true
+  }) => {
+    if (!blockEl || !primaryEl) return null;
+    const brL = blockEl.querySelector('.sim-bracket--l');
+    const brR = blockEl.querySelector('.sim-bracket--r');
+    let timers = [];
+    let glitchLoop = null;
+    let completed = false;
 
-  const heroTagline = document.querySelector('.hero-tagline');
-  if (heroTagline) {
-    const tagWords = wrapWordsInNode(heroTagline);
-    if (tagWords.length) {
-      gsap.fromTo(tagWords,
-        { yPercent: 105, opacity: 0, filter: 'blur(6px)' },
-        { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.75, stagger: 0.025, delay: 0.38, ease: 'power4.out' }
-      );
-    }
-  }
+    const clearAll = () => {
+      timers.forEach((id) => { clearTimeout(id); clearInterval(id); });
+      timers = [];
+      if (glitchLoop) { clearInterval(glitchLoop); glitchLoop = null; }
+    };
+
+    const triggerGlitch = (dur = 230) => {
+      primaryEl.classList.add('is-glitching');
+      secondaryEl?.classList.add('is-glitching');
+      const tid = setTimeout(() => {
+        primaryEl.classList.remove('is-glitching');
+        secondaryEl?.classList.remove('is-glitching');
+      }, dur);
+      timers.push(tid);
+    };
+
+    const typeInto = (el, cursorEl, fullText, totalMs, onDone) => {
+      let idx = 0;
+      const stepMs = Math.max(12, Math.min(44, Math.round(totalMs / Math.max(1, fullText.length))));
+      cursorEl?.classList.remove('is-hidden');
+      const iv = setInterval(() => {
+        idx++;
+        el.textContent = fullText.slice(0, idx);
+        if (idx >= fullText.length) {
+          clearInterval(iv);
+          cursorEl?.classList.add('is-hidden');
+          onDone?.();
+        }
+      }, stepMs);
+      timers.push(iv);
+    };
+
+    const run = () => {
+      clearAll();
+      completed = false;
+      const pText = (CONTENT[currentLang][primaryFallbackKey] || primaryEl.getAttribute('data-text') || primaryEl.textContent || '').trim();
+      primaryEl.setAttribute('data-text', pText);
+      primaryEl.classList.remove('is-glitching');
+      primaryEl.textContent = '';
+      primaryCur?.classList.remove('is-hidden');
+
+      let sText = '';
+      if (secondaryEl) {
+        sText = (CONTENT[currentLang][secondaryFallbackKey] || secondaryEl.getAttribute('data-text') || secondaryEl.textContent || '').trim();
+        secondaryEl.setAttribute('data-text', sText);
+        secondaryEl.classList.remove('is-glitching');
+        secondaryEl.textContent = '';
+        secondaryCur?.classList.add('is-hidden');
+      }
+
+      blockEl.classList.remove('is-glow');
+      if (underlineEl) gsap.set(underlineEl, { scaleX: 0 });
+
+      if (brL && brR) {
+        gsap.fromTo(brL, { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: 'back.out(1.7)' });
+        gsap.fromTo(brR, { x: 20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: 'back.out(1.7)' });
+      }
+
+      const startTimer = setTimeout(() => {
+        typeInto(primaryEl, primaryCur, pText, primaryDurationMs, () => {
+          blockEl.classList.add('is-glow');
+          if (underlineEl) gsap.to(underlineEl, { scaleX: 1, duration: 0.6, ease: 'expo.out' });
+          triggerGlitch(220);
+
+          if (secondaryEl && sText) {
+            typeInto(secondaryEl, secondaryCur, sText, secondaryDurationMs, () => {
+              completed = true;
+              triggerGlitch(210);
+              timers.push(setTimeout(() => triggerGlitch(180), 820));
+            });
+          } else {
+            completed = true;
+            timers.push(setTimeout(() => triggerGlitch(180), 820));
+          }
+        });
+      }, initialDelayMs);
+      timers.push(startTimer);
+
+      glitchLoop = setInterval(() => {
+        if (isActiveCheck()) {
+          triggerGlitch(200);
+          timers.push(setTimeout(() => triggerGlitch(160), 750));
+        }
+      }, 4200);
+    };
+
+    return {
+      run,
+      triggerGlitch,
+      isCompleted: () => completed
+    };
+  };
+
+  const simHeroCtrl = createSimBlock({
+    blockEl: document.getElementById('sim-term-block'),
+    primaryEl: document.getElementById('sim-sub-text'),
+    primaryCur: document.getElementById('sim-sub-cursor'),
+    primaryFallbackKey: 'heroRole',
+    secondaryEl: document.getElementById('sim-tag-text'),
+    secondaryCur: document.getElementById('sim-tag-cursor'),
+    secondaryFallbackKey: 'tagline',
+    underlineEl: document.getElementById('sim-underline'),
+    primaryDurationMs: 1150,
+    secondaryDurationMs: 1350,
+    initialDelayMs: 180,
+    isActiveCheck: () => webglController.heroProgress < 0.55
+  });
+
+  const scrollSimInstances = [];
+  const registerScrollSimBlock = (triggerSelector, cfg) => {
+    let inView = false;
+    const ctrl = createSimBlock({ ...cfg, isActiveCheck: () => inView });
+    if (!ctrl) return;
+    scrollSimInstances.push({ ctrl, isInView: () => inView });
+    ST.create({
+      trigger: triggerSelector,
+      start: 'top 90%',
+      end: 'bottom 10%',
+      onEnter: () => {
+        inView = true;
+        ctrl.run();
+      },
+      onLeave: () => { inView = false; },
+      onEnterBack: () => {
+        inView = true;
+        if (ctrl.isCompleted()) ctrl.triggerGlitch(240);
+        else ctrl.run();
+      },
+      onLeaveBack: () => { inView = false; }
+    });
+  };
+
+  registerScrollSimBlock('#sim-about-block', {
+    blockEl: document.getElementById('sim-about-block'),
+    primaryEl: document.getElementById('sim-about-text'),
+    primaryCur: document.getElementById('sim-about-cursor'),
+    primaryFallbackKey: 'aboutLead',
+    underlineEl: document.getElementById('sim-about-underline'),
+    primaryDurationMs: 1300,
+    initialDelayMs: 60
+  });
+
+  registerScrollSimBlock('#ch-capabilities', {
+    blockEl: document.getElementById('sim-cap-block'),
+    primaryEl: document.getElementById('sim-cap-a'),
+    primaryCur: document.getElementById('sim-cap-cur-a'),
+    primaryFallbackKey: 'capHeadingA',
+    secondaryEl: document.getElementById('sim-cap-b'),
+    secondaryCur: document.getElementById('sim-cap-cur-b'),
+    secondaryFallbackKey: 'capHeadingB',
+    underlineEl: document.getElementById('sim-cap-underline'),
+    primaryDurationMs: 420,
+    secondaryDurationMs: 650,
+    initialDelayMs: 60
+  });
+
+  registerScrollSimBlock('#sim-skills-block', {
+    blockEl: document.getElementById('sim-skills-block'),
+    primaryEl: document.getElementById('sim-skills-a'),
+    primaryCur: document.getElementById('sim-skills-cur-a'),
+    primaryFallbackKey: 'skillsHeadingA',
+    secondaryEl: document.getElementById('sim-skills-b'),
+    secondaryCur: document.getElementById('sim-skills-cur-b'),
+    secondaryFallbackKey: 'skillsHeadingB',
+    underlineEl: document.getElementById('sim-skills-underline'),
+    primaryDurationMs: 560,
+    secondaryDurationMs: 640,
+    initialDelayMs: 60
+  });
+
+  registerScrollSimBlock('#sim-cc-block', {
+    blockEl: document.getElementById('sim-cc-block'),
+    primaryEl: document.getElementById('sim-cc-a'),
+    primaryCur: document.getElementById('sim-cc-cur-a'),
+    primaryFallbackKey: 'ccHeadingA',
+    secondaryEl: document.getElementById('sim-cc-b'),
+    secondaryCur: document.getElementById('sim-cc-cur-b'),
+    secondaryFallbackKey: 'ccHeadingB',
+    underlineEl: document.getElementById('sim-cc-underline'),
+    primaryDurationMs: 360,
+    secondaryDurationMs: 700,
+    initialDelayMs: 60
+  });
+
+  registerScrollSimBlock('#sim-sec-block', {
+    blockEl: document.getElementById('sim-sec-block'),
+    primaryEl: document.getElementById('sim-sec-a'),
+    primaryCur: document.getElementById('sim-sec-cur-a'),
+    primaryFallbackKey: 'secHeadingA',
+    secondaryEl: document.getElementById('sim-sec-b'),
+    secondaryCur: document.getElementById('sim-sec-cur-b'),
+    secondaryFallbackKey: 'secHeadingB',
+    underlineEl: document.getElementById('sim-sec-underline'),
+    primaryDurationMs: 540,
+    secondaryDurationMs: 480,
+    initialDelayMs: 60
+  });
+
+  registerScrollSimBlock('#sim-journey-block', {
+    blockEl: document.getElementById('sim-journey-block'),
+    primaryEl: document.getElementById('sim-journey-a'),
+    primaryCur: document.getElementById('sim-journey-cur-a'),
+    primaryFallbackKey: 'journeyHeadingA',
+    secondaryEl: document.getElementById('sim-journey-b'),
+    secondaryCur: document.getElementById('sim-journey-cur-b'),
+    secondaryFallbackKey: 'journeyHeadingB',
+    underlineEl: document.getElementById('sim-journey-underline'),
+    primaryDurationMs: 480,
+    secondaryDurationMs: 560,
+    initialDelayMs: 60
+  });
+
+  registerScrollSimBlock('#sim-contact-block', {
+    blockEl: document.getElementById('sim-contact-block'),
+    primaryEl: document.getElementById('sim-contact-text'),
+    primaryCur: document.getElementById('sim-contact-cursor'),
+    primaryFallbackKey: 'contactHeadline',
+    underlineEl: document.getElementById('sim-contact-underline'),
+    primaryDurationMs: 1100,
+    initialDelayMs: 60
+  });
+
+  const triggerSimGlitch = (dur = 230) => simHeroCtrl?.triggerGlitch(dur);
+  const runSimTerminated = () => {
+    simHeroCtrl?.run();
+    scrollSimInstances.forEach(({ ctrl, isInView }) => {
+      if (isInView()) ctrl.run();
+    });
+  };
+  window.__runSimTerminated = runSimTerminated;
+  simHeroCtrl?.run();
 
   const heroConsole = document.querySelector('.hero-console-line');
   if (heroConsole) {
@@ -2094,14 +2327,25 @@ function initSectionsChoreography() {
   }
 
   let prevHeroSparkP = 0;
+  let scrollGlitchFired = false;
   const heroTl = gsap.timeline({
     scrollTrigger: {
       trigger: '#ch-hero',
       start: 'top top',
       end: 'bottom bottom',
       scrub: 0.35,
+      onEnterBack: () => {
+        scrollGlitchFired = false;
+        triggerSimGlitch(220);
+      },
       onUpdate: (self) => {
         webglController.heroProgress = self.progress;
+        if (self.progress > 0.32 && !scrollGlitchFired) {
+          scrollGlitchFired = true;
+          triggerSimGlitch(240);
+        } else if (self.progress < 0.12) {
+          scrollGlitchFired = false;
+        }
         if (heroH1 && window.__spawnSparks && self.isActive && Math.abs(self.progress - prevHeroSparkP) > 0.018 && self.progress < 0.72) {
           prevHeroSparkP = self.progress;
           const r = heroH1.getBoundingClientRect();
@@ -2123,11 +2367,12 @@ function initSectionsChoreography() {
     .to('#letterbox-top', { scaleY: 0, ease: 'power2.inOut' }, 0.15)
     .to('#letterbox-bottom', { scaleY: 0, ease: 'power2.inOut' }, 0.15)
     .to('.hero-scroll-hint', { opacity: 0, y: 12 }, 0.18)
-    .to('.hero-chapter-tag', { y: -26, opacity: 0, ease: 'power2.inOut' }, 0.44)
-    .to('.hero-subtitle', { y: -36, opacity: 0, ease: 'power2.inOut' }, 0.48)
-    .to('.hero-tagline', { y: -46, opacity: 0, ease: 'power2.inOut' }, 0.52)
-    .to('.hero-console-line', { y: -56, opacity: 0, ease: 'power2.inOut' }, 0.56)
-    .to('.hero-content', { y: -32, opacity: 0, ease: 'power2.inOut' }, 0.65);
+    .to('#ch-hero .hero-chapter-tag', { y: -26, opacity: 0, ease: 'power2.inOut' }, 0.44)
+    .to('#ch-hero .sim-term-title', { y: -36, opacity: 0, ease: 'power2.inOut' }, 0.48)
+    .to('#sim-underline', { scaleX: 0, opacity: 0, ease: 'power2.inOut' }, 0.50)
+    .to('#ch-hero .sim-term-tagline', { y: -46, opacity: 0, ease: 'power2.inOut' }, 0.52)
+    .to('#ch-hero .hero-console-line', { y: -56, opacity: 0, ease: 'power2.inOut' }, 0.56)
+    .to('#ch-hero .hero-content', { y: -32, opacity: 0, ease: 'power2.inOut' }, 0.65);
 
   // Universal 2026 Text Choreography across ALL headings, paragraphs, cards, labels & pills
   const initTextChoreography = (isRefresh = false) => {
@@ -2141,7 +2386,7 @@ function initSectionsChoreography() {
     const nextId = (prefix = 't-reveal-') => `${prefix}${tid++}`;
 
     // 1. Masked 3D Kinetic Blur + Skew Reveal on ALL visible H2s & Leadership Lead H3
-    document.querySelectorAll('h2:not(.sr-only), h3.about-lead').forEach((heading, idx) => {
+    document.querySelectorAll('h2:not(.sr-only):not(#about-heading):not(#cap-heading):not(#skills-heading):not(#cc-heading):not(#sec-heading):not(#journey-heading):not(#contact-giant), h3.about-lead').forEach((heading, idx) => {
       const words = wrapWordsInNode(heading);
       if (!words.length) return;
       const capWrap = heading.closest('#ch-capabilities');
@@ -2273,11 +2518,6 @@ function initSectionsChoreography() {
     // 6. Contact & Footer Text Reveals (trigger near bottom safely)
     animateTextGroup(document.getElementById('contact-stage'), '.contact-inner .about-copy, .contact-links .pill-btn, .contact-form .field-group label', { stagger: 0.04, start: 'top 96%', once: true });
     animateTextGroup(document.querySelector('.site-footer'), '.footer-copy, .back-top-btn', { stagger: 0.06, start: 'top 98%', once: true });
-
-    if (isRefresh) {
-      // Ensure hero remains crisp if language toggled mid-page
-      gsap.set('.hero-subtitle .reveal-word-inner, .hero-tagline .reveal-word-inner', { clearProps: 'transform,opacity,filter' });
-    }
   };
   window.__refreshHeadingReveals = () => initTextChoreography(true);
   window.__refreshTextReveals = (isRefresh) => initTextChoreography(isRefresh);

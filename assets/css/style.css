@@ -1413,17 +1413,260 @@ body.is-lite .hero-pin-wrap {
 }
 
 .hero-subtitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.8vw, 2.25rem);
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: clamp(1.05rem, 2.5vw, 2.05rem);
+  font-weight: 600;
   color: #FFF9F5;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.02em;
 }
 
 .hero-tagline {
-  max-width: 58ch;
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  max-width: 60ch;
+  font-size: clamp(0.96rem, 1.35vw, 1.15rem);
   color: #F2DDD0;
+}
+
+/* Swishy "Simulation Terminated" Hero Text Effect */
+.sim-term-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 100%;
+  overflow: hidden;
+  padding-block: 8px 6px;
+}
+
+.sim-crt-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: rgba(0, 255, 136, 0.28);
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.35);
+  pointer-events: none;
+  z-index: 3;
+  animation: simCrtSweep 2.4s linear infinite;
+}
+
+@keyframes simCrtSweep {
+  0% { transform: translateY(-4px); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(150px); opacity: 0; }
+}
+
+.sim-term-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35ch;
+  max-width: 100%;
+}
+
+.sim-bracket {
+  display: inline-block;
+  color: #00d4ff;
+  font-size: 1.18em;
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.55);
+  will-change: transform, opacity;
+}
+
+.sim-type-text {
+  position: relative;
+  display: inline;
+  transition: text-shadow 0.4s ease, color 0.4s ease;
+}
+
+.sim-term-block.is-glow .sim-term-title .sim-type-text {
+  color: #E8FFF4;
+  animation: simGlowPulse 2.1s ease-in-out infinite alternate;
+}
+
+@keyframes simGlowPulse {
+  0% {
+    text-shadow: 0 0 8px rgba(0, 255, 136, 0.42), 0 0 18px rgba(0, 212, 255, 0.2);
+  }
+  100% {
+    text-shadow: 0 0 14px rgba(0, 255, 136, 0.85), 0 0 30px rgba(0, 212, 255, 0.45);
+  }
+}
+
+.sim-cursor {
+  display: inline-block;
+  color: #00ff88;
+  font-weight: 700;
+  margin-left: 2px;
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.85);
+  animation: simCursorBlink 0.54s steps(1) infinite;
+}
+
+.sim-cursor.is-hidden {
+  display: none;
+}
+
+@keyframes simCursorBlink {
+  50% { opacity: 0; }
+}
+
+.sim-underline {
+  width: min(460px, 85%);
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #00d4ff 22%, #00ff88 50%, #00d4ff 78%, transparent 100%);
+  opacity: 0.72;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* Chromatic RGB-Split Horizontal Slice Glitch Bursts */
+.sim-type-text.is-glitching::before,
+.sim-type-text.is-glitching::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.75;
+  -webkit-text-stroke: 0;
+}
+
+.sim-type-text.is-glitching::before {
+  color: #ff0040;
+  clip-path: inset(28% 0 42% 0);
+  animation: simGlitchSliceRed 0.16s steps(2) infinite;
+}
+
+.sim-type-text.is-glitching::after {
+  color: #00d4ff;
+  clip-path: inset(60% 0 10% 0);
+  animation: simGlitchSliceCyan 0.16s steps(2) infinite;
+}
+
+@keyframes simGlitchSliceRed {
+  0% { transform: translate(3px, 0); }
+  50% { transform: translate(-2px, 1px); }
+  100% { transform: translate(4px, -1px); }
+}
+
+@keyframes simGlitchSliceCyan {
+  0% { transform: translate(-3px, 0); }
+  50% { transform: translate(2px, -1px); }
+  100% { transform: translate(-4px, 1px); }
+}
+
+body.is-lite .sim-crt-sweep,
+body.is-lite .sim-cursor,
+body.is-lite .sim-term-block.is-glow .sim-term-title .sim-type-text,
+body.is-lite .sim-term-block--light.is-glow .sim-term-heading .sim-type-text,
+body.is-lite .sim-term-block.is-glow .sim-cap-heading .sim-type-text,
+body.is-lite .sim-term-block.is-glow .sim-term-heading .sim-type-text {
+  animation: none;
+}
+
+body.is-lite .sim-cursor {
+  display: none;
+}
+
+body.is-lite .sim-underline {
+  transform: scaleX(1);
+}
+
+.sim-term-block--light .sim-crt-sweep {
+  background: rgba(5, 150, 105, 0.22);
+  box-shadow: 0 0 8px rgba(5, 150, 105, 0.25);
+}
+
+.sim-term-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.45ch;
+  width: 100%;
+}
+
+.sim-about-body {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.sim-term-block--light .sim-bracket {
+  color: #0099B8;
+  text-shadow: 0 0 10px rgba(0, 153, 184, 0.3);
+  line-height: 1.15;
+}
+
+.sim-term-block--light .sim-cursor {
+  color: #059669;
+  text-shadow: 0 0 8px rgba(5, 150, 105, 0.55);
+}
+
+.sim-term-block--light.is-glow .sim-term-heading .sim-type-text {
+  color: var(--text);
+  animation: simGlowPulseLight 2.1s ease-in-out infinite alternate;
+}
+
+@keyframes simGlowPulseLight {
+  0% {
+    text-shadow: 0 0 6px rgba(5, 150, 105, 0.16), 0 0 14px rgba(0, 153, 184, 0.1);
+  }
+  100% {
+    text-shadow: 0 0 12px rgba(5, 150, 105, 0.36), 0 0 22px rgba(0, 153, 184, 0.22);
+  }
+}
+
+.sim-term-block--light .sim-underline {
+  width: min(520px, 100%);
+  background: linear-gradient(90deg, transparent 0%, #0099B8 20%, #059669 50%, #0099B8 80%, transparent 100%);
+  opacity: 0.85;
+}
+
+.sim-cap-wrap {
+  gap: 8px;
+}
+
+.sim-cap-heading {
+  gap: 0.25ch;
+}
+
+.sim-term-block--light.is-glow .sim-cap-heading .sim-type-text:not(.outline-text):not(.outline-cyan) {
+  color: var(--text);
+  animation: simGlowPulseLight 2.1s ease-in-out infinite alternate;
+}
+
+.sim-term-block--light.is-glow .sim-cap-heading .sim-type-text.outline-text,
+.sim-term-block--light.is-glow .sim-cap-heading .sim-type-text.outline-cyan {
+  animation: simGlowPulseLight 2.1s ease-in-out infinite alternate;
+}
+
+.sim-term-block:not(.sim-term-block--light).is-glow .sim-cap-heading .sim-type-text:not(.outline-cyan) {
+  color: #E8FFF4;
+  animation: simGlowPulse 2.1s ease-in-out infinite alternate;
+}
+
+.sim-term-block:not(.sim-term-block--light).is-glow .sim-cap-heading .sim-type-text.outline-cyan {
+  animation: simGlowPulse 2.1s ease-in-out infinite alternate;
+}
+
+.sim-term-block:not(.sim-term-block--light).is-glow .sim-term-heading .sim-type-text {
+  color: #E8FFF4;
+  animation: simGlowPulse 2.1s ease-in-out infinite alternate;
+}
+
+.contact-stage .contact-giant {
+  color: #FFF9F5;
+}
+
+@media (max-width: 640px) {
+  .sim-term-title {
+    font-size: clamp(0.95rem, 4.3vw, 1.35rem);
+  }
+  .sim-underline {
+    width: 100%;
+  }
 }
 
 .hero-console-line {
