@@ -2008,7 +2008,7 @@ function initSectionsChoreography() {
     document.querySelectorAll('h2:not(.sr-only)').forEach((h2, idx) => {
       const words = wrapWordsInNode(h2);
       if (!words.length) return;
-      const pinWrap = h2.closest('#ch-capabilities') || (window.innerWidth < 900 ? h2.closest('#skills-stage-wrap, #timeline-stage-wrap') : null);
+      const capWrap = h2.closest('#ch-capabilities');
       gsap.fromTo(words,
         { yPercent: 115, opacity: 0, filter: 'blur(8px)' },
         {
@@ -2020,9 +2020,9 @@ function initSectionsChoreography() {
           ease: 'power4.out',
           scrollTrigger: {
             id: `h-reveal-${idx}`,
-            trigger: pinWrap || h2,
+            trigger: capWrap || h2,
             start: 'top 94%',
-            end: pinWrap ? 'bottom 8%' : 'bottom 8%',
+            end: capWrap ? 'bottom 8%' : 'bottom 8%',
             toggleActions: 'play none restart reset',
             onEnter: () => window.__emitHeadingParticles?.(h2, 24),
             onEnterBack: () => window.__emitHeadingParticles?.(h2, 24)
@@ -2160,38 +2160,30 @@ function initSectionsChoreography() {
     }
   });
 
-  const bindHorizontalPin = ({ triggerEl, trackEl, counterEl, fillEl, fallbackTotal = 3, pin = true }) => {
-    if (!triggerEl || !trackEl) return;
-    const total = trackEl.children.length || fallbackTotal;
-    const minFill = Math.max(0.16, 1 / total);
-    gsap.to(trackEl, {
-      x: () => -Math.max(0, trackEl.scrollWidth - trackEl.parentElement.clientWidth),
+  // CH.04 CAPABILITIES: Horizontal Pinned Track across all devices (mobile, tablet, desktop)
+  const capTrack = document.getElementById('cap-track');
+  const capCounter = document.getElementById('cap-counter');
+  const capFill = document.getElementById('cap-progress-fill');
+  if (capTrack) {
+    gsap.to(capTrack, {
+      x: () => -Math.max(0, capTrack.scrollWidth - capTrack.parentElement.clientWidth),
       ease: 'none',
       scrollTrigger: {
-        trigger: triggerEl,
-        start: () => pin ? (window.innerWidth < 900 ? 'top 84px' : 'top top') : 'top 84%',
-        end: () => pin ? `+=${Math.max(400, trackEl.scrollWidth - trackEl.parentElement.clientWidth)}` : 'bottom 14%',
-        pin,
-        anticipatePin: pin ? 1 : 0,
-        scrub: 0.55,
+        trigger: '#ch-capabilities',
+        start: 'top top',
+        end: () => `+=${Math.max(400, capTrack.scrollWidth - capTrack.parentElement.clientWidth)}`,
+        pin: true,
+        anticipatePin: 1,
+        scrub: 0.6,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          const idx = Math.min(total, Math.max(1, Math.round(self.progress * (total - 1)) + 1));
-          if (counterEl) counterEl.textContent = `0${idx} / 0${total}`;
-          if (fillEl) fillEl.style.transform = `scaleX(${Math.max(minFill, self.progress)})`;
+          const idx = Math.min(6, Math.max(1, Math.round(self.progress * 5) + 1));
+          if (capCounter) capCounter.textContent = `0${idx} / 06`;
+          if (capFill) capFill.style.transform = `scaleX(${Math.max(0.16, self.progress)})`;
         }
       }
     });
-  };
-
-  // CH.04 CAPABILITIES: Horizontal Pinned Track across all devices (mobile, tablet, desktop)
-  bindHorizontalPin({
-    triggerEl: document.getElementById('ch-capabilities'),
-    trackEl: document.getElementById('cap-track'),
-    counterEl: document.getElementById('cap-counter'),
-    fillEl: document.getElementById('cap-progress-fill'),
-    fallbackTotal: 6
-  });
+  }
 
   document.querySelectorAll('.cap-icon .draw-path').forEach((path) => {
     gsap.to(path, {
@@ -2209,18 +2201,16 @@ function initSectionsChoreography() {
     });
   });
 
-  // CH.05 RADIAL SKILL RINGS (trigger on #skills-stage-wrap on mobile horizontal track)
-  const skillsStageEl = document.getElementById('skills-stage-wrap');
+  // CH.05 RADIAL SKILL RINGS
   document.querySelectorAll('.ring-fill').forEach((circle) => {
     const pct = Number(circle.dataset.pct || 80);
     const offset = 264 - (264 * pct) / 100;
-    const isMobTrack = window.innerWidth < 900 && skillsStageEl;
     gsap.to(circle, {
       strokeDashoffset: offset,
       duration: 1.2,
       ease: 'expo.out',
       scrollTrigger: {
-        trigger: isMobTrack ? skillsStageEl : circle.closest('.ring-card'),
+        trigger: circle.closest('.ring-card'),
         start: 'top 92%',
         end: 'bottom 8%',
         toggleActions: 'play none restart none',
@@ -2295,60 +2285,30 @@ function initSectionsChoreography() {
     }
   });
 
-  // CH.05 SKILLS, CH.07 CASE STUDIES & CH.08 TIMELINE: Mobile uses horizontal pinned tracks matching CH.04 Capabilities; Desktop keeps grid/spine
-  const mmSections = gsap.matchMedia();
-
-  mmSections.add('(max-width: 899px)', () => {
-    bindHorizontalPin({
-      triggerEl: document.getElementById('skills-stage-wrap'),
-      trackEl: document.getElementById('skill-rings-grid'),
-      counterEl: document.getElementById('skills-counter'),
-      fillEl: document.getElementById('skills-progress-fill'),
-      fallbackTotal: 5
-    });
-    bindHorizontalPin({
-      triggerEl: document.getElementById('cases-stage-wrap'),
-      trackEl: document.getElementById('cases-grid'),
-      counterEl: document.getElementById('cases-counter'),
-      fillEl: document.getElementById('cases-progress-fill'),
-      fallbackTotal: 3,
-      pin: false
-    });
-    bindHorizontalPin({
-      triggerEl: document.getElementById('timeline-stage-wrap'),
-      trackEl: document.getElementById('timeline-list'),
-      counterEl: document.getElementById('timeline-counter'),
-      fillEl: document.getElementById('timeline-progress-fill'),
-      fallbackTotal: 5,
-      pin: false
-    });
+  // CH.08 TIMELINE SPINE & ITEMS
+  gsap.to('#timeline-spine-fill', {
+    scaleY: 1,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#timeline-wrap',
+      start: 'top 70%',
+      end: 'bottom 70%',
+      scrub: 0.3
+    }
   });
 
-  mmSections.add('(min-width: 900px)', () => {
-    gsap.to('#timeline-spine-fill', {
-      scaleY: 1,
-      ease: 'none',
+  document.querySelectorAll('.timeline-item').forEach((item) => {
+    gsap.from(item, {
+      y: 28,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'expo.out',
       scrollTrigger: {
-        trigger: '#timeline-wrap',
-        start: 'top 70%',
-        end: 'bottom 70%',
-        scrub: 0.3
+        trigger: item,
+        start: 'top 92%',
+        end: 'bottom 8%',
+        toggleActions: 'play none restart none'
       }
-    });
-
-    document.querySelectorAll('.timeline-item').forEach((item) => {
-      gsap.from(item, {
-        y: 28,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'expo.out',
-        scrollTrigger: {
-          trigger: item,
-          start: 'top 92%',
-          end: 'bottom 8%',
-          toggleActions: 'play none restart none'
-        }
-      });
     });
   });
 
