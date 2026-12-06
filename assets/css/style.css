@@ -164,10 +164,9 @@ body.is-lite #webgl-stage {
   display: none;
 }
 
-/* Preloader disabled for instant slow-network open */
-#preloader,
+/* Preloader */
 html.no-js #preloader {
-  display: none !important;
+  display: none;
 }
 
 #preloader {

@@ -31,7 +31,7 @@ const FEATURES = {
   cursor: true,
   palette: true,
   statusWidget: false,
-  preloader: false,
+  preloader: true,
   shaders: true
 };
 
@@ -757,7 +757,7 @@ function runPreloader() {
       const base = Math.min(82, (elapsed / 900) * 82);
       const bonus = (imgLoaded ? 10 : 0) + (document.readyState === 'complete' ? 8 : 0);
       setProg(base + bonus);
-      if ((progress >= 100 && elapsed > 850) || elapsed > 2200) {
+      if ((progress >= 100 && elapsed > 850) || elapsed > 1300) {
         setProg(100);
         storage.set(sessionStorage, 'khalid_booted', '1');
         setTimeout(() => {
