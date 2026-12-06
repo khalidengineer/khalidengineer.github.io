@@ -20,7 +20,8 @@ const ASSETS = {
     walking: 'assets/videos/vid-02-walking.mp4',
     network: 'assets/videos/vid-03-network.mp4',
     dashboard: 'assets/videos/vid-04-dashboard.mp4',
-    closing: 'assets/videos/vid-05-closing.mp4'
+    closing: 'assets/videos/vid-05-closing.mp4',
+    portrait3d: 'assets/videos/vid-06-portrait-3d.mp4'
   }
 };
 
@@ -30,7 +31,7 @@ const FEATURES = {
   cursor: true,
   palette: true,
   statusWidget: false,
-  preloader: true,
+  preloader: false,
   shaders: true
 };
 
@@ -53,13 +54,13 @@ const CONTENT = {
     heroRole: 'Senior IT Executive & Web Dashboard Developer',
     tagline: 'Managing multi-site IT across 30+ outlets & 50+ cloud kitchens, POS/CCTV systems, M365, and web dashboards.',
     ch01Label: '01 / COMMAND INITIALIZATION',
-    ch02Label: '02 / OPERATOR PROFILE',
-    ch03Label: '03 / INFRASTRUCTURE',
-    ch04Label: '04 / CAPABILITIES',
-    ch05Label: '05 / NETWORK & SKILLS',
-    ch06Label: '06 / COMMAND CENTER',
-    ch07Label: '07 / SECURITY & CASE STUDIES',
-    ch08Label: '08 / JOURNEY, CERTS & CONTACT',
+    ch02Label: '03 / OPERATOR PROFILE',
+    ch03Label: '04 / INFRASTRUCTURE',
+    ch04Label: '05 / CAPABILITIES',
+    ch05Label: '06 / NETWORK & SKILLS',
+    ch06Label: '07 / COMMAND CENTER',
+    ch07Label: '08 / CONTROL & CASE STUDIES',
+    ch08Label: '09 / JOURNEY, CERTS & CONTACT',
     aboutLead: 'Senior IT Executive • 5+ yrs in IT Ops & Web Dashboards.',
     aboutBody: 'I am Mohammad Khalid (known professionally as MD Khalid). Skilled in hardware & software configuration, POS, EDC, Hikvision CCTV, DMB displays, Google Workspace, Microsoft 365, IT asset & vendor procurement, and interactive Power BI / web dashboards — keeping 30+ dining outlets and 50+ cloud kitchens reliable and efficient.',
     statYears: 'Years Experience',
@@ -108,62 +109,75 @@ const CONTENT = {
     formSubmit: 'Transmit Message',
     footerCopy: '© 2026 Mohammad Khalid (MD Khalid) — Senior IT Executive • Sector 22, Gurugram, India. All rights reserved.',
     backToTop: 'BACK TO TOP',
+    webdevTag: '02 / WEB DEVELOPMENT & STACK',
+    webdevTitleA: 'PROGRAMMING',
+    webdevTitleB: 'WEB STACK',
+    webdevSub: 'Building fast websites, interactive operational dashboards, REST APIs, and cloud-connected business platforms across top programming languages and enterprise tools.',
+    webdevLearning: 'Always learning new technologies',
+    webdevBentoBtn: 'Open Interactive Bento →',
+    wdCard1Title: 'Interactive Web Dashboards',
+    wdCard1Desc: 'Real-time operational dashboards, KPI views, and automated Excel / Power BI reporting interfaces.',
+    wdCard2Title: 'Modern Responsive Websites',
+    wdCard2Desc: 'High-speed, SEO-ready business websites and portfolios built with HTML5, CSS3, Bootstrap, Tailwind & JS.',
+    wdCard3Title: 'Backend, Databases & GitHub',
+    wdCard3Desc: 'Clean website backend handling, PHP & Node.js APIs, SQL databases, and version-controlled deployments.',
     chapters: [
       { id: '#ch-hero', num: '01', name: 'Initialization', img: 'hero' },
-      { id: '#ch-about', num: '02', name: 'Operator Profile', img: 'hero' },
-      { id: '#ch-infrastructure', num: '03', name: 'Infrastructure', img: 'serverRoom' },
-      { id: '#ch-capabilities', num: '04', name: 'Capabilities', img: 'cloud' },
-      { id: '#ch-skills', num: '05', name: 'Network & Skills', img: 'network' },
-      { id: '#ch-command', num: '06', name: 'Command Center', img: 'commandCenter' },
-      { id: '#ch-security', num: '07', name: 'Control & Cases', img: 'security' },
-      { id: '#ch-contact', num: '08', name: 'Journey & Contact', img: 'contact' }
+      { id: '#sec-webdev', num: '02', name: 'Web Stack', img: 'commandCenter' },
+      { id: '#ch-about', num: '03', name: 'Operator Profile', img: 'hero' },
+      { id: '#ch-infrastructure', num: '04', name: 'Infrastructure', img: 'serverRoom' },
+      { id: '#ch-capabilities', num: '05', name: 'Capabilities', img: 'cloud' },
+      { id: '#ch-skills', num: '06', name: 'Network & Skills', img: 'network' },
+      { id: '#ch-command', num: '07', name: 'Command Center', img: 'commandCenter' },
+      { id: '#ch-security', num: '08', name: 'Control & Cases', img: 'security' },
+      { id: '#ch-contact', num: '09', name: 'Journey & Contact', img: 'contact' }
     ],
     capabilities: [
       {
         title: 'Multi-Site Outlet & Kitchen IT',
-        desc: 'End-to-end IT infrastructure management across 30+ dining outlets and 50+ cloud kitchens, including new store IT launch deployments.',
+        desc: 'End-to-end IT operations across 30+ dining outlets & 50+ cloud kitchens, including new store IT setups.',
         img: 'serverRoom',
-        tags: ['30+ Outlets', '50+ Kitchens', 'New Store Setup', 'ISP Ops'],
+        tags: ['30+ Outlets', '50+ Kitchens', 'Store Launch', 'ISP Ops'],
         svg: '<rect x="5" y="6" width="26" height="8" rx="2" class="draw-path"/><rect x="5" y="18" width="26" height="8" rx="2" class="draw-path"/><circle cx="10" cy="10" r="1"/><circle cx="10" cy="22" r="1"/>'
       },
       {
         title: 'POS, EDC, Printers & DMB',
-        desc: 'Installation, configuration, and troubleshooting of POS systems, EDC payment terminals, thermal printers, scanners, and DMB display screens.',
+        desc: 'Setup and support of POS systems, EDC payment machines, thermal printers, scanners & DMB screens.',
         img: 'commandCenter',
         tags: ['POS Systems', 'EDC Machines', 'Thermal Printers', 'DMB Displays'],
         svg: '<circle cx="18" cy="8" r="3" class="draw-path"/><circle cx="8" cy="26" r="3" class="draw-path"/><circle cx="28" cy="26" r="3" class="draw-path"/><path d="M18 11v6m0 0l-8 6m8-6l8 6" class="draw-path"/>'
       },
       {
         title: 'CCTV, Hikvision & Biometrics',
-        desc: 'Planned CCTV layouts, optimized camera placement, DVR/NVR surveillance configuration, Hikvision user access, and ESSL biometric attendance & backups.',
+        desc: 'CCTV layout planning, DVR/NVR setup, Hikvision user access & ESSL biometric attendance backups.',
         img: 'security',
         tags: ['Hikvision CCTV', 'DVR / NVR', 'ESSL Biometric', 'Surveillance'],
         svg: '<path d="M18 4L7 8v9c0 7.5 4.8 13.6 11 15 6.2-1.4 11-7.5 11-15V8L18 4z" class="draw-path"/><path d="M13 18l3.5 3.5L24 14" class="draw-path"/>'
       },
       {
         title: 'Google Workspace & M365 Admin',
-        desc: 'Administration and troubleshooting for Google Workspace, Microsoft 365, MS Office, Outlook, user accounts, and secure organizational permissions.',
+        desc: 'Google Workspace, Microsoft 365, MS Office & Outlook administration with secure user access control.',
         img: 'cloud',
         tags: ['Google Workspace', 'Microsoft 365', 'Outlook / Office', 'Access Control'],
         svg: '<path d="M10 26h17a5 5 0 0 0 .8-9.9A7 7 0 0 0 14 14a5.5 5.5 0 0 0-4 12z" class="draw-path"/>'
       },
       {
         title: 'Hardware, Imaging & Remote Ops',
-        desc: 'Desktop, laptop, printer & peripheral troubleshooting, OS system imaging, preventive maintenance, and rapid remote support via AnyDesk, TeamViewer, UltraViewer & RDP.',
+        desc: 'Laptop/printer troubleshooting, OS imaging, preventive upkeep & remote support via AnyDesk/TeamViewer.',
         img: 'network',
         tags: ['System Imaging', 'AnyDesk / RDP', 'TeamViewer', 'UltraViewer'],
         svg: '<path d="M4 22h6l4-10 5 14 4-8 3 4h6" class="draw-path"/>'
       },
       {
         title: 'IT Assets, Vendors & Ticketing',
-        desc: 'IT inventory & asset tracking, stock management, vendor coordination, product procurement, cost negotiations, ISP escalation, and ticketing workflows.',
+        desc: 'IT inventory tracking, vendor procurement & cost negotiations, ISP escalation & ticketing workflows.',
         img: 'team',
         tags: ['Asset Inventory', 'Procurement', 'Vendor Costing', 'Ticketing Tools'],
         svg: '<path d="M9 11l6 6-6 6M19 23h8" class="draw-path"/><rect x="4" y="5" width="28" height="26" rx="4" class="draw-path"/>'
       },
       {
         title: 'Data Visualization & Web Dashboards',
-        desc: 'Excel & Power BI operational reporting, interactive web dashboards, website backend handling, and full-stack development using HTML, CSS, Bootstrap, JavaScript, PHP & GitHub.',
+        desc: 'Excel & Power BI reporting, interactive web dashboards, PHP/JS backend & GitHub version control.',
         img: 'cloud',
         tags: ['Power BI & Excel', 'HTML / CSS / JS', 'Bootstrap / PHP', 'GitHub'],
         svg: '<path d="M13 12l-6 6 6 6M23 12l6 6-6 6M20 9l-4 18" class="draw-path"/>'
@@ -255,13 +269,13 @@ const CONTENT = {
     heroRole: 'सीनियर आईटी एग्जीक्यूटिव और वेब डैशबोर्ड डेवलपर',
     tagline: '30+ आउटलेट्स और 50+ क्लाउड किचन का IT इंफ्रास्ट्रक्चर, POS/CCTV, M365 और वेब डैशबोर्ड संचालन।',
     ch01Label: '01 / कमांड इनिशियलाइज़ेशन',
-    ch02Label: '02 / ऑपरेटर प्रोफ़ाइल',
-    ch03Label: '03 / इन्फ्रास्ट्रक्चर',
-    ch04Label: '04 / क्षमताएं',
-    ch05Label: '05 / नेटवर्क और कौशल',
-    ch06Label: '06 / कमांड सेंटर',
-    ch07Label: '07 / नियंत्रण और केस स्टडी',
-    ch08Label: '08 / सफ़र, सर्टिफिकेट्स और संपर्क',
+    ch02Label: '03 / ऑपरेटर प्रोफ़ाइल',
+    ch03Label: '04 / इन्फ्रास्ट्रक्चर',
+    ch04Label: '05 / क्षमताएं',
+    ch05Label: '06 / नेटवर्क और कौशल',
+    ch06Label: '07 / कमांड सेंटर',
+    ch07Label: '08 / नियंत्रण और केस स्टडी',
+    ch08Label: '09 / सफ़र, सर्टिफिकेट्स और संपर्क',
     aboutLead: 'Senior IT Executive • 5+ वर्ष IT ऑप्स व वेब डैशबोर्ड।',
     aboutBody: 'मैं Mohammad Khalid (MD Khalid) हूँ। हार्डवेयर व सॉफ्टवेयर कॉन्फ़िगरेशन, POS, EDC, Hikvision CCTV, DMB डिस्प्ले, Google Workspace, Microsoft 365, IT एसेट व वेंडर प्रोक्योरमेंट, और Power BI / वेब डैशबोर्ड के साथ 30+ डाइनिंग आउटलेट्स और 50+ क्लाउड किचन का निर्बाध संचालन।',
     statYears: 'वर्षों का अनुभव',
@@ -310,15 +324,28 @@ const CONTENT = {
     formSubmit: 'संदेश भेजें',
     footerCopy: '© 2026 Mohammad Khalid (MD Khalid) — Senior IT Executive • Sector 22, Gurugram, India. सर्वाधिकार सुरक्षित।',
     backToTop: 'ऊपर जाएं',
+    webdevTag: '02 / वेब डेवलपमेंट और स्टैक',
+    webdevTitleA: 'प्रोग्रामिंग',
+    webdevTitleB: 'वेब स्टैक',
+    webdevSub: 'तेज़ वेबसाइट्स, इंटरैक्टिव ऑपरेशनल डैशबोर्ड, REST API और क्लाउड-कनेक्टेड बिज़नेस प्लेटफॉर्म्स का निर्माण।',
+    webdevLearning: 'निरंतर नई तकनीकें सीखना',
+    webdevBentoBtn: 'इंटरैक्टिव बेंटो देखें →',
+    wdCard1Title: 'इंटरैक्टिव वेब डैशबोर्ड',
+    wdCard1Desc: 'रीयल-टाइम ऑपरेशनल डैशबोर्ड, KPI व्यू और ऑटोमेटेड Excel / Power BI रिपोर्टिंग इंटरफ़ेस।',
+    wdCard2Title: 'मॉडर्न रिस्पॉन्सिव वेबसाइट्स',
+    wdCard2Desc: 'HTML5, CSS3, Bootstrap, Tailwind व JS से बनी तेज़ और SEO-रेडी बिज़नेस वेबसाइट्स।',
+    wdCard3Title: 'बैकएंड, डेटाबेस और GitHub',
+    wdCard3Desc: 'PHP व Node.js APIs, MySQL/SQL डेटाबेस और GitHub वर्ज़न कंट्रोल डिप्लॉयमेंट।',
     chapters: [
       { id: '#ch-hero', num: '01', name: 'प्रारंभ', img: 'hero' },
-      { id: '#ch-about', num: '02', name: 'प्रोफ़ाइल', img: 'hero' },
-      { id: '#ch-infrastructure', num: '03', name: 'इन्फ्रास्ट्रक्चर', img: 'serverRoom' },
-      { id: '#ch-capabilities', num: '04', name: 'क्षमताएं', img: 'cloud' },
-      { id: '#ch-skills', num: '05', name: 'नेटवर्क व कौशल', img: 'network' },
-      { id: '#ch-command', num: '06', name: 'कमांड सेंटर', img: 'commandCenter' },
-      { id: '#ch-security', num: '07', name: 'नियंत्रण व केस', img: 'security' },
-      { id: '#ch-contact', num: '08', name: 'सफ़र व संपर्क', img: 'contact' }
+      { id: '#sec-webdev', num: '02', name: 'वेब स्टैक', img: 'commandCenter' },
+      { id: '#ch-about', num: '03', name: 'प्रोफ़ाइल', img: 'hero' },
+      { id: '#ch-infrastructure', num: '04', name: 'इन्फ्रास्ट्रक्चर', img: 'serverRoom' },
+      { id: '#ch-capabilities', num: '05', name: 'क्षमताएं', img: 'cloud' },
+      { id: '#ch-skills', num: '06', name: 'नेटवर्क व कौशल', img: 'network' },
+      { id: '#ch-command', num: '07', name: 'कमांड सेंटर', img: 'commandCenter' },
+      { id: '#ch-security', num: '08', name: 'नियंत्रण व केस', img: 'security' },
+      { id: '#ch-contact', num: '09', name: 'सफ़र व संपर्क', img: 'contact' }
     ],
     capabilities: [
       {
@@ -594,7 +621,8 @@ const liteMode = {
     const params = new URLSearchParams(window.location.search);
     const forced = params.get('lite') === '1' || storage.get(localStorage, 'khalid_lite') === '1';
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = navigator.connection && navigator.connection.saveData === true;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const saveData = Boolean(conn && (conn.saveData === true || /slow-2g|2g/i.test(conn.effectiveType || '')));
     let hasWebGL = false;
     try {
       const testCanvas = document.createElement('canvas');
@@ -617,37 +645,72 @@ const liteMode = {
    MODULE: media hydration & error-free dark gradient fallback
 ========================================================================= */
 function initMediaFallbacks() {
-  document.querySelectorAll('video source[data-src]').forEach((src) => {
-    const key = src.getAttribute('data-src');
-    if (ASSETS.videos[key]) src.setAttribute('src', ASSETS.videos[key]);
-  });
-
   document.querySelectorAll('img').forEach((img) => {
     img.addEventListener('error', () => {
       img.closest('.media-frame')?.classList.add('is-broken');
     }, { once: true });
   });
 
-  document.querySelectorAll('video').forEach((vid) => {
-    const source = vid.querySelector('source');
+  const hydrateVideo = (vid) => {
+    if (!vid || vid.dataset.hydrated === '1') return;
+    vid.dataset.hydrated = '1';
+    const source = vid.querySelector('source[data-src]');
+    if (source) {
+      const key = source.getAttribute('data-src');
+      if (ASSETS.videos[key]) source.setAttribute('src', ASSETS.videos[key]);
+    }
     const markBroken = () => vid.closest('.media-frame')?.classList.add('is-broken');
     vid.addEventListener('error', markBroken, { once: true });
     if (source) source.addEventListener('error', markBroken, { once: true });
-    if (!liteMode.active) vid.load();
-  });
+    vid.load();
+  };
 
-  if (!liteMode.active && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
+  if (liteMode.active) return;
+
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const isSlow3G = Boolean(conn && /3g/i.test(conn.effectiveType || ''));
+
+  // Defer Hero ambient video hydration slightly so critical text & poster paint first
+  const heroVid = document.getElementById('hero-video');
+  if (heroVid && !isSlow3G) {
+    const idleFn = window.requestIdleCallback || ((cb) => setTimeout(cb, 250));
+    idleFn(() => {
+      hydrateVideo(heroVid);
+      heroVid.play().catch(() => {});
+    });
+  }
+
+  // Lazy-hydrate and play/pause all videos only when near viewport (saves MBs on slow mobile)
+  if ('IntersectionObserver' in window) {
+    const loadObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const v = entry.target;
+        // On slow 3G, keep heavy ambient loop videos on crisp poster while still loading interactive scrub videos
+        if (isSlow3G && v.classList.contains('lazy-video')) return;
+        hydrateVideo(v);
+        loadObserver.unobserve(v);
+      });
+    }, { rootMargin: '500px 0px', threshold: 0.01 });
+
+    const playObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const v = entry.target;
+        if (v.dataset.hydrated !== '1') return;
         if (entry.isIntersecting) {
           v.play().catch(() => {});
         } else {
           v.pause();
         }
       });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('video.lazy-video').forEach((v) => io.observe(v));
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('video').forEach((v) => {
+      loadObserver.observe(v);
+      if (v.classList.contains('lazy-video')) playObserver.observe(v);
+    });
+  } else {
+    document.querySelectorAll('video').forEach(hydrateVideo);
   }
 }
 
@@ -998,7 +1061,8 @@ function initScrollSystem() {
 
   if (!liteMode.active && window.Lenis) {
     lenisInstance = new window.Lenis({
-      duration: 1.15,
+      duration: 1.35,
+      wheelMultiplier: 0.92,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true
     });
@@ -1218,24 +1282,7 @@ const webglController = {
       }
     `;
 
-    const aboutView = FEATURES.shaders && aboutBox ? createImageShaderView(ASSETS.images.hero, `
-      uniform sampler2D uTex;
-      uniform float uTime;
-      uniform float uHover;
-      uniform vec2 uMouse;
-      uniform float uTexAspect;
-      uniform float uBoxAspect;
-      varying vec2 vUv;
-      ${coverUVChunk}
-      void main(){
-        float dist = distance(vUv, uMouse);
-        float ripple = sin(dist * 26.0 - uTime * 5.0) * exp(-dist * 4.0) * 0.025 * uHover;
-        vec2 baseUv = coverUV(vUv, uTexAspect, uBoxAspect);
-        vec2 uv = baseUv + normalize(vUv - uMouse + 0.0001) * ripple;
-        vec4 col = texture2D(uTex, clamp(uv, 0.0, 1.0));
-        gl_FragColor = vec4(col.rgb, clamp(uHover, 0.0, 1.0));
-      }
-    `) : null;
+    const aboutView = null;
 
     const secView = FEATURES.shaders && secBox ? createImageShaderView(ASSETS.images.security, `
       uniform sampler2D uTex;
@@ -1574,7 +1621,7 @@ function initCursor() {
   });
 
   // 3D Mouse Tilt on interactive cards (delegated so i18n re-renders keep working)
-  const tiltSelector = '.stat-card, .currently-card, .kpi-card, .pillar-card, .case-card, .timeline-card, .lead-stat, .portrait-frame';
+  const tiltSelector = '.stat-card, .currently-card, .kpi-card, .pillar-card, .case-card, .timeline-card, .lead-stat';
   document.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     const card = e.target.closest(tiltSelector);
@@ -1582,13 +1629,30 @@ function initCursor() {
     const r = card.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;
-    card.style.transform = `perspective(1000px) rotateX(${((0.5 - py) * 7).toFixed(2)}deg) rotateY(${((px - 0.5) * 7).toFixed(2)}deg)`;
+    if (window.gsap) {
+      window.gsap.to(card, {
+        rotateX: (0.5 - py) * 6,
+        rotateY: (px - 0.5) * 6,
+        transformPerspective: 1000,
+        duration: 0.22,
+        ease: 'power2.out',
+        overwrite: 'auto'
+      });
+    }
   }, { passive: true });
 
   document.addEventListener('pointerout', (e) => {
     const card = e.target.closest(tiltSelector);
     if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
-      card.style.transform = '';
+      if (window.gsap) {
+        window.gsap.to(card, {
+          rotateX: 0,
+          rotateY: 0,
+          duration: 0.35,
+          ease: 'power2.out',
+          overwrite: 'auto'
+        });
+      }
     }
   });
 
@@ -1918,7 +1982,7 @@ function initStatusWidget() {
 function initLiteScrollReveals() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;
-  const targets = document.querySelectorAll('.glass-card:not(.is-in), section:not(#ch-hero) h2:not(.sr-only):not(.is-in), .timeline-item:not(.is-in), .about-secondary-media:not(.is-in), .leadership-media:not(.is-in), #security-shader-box:not(.is-in)');
+  const targets = document.querySelectorAll('.glass-card:not(.is-in), section:not(#ch-hero) h2:not(.sr-only):not(.is-in), .timeline-item:not(.is-in), .leadership-media:not(.is-in), #security-shader-box:not(.is-in)');
   if (!targets.length) return;
   targets.forEach((el) => el.classList.add('lite-reveal'));
   const obs = new IntersectionObserver((entries) => {
@@ -2241,6 +2305,20 @@ function initSectionsChoreography() {
     initialDelayMs: 60
   });
 
+  registerScrollSimBlock('#sim-webdev-block', {
+    blockEl: document.getElementById('sim-webdev-block'),
+    primaryEl: document.getElementById('sim-webdev-a'),
+    primaryCur: document.getElementById('sim-webdev-cur-a'),
+    primaryFallbackKey: 'webdevTitleA',
+    secondaryEl: document.getElementById('sim-webdev-b'),
+    secondaryCur: document.getElementById('sim-webdev-cur-b'),
+    secondaryFallbackKey: 'webdevTitleB',
+    underlineEl: document.getElementById('sim-webdev-underline'),
+    primaryDurationMs: 560,
+    secondaryDurationMs: 620,
+    initialDelayMs: 60
+  });
+
   registerScrollSimBlock('#sim-skills-block', {
     blockEl: document.getElementById('sim-skills-block'),
     primaryEl: document.getElementById('sim-skills-a'),
@@ -2536,11 +2614,14 @@ function initSectionsChoreography() {
     });
   });
 
-  // CH.02 ABOUT: Portrait clip reveal, SplitText line masks, bidirectional counters
+  // CH.03 ABOUT: 360° Portrait Video Scroll-Scrub + Interactive Mouse 3D Tilt & Scrub
+  const portraitBox = document.getElementById('about-portrait-box');
+  const portraitVid = document.getElementById('about-portrait-video');
+
   gsap.from('#about-portrait-box', {
-    clipPath: 'inset(18% 0% 18% 0%)',
-    scale: 1.08,
-    duration: 1.1,
+    clipPath: 'inset(14% 0% 14% 0%)',
+    scale: 1.05,
+    duration: 1.0,
     ease: 'expo.out',
     scrollTrigger: {
       trigger: '#about-portrait-box',
@@ -2549,6 +2630,75 @@ function initSectionsChoreography() {
       toggleActions: 'play none restart none'
     }
   });
+
+  if (portraitVid && portraitBox) {
+    let scrollProgress = 0;
+    let mouseHovering = false;
+    let mouseRatio = 0.5;
+    let scrubRaf = null;
+    let smoothedTime = 0;
+
+    const getScrollRatio = () => 0.5 + scrollProgress * 0.5;
+
+    const syncPortraitFrame = () => {
+      scrubRaf = null;
+      if (portraitVid.readyState < 1 || !isFinite(portraitVid.duration) || portraitVid.duration <= 0) return;
+      if (!portraitVid.paused) portraitVid.pause();
+      const target = (mouseHovering ? mouseRatio : getScrollRatio()) * portraitVid.duration;
+      smoothedTime += (target - smoothedTime) * 0.42;
+      if (!portraitVid.seeking && Math.abs(portraitVid.currentTime - smoothedTime) > 0.008) {
+        portraitVid.currentTime = Math.max(0, Math.min(portraitVid.duration - 0.02, smoothedTime));
+      }
+      if (Math.abs(target - smoothedTime) > 0.008 || portraitVid.seeking) {
+        scrubRaf = requestAnimationFrame(syncPortraitFrame);
+      }
+    };
+
+    const scheduleSync = () => {
+      if (!scrubRaf) scrubRaf = requestAnimationFrame(syncPortraitFrame);
+    };
+
+    portraitVid.addEventListener('seeked', scheduleSync);
+    portraitVid.addEventListener('loadedmetadata', () => {
+      if (isFinite(portraitVid.duration) && portraitVid.duration > 0) {
+        smoothedTime = getScrollRatio() * portraitVid.duration;
+        portraitVid.currentTime = Math.max(0, Math.min(portraitVid.duration - 0.02, smoothedTime));
+      }
+    }, { once: true });
+
+    ST.create({
+      trigger: '#ch-about .about-story',
+      start: 'top 76%',
+      end: 'bottom 58%',
+      scrub: true,
+      onUpdate: (self) => {
+        scrollProgress = self.progress;
+        if (!mouseHovering) scheduleSync();
+      }
+    });
+
+    portraitBox.addEventListener('pointerenter', () => {
+      mouseHovering = true;
+    });
+
+    portraitBox.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = portraitBox.getBoundingClientRect();
+      const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      portraitBox.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      portraitBox.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      portraitBox.style.transform = `perspective(950px) rotateX(${((0.5 - py) * 10).toFixed(2)}deg) rotateY(${((px - 0.5) * 12).toFixed(2)}deg)`;
+      mouseRatio = 1 - px;
+      scheduleSync();
+    });
+
+    portraitBox.addEventListener('pointerleave', () => {
+      mouseHovering = false;
+      portraitBox.style.transform = '';
+      scheduleSync();
+    });
+  }
 
   document.querySelectorAll('.split-lines:not(h1):not(h2):not(.about-copy)').forEach((el) => {
     const split = new SplitTextLite(el, { type: 'lines' });
@@ -2649,50 +2799,39 @@ function initSectionsChoreography() {
     }
   });
 
-  // CH.02 ABOUT: Scroll-scrubbed media clip & staggered card depth
-  gsap.fromTo('.about-secondary-media',
-    { clipPath: 'inset(10% 4% 10% 4% round 16px)', scale: 0.96 },
+  // CH.03 ABOUT: Staggered card depth (clearProps prevents transform collision with sibling cards)
+  gsap.fromTo('#about-stats .stat-card',
+    { y: 16, opacity: 0 },
     {
-      clipPath: 'inset(0% 0% 0% 0% round 16px)',
-      scale: 1,
-      ease: 'none',
+      y: 0,
+      opacity: 1,
+      duration: 0.65,
+      stagger: 0.06,
+      ease: 'power3.out',
+      clearProps: 'transform',
       scrollTrigger: {
-        trigger: '.about-secondary-media',
-        start: 'top 90%',
-        end: 'top 42%',
-        scrub: 0.4
+        trigger: '#about-stats',
+        start: 'top 92%',
+        toggleActions: 'play none none none'
       }
     }
   );
 
-  gsap.from('#about-stats .stat-card', {
-    y: 34,
-    scale: 0.94,
-    opacity: 0,
-    duration: 0.75,
-    stagger: 0.08,
-    ease: 'power4.out',
-    scrollTrigger: {
-      trigger: '#about-stats',
-      start: 'top 92%',
-      end: 'bottom 8%',
-      toggleActions: 'play none restart none'
+  gsap.fromTo('.currently-card',
+    { y: 16, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 0.7,
+      ease: 'expo.out',
+      clearProps: 'transform',
+      scrollTrigger: {
+        trigger: '.currently-card',
+        start: 'top 92%',
+        toggleActions: 'play none none none'
+      }
     }
-  });
-
-  gsap.from('.currently-card', {
-    y: 28,
-    scale: 0.97,
-    opacity: 0,
-    duration: 0.8,
-    ease: 'expo.out',
-    scrollTrigger: {
-      trigger: '.currently-card',
-      start: 'top 92%',
-      end: 'bottom 8%',
-      toggleActions: 'play none restart none'
-    }
-  });
+  );
 
   // CH.04 CAPABILITIES: Horizontal Pinned Track across all devices (mobile, tablet, desktop)
   const capTrack = document.getElementById('cap-track');
@@ -2705,10 +2844,10 @@ function initSectionsChoreography() {
       scrollTrigger: {
         trigger: '#ch-capabilities',
         start: 'top top',
-        end: () => `+=${Math.max(400, capTrack.scrollWidth - capTrack.parentElement.clientWidth)}`,
+        end: () => `+=${Math.max(700, Math.round((capTrack.scrollWidth - capTrack.parentElement.clientWidth) * 1.15))}`,
         pin: true,
         anticipatePin: 1,
-        scrub: 0.6,
+        scrub: 1.05,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           const cards = [...capTrack.children];
@@ -2736,6 +2875,76 @@ function initSectionsChoreography() {
         onEnterBack: () => { capsRevealed = true; }
       }
     });
+  });
+
+  // WEB DEV SCROLL CHOREOGRAPHY (Seamless flow + scroll-scrubbed icon rows + 3D card reveals)
+  gsap.from('#sec-webdev .webdev-meta-row', {
+    y: 20,
+    opacity: 0,
+    duration: 0.7,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '#sec-webdev .webdev-top',
+      start: 'top 90%',
+      end: 'bottom 10%',
+      toggleActions: 'play none restart none'
+    }
+  });
+
+  gsap.from('#sec-webdev .webdev-marquee-wrap', {
+    y: 36,
+    opacity: 0,
+    duration: 0.85,
+    ease: 'expo.out',
+    scrollTrigger: {
+      trigger: '#sec-webdev .webdev-marquee-wrap',
+      start: 'top 92%',
+      end: 'bottom 8%',
+      toggleActions: 'play none restart none'
+    }
+  });
+
+  gsap.fromTo('#sec-webdev .webdev-scroll-row--1',
+    { x: 60 },
+    {
+      x: -140,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#sec-webdev',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 0.65
+      }
+    }
+  );
+
+  gsap.fromTo('#sec-webdev .webdev-scroll-row--2',
+    { x: -140 },
+    {
+      x: 60,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#sec-webdev',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 0.65
+      }
+    }
+  );
+
+  gsap.from('#sec-webdev .webdev-mini-card', {
+    y: 30,
+    rotateX: 8,
+    opacity: 0,
+    duration: 0.75,
+    stagger: 0.1,
+    ease: 'power4.out',
+    scrollTrigger: {
+      trigger: '#sec-webdev .webdev-cards-grid',
+      start: 'top 92%',
+      end: 'bottom 8%',
+      toggleActions: 'play none restart none'
+    }
   });
 
   // CH.05 RADIAL SKILL RINGS & TERMINAL
@@ -3233,6 +3442,31 @@ function initModalsAndForms() {
   });
 }
 
+function initWebDevMarquee() {
+  document.querySelectorAll('.webdev-marquee').forEach((track) => {
+    const group = track.querySelector('[data-marquee-group]');
+    if (!group || track.children.length > 1) return;
+    const clone = group.cloneNode(true);
+    clone.removeAttribute('data-marquee-group');
+    clone.setAttribute('aria-hidden', 'true');
+    track.appendChild(clone);
+  });
+
+  if (liteMode.active) return;
+  document.querySelectorAll('#sec-webdev .webdev-tile').forEach((tile) => {
+    tile.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = tile.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      tile.style.transform = `perspective(700px) translateY(-6px) scale(1.04) rotateX(${((0.5 - py) * 14).toFixed(2)}deg) rotateY(${((px - 0.5) * 16).toFixed(2)}deg)`;
+    });
+    tile.addEventListener('pointerleave', () => {
+      tile.style.transform = '';
+    });
+  });
+}
+
 /* =========================================================================
    BOOT SEQUENCE
 ========================================================================= */
@@ -3240,6 +3474,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   document.documentElement.classList.remove('no-js');
   liteMode.detect();
   initMediaFallbacks();
+  initWebDevMarquee();
   applyLanguage(currentLang, false);
   initTerminal();
   initStatusWidget();

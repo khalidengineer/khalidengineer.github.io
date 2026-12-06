@@ -30,5 +30,5 @@
 - **Data & Web**: Power BI, Excel Automation, HTML5, CSS3, Bootstrap, JavaScript, PHP, GitHub Version Control.
 
 ## Pages
-- [Home / Cinematic Portfolio](https://khalidengineer.github.io/): Interactive 8-chapter portfolio covering profile, multi-site IT capabilities, skills, operational dashboards, case studies, career timeline, certifications, and contact.
+- [Home / Cinematic Portfolio](https://khalidengineer.github.io/): Interactive 9-chapter portfolio covering profile, multi-site IT capabilities, programming & web stack, skills, operational dashboards, case studies, career timeline, certifications, and contact.
 - [Bento Portfolio Edition](https://khalidengineer.github.io/bento-portfolio.html): Compact bento-grid portfolio highlighting IT stack, web dashboards, and contact links.

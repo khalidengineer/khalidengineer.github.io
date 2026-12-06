@@ -198,7 +198,8 @@
   }
   </script>
 
-  <!-- Fonts -->
+  <!-- Preload Critical Hero Poster + Fonts -->
+  <link rel="preload" as="image" href="assets/images/img-01-hero.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -249,7 +250,7 @@
   <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
   <nav class="chapter-dots" id="chapter-dots" aria-label="Chapter progress navigation"></nav>
   <div class="chapter-counter-hud" id="chapter-counter-hud" aria-live="polite">
-    CHAPTER <strong id="hud-chapter-num">01</strong> / 08
+    CHAPTER <strong id="hud-chapter-num">01</strong> / 09
   </div>
 
   <!-- Fixed Minimal Header -->
@@ -290,7 +291,7 @@
     </nav>
     <div class="nav-preview-wrap" aria-hidden="true">
       <div class="nav-preview-frame media-frame rim-light">
-        <img id="nav-preview-img" src="assets/images/img-01-hero.jpg" alt="" decoding="async">
+        <img id="nav-preview-img" src="assets/images/img-01-hero.jpg" alt="" loading="lazy" decoding="async">
       </div>
       <div class="nav-preview-caption" id="nav-preview-caption">01 / COMMAND INITIALIZATION</div>
     </div>
@@ -317,7 +318,7 @@
   <canvas id="mouse-particles" aria-hidden="true"></canvas>
   <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
   <div class="mouse-follow-img" id="mouse-follow-img" aria-hidden="true">
-    <img id="mouse-follow-el" src="assets/images/img-01-hero.jpg" alt="">
+    <img id="mouse-follow-el" src="assets/images/img-01-hero.jpg" alt="" loading="lazy" decoding="async">
     <div class="mouse-follow-caption" id="mouse-follow-cap"></div>
   </div>
   <div class="custom-cursor-dot" id="cursor-dot" aria-hidden="true"></div>
@@ -327,7 +328,7 @@
   <div class="toast-msg" id="toast-msg" role="status" aria-live="polite"></div>
 
   <!-- =====================================================================
-       MAIN CONTENT (8 CHAPTERS)
+       MAIN CONTENT (9 CHAPTERS)
   ===================================================================== -->
   <main id="main-content">
 
@@ -374,18 +375,192 @@
       </div>
     </section>
 
-    <!-- CH.02 ABOUT -->
-    <section id="ch-about" class="section-pad" data-chapter="02" data-chapter-key="about" aria-labelledby="about-heading">
+    <!-- CH.02 WEB DEVELOPMENT & SCROLLING TECH STACK -->
+    <section id="sec-webdev" class="section-pad webdev-section" data-chapter="02" data-chapter-key="webdev" aria-labelledby="webdev-heading">
       <div class="container">
         <div class="chapter-card">
-          <span class="chapter-label" data-i18n="ch02Label">02 / OPERATOR PROFILE</span>
+          <span class="chapter-label" data-i18n="webdevTag">02 / WEB DEVELOPMENT &amp; STACK</span>
+          <span class="chapter-line" aria-hidden="true"></span>
+        </div>
+
+        <div class="webdev-top">
+          <div class="sim-term-block sim-term-block--light sim-cap-wrap" id="sim-webdev-block">
+            <div class="sim-crt-sweep" aria-hidden="true"></div>
+            <h2 id="webdev-heading" class="display-title vel-skew sim-term-title sim-cap-heading">
+              <span class="sim-bracket sim-bracket--l" aria-hidden="true">[</span><span class="sim-type-text" id="sim-webdev-a" data-i18n="webdevTitleA" data-text="PROGRAMMING">PROGRAMMING</span><span class="sim-cursor" id="sim-webdev-cur-a" aria-hidden="true">_</span><span class="sim-type-text outline-text" id="sim-webdev-b" data-i18n="webdevTitleB" data-text="WEB STACK">WEB STACK</span><span class="sim-cursor" id="sim-webdev-cur-b" aria-hidden="true">_</span><span class="sim-bracket sim-bracket--r" aria-hidden="true">]</span>
+            </h2>
+            <div class="sim-underline" id="sim-webdev-underline" aria-hidden="true"></div>
+          </div>
+
+          <div class="webdev-meta-row">
+            <p class="about-copy split-lines webdev-sub" data-i18n="webdevSub">
+              Building fast websites, interactive operational dashboards, REST APIs, and cloud-connected business platforms across top programming languages and enterprise tools.
+            </p>
+
+            <div class="webdev-cta-col">
+              <div class="glass-card webdev-learning-pill">
+                <span class="webdev-spark" aria-hidden="true">✦</span>
+                <span data-i18n="webdevLearning">Always learning new technologies</span>
+              </div>
+              <a href="bento-portfolio.html" class="pill-btn pill-btn--primary" data-magnetic>
+                <span data-i18n="webdevBentoBtn">Open Interactive Bento →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual-Row Scroll-Scrubbed Programming & Platform Marquee (Aligned Inside Container) -->
+        <div class="webdev-marquee-wrap" aria-label="Programming languages, web frameworks and platforms">
+        <!-- Row 1: Top Programming & Web Development Stack -->
+        <div class="webdev-scroll-row webdev-scroll-row--1">
+          <div class="webdev-marquee webdev-marquee--left">
+            <div class="webdev-marquee-group" data-marquee-group>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-01-hero.jpg" data-follow-label="HTML5 • Semantic Web Architecture">
+                <div class="webdev-badge" style="background:#E34F26; color:#FFFFFF;">5</div>
+                <span class="webdev-name">HTML5</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-07-team.jpg" data-follow-label="CSS3 • Responsive Layouts &amp; Motion">
+                <div class="webdev-badge" style="background:#1572B6; color:#FFFFFF;">3</div>
+                <span class="webdev-name">CSS3</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-06-cloud.jpg" data-follow-label="Bootstrap • Rapid Responsive UI">
+                <div class="webdev-badge" style="background:#7952B3; color:#FFFFFF;">B</div>
+                <span class="webdev-name">Bootstrap</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-06-cloud.jpg" data-follow-label="Tailwind CSS • Utility Design Systems">
+                <div class="webdev-badge" style="background:#0F172A; color:#38BDF8;">≈</div>
+                <span class="webdev-name">Tailwind CSS</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-03-command-center.jpg" data-follow-label="JavaScript • Interactive Dashboards">
+                <div class="webdev-badge" style="background:#F7DF1E; color:#111111;">JS</div>
+                <span class="webdev-name">JavaScript</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-04-network.jpg" data-follow-label="TypeScript • Type-Safe Web Apps">
+                <div class="webdev-badge" style="background:#3178C6; color:#FFFFFF;">TS</div>
+                <span class="webdev-name">TypeScript</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-06-cloud.jpg" data-follow-label="React • Modern Component UI">
+                <div class="webdev-badge" style="background:#16232B; color:#61DAFB;">⚛</div>
+                <span class="webdev-name">React</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-02-server-room.jpg" data-follow-label="Next.js • Production Web Framework">
+                <div class="webdev-badge" style="background:#1F140E; color:#FFFFFF;">N</div>
+                <span class="webdev-name">Next.js</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-05-security.jpg" data-follow-label="Node.js • Scalable Backend APIs">
+                <div class="webdev-badge" style="background:#1A2E1A; color:#68A063;">⬡</div>
+                <span class="webdev-name">Node.js</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-04-network.jpg" data-follow-label="PHP • Server-Side Web Backend">
+                <div class="webdev-badge" style="background:#4F5B93; color:#FFFFFF;">PHP</div>
+                <span class="webdev-name">PHP</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-03-command-center.jpg" data-follow-label="Python • Automation &amp; Data Scripts">
+                <div class="webdev-badge" style="background:#1E3A5F; color:#FFD43B;">PY</div>
+                <span class="webdev-name">Python</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-02-server-room.jpg" data-follow-label="MySQL / SQL • Relational Databases">
+                <div class="webdev-badge" style="background:#00618A; color:#FFFFFF;">SQL</div>
+                <span class="webdev-name">MySQL / SQL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: BI, Cloud, CMS & Enterprise Platforms -->
+        <div class="webdev-scroll-row webdev-scroll-row--2">
+          <div class="webdev-marquee webdev-marquee--right">
+            <div class="webdev-marquee-group" data-marquee-group>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-03-command-center.jpg" data-follow-label="Power BI • Operational Analytics">
+                <div class="webdev-badge" style="background:#F2C811; color:#111111;">BI</div>
+                <span class="webdev-name">Power BI</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-06-cloud.jpg" data-follow-label="Microsoft 365 • Enterprise Admin">
+                <div class="webdev-badge" style="background:#0078D4; color:#FFFFFF;">M365</div>
+                <span class="webdev-name">Microsoft 365</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-02-server-room.jpg" data-follow-label="Google Workspace • Cloud Admin">
+                <div class="webdev-badge" style="background:#1A73E8; color:#FFFFFF;">GW</div>
+                <span class="webdev-name">Google Workspace</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-06-cloud.jpg" data-follow-label="Microsoft Azure • Cloud &amp; Identity">
+                <div class="webdev-badge" style="background:#0089D6; color:#FFFFFF;">AZ</div>
+                <span class="webdev-name">Azure Cloud</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-04-network.jpg" data-follow-label="GitHub • Git &amp; CI/CD Deployment">
+                <div class="webdev-badge" style="background:#1F140E; color:#FFFFFF;">GH</div>
+                <span class="webdev-name">GitHub</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-01-hero.jpg" data-follow-label="WordPress • CMS &amp; Business Sites">
+                <div class="webdev-badge" style="background:#21759B; color:#FFFFFF;">W</div>
+                <span class="webdev-name">WordPress</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-04-network.jpg" data-follow-label="REST APIs • JSON Integrations">
+                <div class="webdev-badge" style="background:#065F46; color:#34D399;">API</div>
+                <span class="webdev-name">REST APIs</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-05-security.jpg" data-follow-label="Linux • Servers &amp; Shell">
+                <div class="webdev-badge" style="background:#1F2937; color:#F59E0B;">LNX</div>
+                <span class="webdev-name">Linux</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-03-command-center.jpg" data-follow-label="Excel • Reporting &amp; Automation">
+                <div class="webdev-badge" style="background:#107C41; color:#FFFFFF;">XLS</div>
+                <span class="webdev-name">Excel Reports</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-05-security.jpg" data-follow-label="Hikvision CCTV &amp; DVR/NVR">
+                <div class="webdev-badge" style="background:#991B1B; color:#FFFFFF;">CAM</div>
+                <span class="webdev-name">Hikvision CCTV</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-07-team.jpg" data-follow-label="ESSL Biometric &amp; Attendance">
+                <div class="webdev-badge" style="background:#7C2D12; color:#FDBA74;">BIO</div>
+                <span class="webdev-name">ESSL Biometric</span>
+              </div>
+              <div class="glass-card webdev-tile" data-follow-img="assets/images/img-08-contact.jpg" data-follow-label="POS, EDC &amp; Store IT Systems">
+                <div class="webdev-badge" style="background:#F25C05; color:#FFFFFF;">POS</div>
+                <span class="webdev-name">POS / EDC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <!-- Deliverables Cards Using Native Glass-Card Theme -->
+        <div class="webdev-cards-grid">
+          <article class="glass-card webdev-mini-card vel-skew">
+            <span class="webdev-mini-num">01 // DASHBOARDS</span>
+            <h3 data-i18n="wdCard1Title">Interactive Web Dashboards</h3>
+            <p data-i18n="wdCard1Desc">Real-time operational dashboards, KPI views, and automated Excel / Power BI reporting interfaces.</p>
+          </article>
+          <article class="glass-card webdev-mini-card vel-skew">
+            <span class="webdev-mini-num">02 // FRONTEND</span>
+            <h3 data-i18n="wdCard2Title">Modern Responsive Websites</h3>
+            <p data-i18n="wdCard2Desc">High-speed, SEO-ready business websites and portfolios built with HTML5, CSS3, Bootstrap, Tailwind &amp; JS.</p>
+          </article>
+          <article class="glass-card webdev-mini-card vel-skew">
+            <span class="webdev-mini-num">03 // BACKEND &amp; OPS</span>
+            <h3 data-i18n="wdCard3Title">Backend, Databases &amp; GitHub</h3>
+            <p data-i18n="wdCard3Desc">Clean website backend handling, PHP &amp; Node.js APIs, SQL databases, and version-controlled deployments.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CH.03 ABOUT -->
+    <section id="ch-about" class="section-pad" data-chapter="03" data-chapter-key="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="chapter-card">
+          <span class="chapter-label" data-i18n="ch02Label">03 / OPERATOR PROFILE</span>
           <span class="chapter-line" aria-hidden="true"></span>
         </div>
 
         <div class="about-grid">
           <div class="about-sticky-col">
-            <div class="portrait-frame media-frame rim-light" id="about-portrait-box" data-cursor="view">
-              <img id="about-portrait-img" src="assets/images/img-01-hero.jpg" width="960" height="1720" alt="Mohammad Khalid (MD Khalid), Senior IT Executive and Web Developer inside an enterprise data center" loading="eager" fetchpriority="high" decoding="async">
+            <div class="portrait-frame media-frame rim-light portrait-video-stage" id="about-portrait-box" data-cursor="view">
+              <video id="about-portrait-video" muted playsinline preload="metadata" poster="assets/images/img-01-hero.jpg" aria-label="Mohammad Khalid (MD Khalid) 360-degree interactive portrait video">
+                <source data-src="portrait3d" type="video/mp4">
+              </video>
+              <div class="portrait-mouse-glow" aria-hidden="true"></div>
+              <div class="scanlines" aria-hidden="true"></div>
               <span class="corner-bracket cb-tl" aria-hidden="true"></span>
               <span class="corner-bracket cb-tr" aria-hidden="true"></span>
               <span class="corner-bracket cb-bl" aria-hidden="true"></span>
@@ -447,20 +622,16 @@
                 <strong data-i18n="currAvailVal">M365, Google Workspace, Data &amp; Web</strong>
               </div>
             </div>
-
-            <div class="about-secondary-media media-frame rim-light parallax-media" data-cursor="view">
-              <img src="assets/images/img-07-team.jpg" width="960" height="1720" alt="Enterprise IT leadership corridor managed by Mohammad Khalid" loading="lazy" decoding="async">
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CH.03 INFRASTRUCTURE (VIDEO SCRUB) -->
-    <section id="ch-infrastructure" class="infra-pin-wrap" data-chapter="03" data-chapter-key="infrastructure" aria-label="Infrastructure Methodology">
+    <!-- CH.04 INFRASTRUCTURE (VIDEO SCRUB) -->
+    <section id="ch-infrastructure" class="infra-pin-wrap" data-chapter="04" data-chapter-key="infrastructure" aria-label="Infrastructure Methodology">
       <div class="infra-stage">
         <div class="infra-bg-photo media-frame parallax-media" aria-hidden="true">
-          <img src="assets/images/img-02-server-room.jpg" alt="" decoding="async">
+          <img src="assets/images/img-02-server-room.jpg" alt="" loading="lazy" decoding="async">
         </div>
 
         <div class="infra-video-layer media-frame" aria-hidden="true">
@@ -479,7 +650,7 @@
 
           <div>
             <div class="chapter-card" style="margin-bottom: 18px;">
-              <span class="chapter-label" data-i18n="ch03Label">03 / INFRASTRUCTURE</span>
+              <span class="chapter-label" data-i18n="ch03Label">04 / INFRASTRUCTURE</span>
               <span class="chapter-line" aria-hidden="true"></span>
             </div>
 
@@ -502,11 +673,11 @@
       </div>
     </section>
 
-    <!-- CH.04 CAPABILITIES (HORIZONTAL TRACK) -->
-    <section id="ch-capabilities" class="section-pad capabilities-section" data-chapter="04" data-chapter-key="capabilities" aria-labelledby="cap-heading">
+    <!-- CH.05 CAPABILITIES (HORIZONTAL TRACK) -->
+    <section id="ch-capabilities" class="section-pad capabilities-section" data-chapter="05" data-chapter-key="capabilities" aria-labelledby="cap-heading">
       <div class="container">
         <div class="chapter-card">
-          <span class="chapter-label" data-i18n="ch04Label">04 / CAPABILITIES</span>
+          <span class="chapter-label" data-i18n="ch04Label">05 / CAPABILITIES</span>
           <span class="chapter-line" aria-hidden="true"></span>
         </div>
 
@@ -540,8 +711,8 @@
       </div>
     </section>
 
-    <!-- CH.05 NETWORK & SKILLS -->
-    <section id="ch-skills" class="section-pad skills-section" data-chapter="05" data-chapter-key="skills" aria-labelledby="skills-heading">
+    <!-- CH.06 NETWORK & SKILLS -->
+    <section id="ch-skills" class="section-pad skills-section" data-chapter="06" data-chapter-key="skills" aria-labelledby="skills-heading">
       <div class="section-bg-video media-frame" aria-hidden="true">
         <video class="lazy-video" muted loop playsinline preload="metadata" poster="assets/images/img-04-network.jpg">
           <source data-src="network" type="video/mp4">
@@ -552,7 +723,7 @@
 
       <div class="container skills-inner">
         <div class="chapter-card">
-          <span class="chapter-label" data-i18n="ch05Label">05 / NETWORK &amp; SKILLS</span>
+          <span class="chapter-label" data-i18n="ch05Label">06 / NETWORK &amp; SKILLS</span>
           <span class="chapter-line" aria-hidden="true"></span>
         </div>
 
@@ -601,11 +772,11 @@
       </div>
     </section>
 
-    <!-- CH.06 COMMAND CENTER -->
-    <section id="ch-command" class="section-pad" data-chapter="06" data-chapter-key="command" aria-labelledby="cc-heading">
+    <!-- CH.07 COMMAND CENTER -->
+    <section id="ch-command" class="section-pad" data-chapter="07" data-chapter-key="command" aria-labelledby="cc-heading">
       <div class="container">
         <div class="chapter-card">
-          <span class="chapter-label" data-i18n="ch06Label">06 / COMMAND CENTER</span>
+          <span class="chapter-label" data-i18n="ch06Label">07 / COMMAND CENTER</span>
           <span class="chapter-line" aria-hidden="true"></span>
         </div>
 
@@ -635,11 +806,11 @@
       </div>
     </section>
 
-    <!-- CH.07 SECURITY + CASE STUDIES -->
-    <section id="ch-security" class="section-pad" data-chapter="07" data-chapter-key="security" aria-labelledby="sec-heading">
+    <!-- CH.08 SECURITY + CASE STUDIES -->
+    <section id="ch-security" class="section-pad" data-chapter="08" data-chapter-key="security" aria-labelledby="sec-heading">
       <div class="container">
         <div class="chapter-card">
-          <span class="chapter-label" data-i18n="ch07Label">07 / SECURITY &amp; CASE STUDIES</span>
+          <span class="chapter-label" data-i18n="ch07Label">08 / SECURITY &amp; CASE STUDIES</span>
           <span class="chapter-line" aria-hidden="true"></span>
         </div>
 
@@ -702,11 +873,11 @@
       </div>
     </section>
 
-    <!-- CH.08 JOURNEY, TEAM & CONTACT -->
-    <section id="ch-contact" class="section-pad" data-chapter="08" data-chapter-key="contact" aria-labelledby="journey-heading">
+    <!-- CH.09 JOURNEY, TEAM & CONTACT -->
+    <section id="ch-contact" class="section-pad" data-chapter="09" data-chapter-key="contact" aria-labelledby="journey-heading">
       <div class="container">
         <div class="chapter-card">
-          <span class="chapter-label" data-i18n="ch08Label">08 / JOURNEY, CERTS &amp; CONTACT</span>
+          <span class="chapter-label" data-i18n="ch08Label">09 / JOURNEY, CERTS &amp; CONTACT</span>
           <span class="chapter-line" aria-hidden="true"></span>
         </div>
 
