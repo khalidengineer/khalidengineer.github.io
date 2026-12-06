@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://khalidengineer.github.io/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://khalidengineer.github.io/assets/images/img-01-hero.jpg</image:loc>
+      <image:title>Mohammad Khalid (MD Khalid) — Senior IT Executive &amp; Web Dashboard Developer</image:title>
+      <image:caption>Mohammad Khalid, also known as MD Khalid, Senior IT Executive managing 30+ outlets &amp; 50+ cloud kitchens and building web dashboards in Gurugram, Delhi NCR.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://khalidengineer.github.io/assets/images/img-03-command-center.jpg</image:loc>
+      <image:title>MD Khalid — Multi-Site IT Operations &amp; Web Dashboards</image:title>
+      <image:caption>Multi-site POS, CCTV, M365, Google Workspace, and Power BI / web dashboards managed by Mohammad Khalid (MD Khalid).</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://khalidengineer.github.io/assets/images/img-05-security.jpg</image:loc>
+      <image:title>Mohammad Khalid — Hikvision CCTV, Access Control &amp; IT Reliability</image:title>
+      <image:caption>Surveillance, ESSL biometric backups, and IT asset governance led by MD Khalid.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://khalidengineer.github.io/bento-portfolio.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://khalidengineer.github.io/assets/images/img-01-hero.jpg</image:loc>
+      <image:title>Mohammad Khalid (MD Khalid) — Bento Portfolio Edition</image:title>
+      <image:caption>Interactive bento portfolio of Mohammad Khalid (MD Khalid), Senior IT Executive &amp; Full-Stack Web Developer.</image:caption>
+    </image:image>
+  </url>
+</urlset>

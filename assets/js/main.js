@@ -36,12 +36,13 @@ const FEATURES = {
 
 const CONTENT = {
   contactInfo: {
-    email: 'm4mohammadkhalid@gmail.com',
-    phone: '+918595403030',
-    phoneHref: 'tel:+918595403030',
-    whatsappHref: 'https://wa.me/918595403030',
+    email: 'khalidengineer@outlook.com',
+    phone: '+91-9102603030',
+    phoneHref: 'tel:+919102603030',
+    whatsappHref: 'https://wa.me/919102603030',
     linkedin: 'https://www.linkedin.com/in/khaliditengineer/',
-    location: 'Delhi, India'
+    github: 'https://github.com/khalidengineer',
+    location: 'Sector 22, Gurugram, Haryana (Delhi NCR)'
   },
   en: {
     navContact: 'Contact',
@@ -49,8 +50,8 @@ const CONTENT = {
     statusOnline: 'ALL SYSTEMS ONLINE',
     demoLabel: 'DEMO TELEMETRY • SAMPLE DATA',
     scrollHint: 'SCROLL TO INITIALIZE',
-    heroRole: 'Senior IT Executive & Web Developer',
-    tagline: 'I keep enterprise IT operations online, secure, and build web platforms that scale.',
+    heroRole: 'Senior IT Executive & Web Dashboard Developer',
+    tagline: 'Managing multi-site IT across 30+ outlets & 50+ cloud kitchens, POS/CCTV systems, M365, and web dashboards.',
     ch01Label: '01 / COMMAND INITIALIZATION',
     ch02Label: '02 / OPERATOR PROFILE',
     ch03Label: '03 / INFRASTRUCTURE',
@@ -58,27 +59,27 @@ const CONTENT = {
     ch05Label: '05 / NETWORK & SKILLS',
     ch06Label: '06 / COMMAND CENTER',
     ch07Label: '07 / SECURITY & CASE STUDIES',
-    ch08Label: '08 / JOURNEY, TEAM & CONTACT',
-    aboutLead: 'Eight years of leading enterprise IT operations, resilient networks, cybersecurity, and full-stack web development.',
-    aboutBody: 'From bare-metal racks, Active Directory, and IT asset & vendor governance to hybrid Azure clusters, Zero-Trust security, and responsive web applications, I manage end-to-end IT operations where reliability feels effortless to 1,500+ users and 10,000+ resolved tickets stay invisible to the business.',
+    ch08Label: '08 / JOURNEY, CERTS & CONTACT',
+    aboutLead: 'Senior IT Executive • 5+ yrs in IT Ops & Web Dashboards.',
+    aboutBody: 'I am Mohammad Khalid (known professionally as MD Khalid). Skilled in hardware & software configuration, POS, EDC, Hikvision CCTV, DMB displays, Google Workspace, Microsoft 365, IT asset & vendor procurement, and interactive Power BI / web dashboards — keeping 30+ dining outlets and 50+ cloud kitchens reliable and efficient.',
     statYears: 'Years Experience',
-    statUptime: 'Core Uptime',
-    statUsers: 'Users Supported',
-    statServers: 'Servers Managed',
+    statUptime: 'Dining Outlets',
+    statUsers: 'Cloud Kitchens',
+    statServers: 'System Uptime',
     currRoleLbl: 'CURRENT ROLE',
-    currRoleVal: 'Senior IT Executive',
+    currRoleVal: 'Senior IT Executive • Samosa Party',
     currFocusLbl: 'ACTIVE FOCUS',
-    currFocusVal: 'IT Ops, Security & Web Dev',
+    currFocusVal: 'Multi-Site IT, CCTV, POS & Web Dashboards',
     currLocLbl: 'BASE LOCATION',
-    currLocVal: 'Delhi, India',
-    currAvailLbl: 'AVAILABILITY',
-    currAvailVal: 'Leadership & Web Projects',
+    currLocVal: 'Sector 22, Gurugram (122015)',
+    currAvailLbl: 'CERTIFICATIONS',
+    currAvailVal: 'M365, Google Workspace, Data & Web',
     infra1Title: 'DESIGN',
-    infra1Desc: 'Fault-tolerant network topologies, dual-homed WAN, and modern web architectures built to scale.',
+    infra1Desc: 'Multi-site retail & cloud kitchen IT architecture, Hikvision CCTV layouts, POS/EDC networks, and interactive web dashboards.',
     infra2Title: 'DEPLOY',
-    infra2Desc: 'Standardized Windows Server, Linux, M365, Azure workloads, and full-stack web portals automated from day zero.',
+    infra2Desc: 'New store IT launches from day zero — desktops, laptops, thermal printers, scanners, DMB displays, ESSL biometrics, and M365/Google Workspace.',
     infra3Title: 'DEFEND',
-    infra3Desc: 'Continuous patching, segmented firewalls, IT audit compliance, and immutable recovery protecting every asset.',
+    infra3Desc: 'OS system imaging, preventive maintenance, user access & permissions, ISP coordination, IT inventory control, and backup management.',
     capHeadingA: 'CORE',
     capHeadingB: 'SYSTEMS',
     skillsHeadingA: 'OPERATIONAL',
@@ -86,18 +87,18 @@ const CONTENT = {
     ccHeadingA: 'NOC',
     ccHeadingB: 'OBSERVABILITY',
     ccBadge: 'LIVE MONITORING • SAMPLE TELEMETRY',
-    sampleMetricsNote: '* Dashboard metrics and live sparklines represent sample operational benchmarks (editable in CONTENT).',
-    secBadge: 'ZERO-TRUST PERIMETER ACTIVE',
-    secHeadingA: 'DEFENSE IN',
-    secHeadingB: 'DEPTH',
+    sampleMetricsNote: '* Operational highlights reflect multi-site IT & dashboard engineering metrics across 30+ outlets and 50+ cloud kitchens.',
+    secBadge: 'MULTI-SITE OPERATIONS SECURED',
+    secHeadingA: 'CONTROL &',
+    secHeadingB: 'RELIABILITY',
     journeyHeadingA: 'CAREER',
     journeyHeadingB: 'TIMELINE',
-    leadTag: 'ITSM, VENDOR & TEAM LEADERSHIP',
-    leadHeading: 'Leading calm, accountable IT teams & vendor delivery under pressure.',
-    leadBody: 'Mentoring service desk and systems engineers through clear runbooks, IT asset governance, blameless post-mortems, and measurable SLA ownership.',
-    contactEyebrow: 'DIRECT CHANNEL • DELHI, INDIA',
-    contactHeadline: 'LET’S BUILD RESILIENT IT & WEB SYSTEMS.',
-    contactSub: 'Available for Senior IT Executive leadership, enterprise IT infrastructure, cybersecurity modernization, and full-stack web development.',
+    leadTag: 'CERTIFICATIONS, EDUCATION & VENDOR OPS',
+    leadHeading: 'ADHN Certified • 6+ Professional IT & Web Certificates • Vendor & Procurement Lead.',
+    leadBody: 'Certified in Microsoft 365 Administration, Google Workspace, Data Analytics, Website Development, Hardware & Networking (ADHN), and CCTV Installation — coordinating vendors, cost negotiations, and store IT launches with zero operational friction.',
+    contactEyebrow: 'DIRECT CHANNEL • SECTOR 22, GURUGRAM (122015)',
+    contactHeadline: 'LET’S BUILD RELIABLE IT & WEB DASHBOARDS.',
+    contactSub: 'Available for Senior IT Executive roles, multi-site retail & enterprise IT operations, IT asset/vendor governance, and web dashboard development.',
     btnEmail: 'Email',
     btnPhone: 'Phone',
     btnCV: 'Download CV',
@@ -105,7 +106,7 @@ const CONTENT = {
     formEmail: 'Email',
     formMsg: 'Message',
     formSubmit: 'Transmit Message',
-    footerCopy: '© 2026 MD Khalid — Senior IT Executive & Web Developer • Delhi, India. All rights reserved.',
+    footerCopy: '© 2026 Mohammad Khalid (MD Khalid) — Senior IT Executive • Sector 22, Gurugram, India. All rights reserved.',
     backToTop: 'BACK TO TOP',
     chapters: [
       { id: '#ch-hero', num: '01', name: 'Initialization', img: 'hero' },
@@ -114,136 +115,135 @@ const CONTENT = {
       { id: '#ch-capabilities', num: '04', name: 'Capabilities', img: 'cloud' },
       { id: '#ch-skills', num: '05', name: 'Network & Skills', img: 'network' },
       { id: '#ch-command', num: '06', name: 'Command Center', img: 'commandCenter' },
-      { id: '#ch-security', num: '07', name: 'Security & Cases', img: 'security' },
+      { id: '#ch-security', num: '07', name: 'Control & Cases', img: 'security' },
       { id: '#ch-contact', num: '08', name: 'Journey & Contact', img: 'contact' }
     ],
     capabilities: [
       {
-        title: 'Servers & Virtualization',
-        desc: 'High-availability Windows Server & Linux clusters engineered on VMware ESXi and Hyper-V.',
-        img: 'cloud',
-        tags: ['Windows Server', 'Linux', 'VMware', 'Hyper-V'],
+        title: 'Multi-Site Outlet & Kitchen IT',
+        desc: 'End-to-end IT infrastructure management across 30+ dining outlets and 50+ cloud kitchens, including new store IT launch deployments.',
+        img: 'serverRoom',
+        tags: ['30+ Outlets', '50+ Kitchens', 'New Store Setup', 'ISP Ops'],
         svg: '<rect x="5" y="6" width="26" height="8" rx="2" class="draw-path"/><rect x="5" y="18" width="26" height="8" rx="2" class="draw-path"/><circle cx="10" cy="10" r="1"/><circle cx="10" cy="22" r="1"/>'
       },
       {
-        title: 'Networking & Perimeter',
-        desc: 'Segmented LAN/WAN topologies, resilient IPSec tunnels, VLANs, and next-gen firewall orchestration.',
-        img: 'network',
-        tags: ['LAN / WAN', 'VPN', 'Firewall', 'BGP / VLAN'],
+        title: 'POS, EDC, Printers & DMB',
+        desc: 'Installation, configuration, and troubleshooting of POS systems, EDC payment terminals, thermal printers, scanners, and DMB display screens.',
+        img: 'commandCenter',
+        tags: ['POS Systems', 'EDC Machines', 'Thermal Printers', 'DMB Displays'],
         svg: '<circle cx="18" cy="8" r="3" class="draw-path"/><circle cx="8" cy="26" r="3" class="draw-path"/><circle cx="28" cy="26" r="3" class="draw-path"/><path d="M18 11v6m0 0l-8 6m8-6l8 6" class="draw-path"/>'
       },
       {
-        title: 'Cybersecurity & Compliance',
-        desc: 'Automated patch pipelines, Active Directory GPO baselines, EDR, IT audits, and least-privilege access.',
+        title: 'CCTV, Hikvision & Biometrics',
+        desc: 'Planned CCTV layouts, optimized camera placement, DVR/NVR surveillance configuration, Hikvision user access, and ESSL biometric attendance & backups.',
         img: 'security',
-        tags: ['Zero-Trust', 'Patching', 'AD / GPO', 'EDR / Audits'],
+        tags: ['Hikvision CCTV', 'DVR / NVR', 'ESSL Biometric', 'Surveillance'],
         svg: '<path d="M18 4L7 8v9c0 7.5 4.8 13.6 11 15 6.2-1.4 11-7.5 11-15V8L18 4z" class="draw-path"/><path d="M13 18l3.5 3.5L24 14" class="draw-path"/>'
       },
       {
-        title: 'Cloud & Microsoft 365',
-        desc: 'Hybrid Entra ID synchronization, Exchange Online governance, Conditional Access, Intune MDM, and Azure VMs.',
+        title: 'Google Workspace & M365 Admin',
+        desc: 'Administration and troubleshooting for Google Workspace, Microsoft 365, MS Office, Outlook, user accounts, and secure organizational permissions.',
         img: 'cloud',
-        tags: ['Microsoft 365', 'Azure', 'Entra ID', 'Intune MDM'],
+        tags: ['Google Workspace', 'Microsoft 365', 'Outlook / Office', 'Access Control'],
         svg: '<path d="M10 26h17a5 5 0 0 0 .8-9.9A7 7 0 0 0 14 14a5.5 5.5 0 0 0-4 12z" class="draw-path"/>'
       },
       {
-        title: 'Monitoring & Observability',
-        desc: 'Proactive alerting with Zabbix, PRTG, and Nagios catching infrastructure and web anomalies early.',
-        img: 'commandCenter',
-        tags: ['Zabbix', 'PRTG', 'Nagios', 'SNMP'],
+        title: 'Hardware, Imaging & Remote Ops',
+        desc: 'Desktop, laptop, printer & peripheral troubleshooting, OS system imaging, preventive maintenance, and rapid remote support via AnyDesk, TeamViewer, UltraViewer & RDP.',
+        img: 'network',
+        tags: ['System Imaging', 'AnyDesk / RDP', 'TeamViewer', 'UltraViewer'],
         svg: '<path d="M4 22h6l4-10 5 14 4-8 3 4h6" class="draw-path"/>'
       },
       {
-        title: 'ITSM, Assets & Automation',
-        desc: 'ITIL service desk leadership, IT asset & vendor lifecycle management, plus PowerShell, Bash & Python automation.',
-        img: 'serverRoom',
-        tags: ['ITSM / SLA', 'Asset Mgmt', 'Vendor Ops', 'PowerShell'],
+        title: 'IT Assets, Vendors & Ticketing',
+        desc: 'IT inventory & asset tracking, stock management, vendor coordination, product procurement, cost negotiations, ISP escalation, and ticketing workflows.',
+        img: 'team',
+        tags: ['Asset Inventory', 'Procurement', 'Vendor Costing', 'Ticketing Tools'],
         svg: '<path d="M9 11l6 6-6 6M19 23h8" class="draw-path"/><rect x="4" y="5" width="28" height="26" rx="4" class="draw-path"/>'
       },
       {
-        title: 'Full-Stack Web Development',
-        desc: 'Responsive company websites, internal IT portals, REST APIs, and custom operational dashboards.',
-        img: 'network',
-        tags: ['HTML / CSS / JS', 'React / Node', 'PHP / SQL', 'REST APIs'],
+        title: 'Data Visualization & Web Dashboards',
+        desc: 'Excel & Power BI operational reporting, interactive web dashboards, website backend handling, and full-stack development using HTML, CSS, Bootstrap, JavaScript, PHP & GitHub.',
+        img: 'cloud',
+        tags: ['Power BI & Excel', 'HTML / CSS / JS', 'Bootstrap / PHP', 'GitHub'],
         svg: '<path d="M13 12l-6 6 6 6M23 12l6 6-6 6M20 9l-4 18" class="draw-path"/>'
       }
     ],
     rings: [
-      { label: 'IT Infra & Servers', pct: 95 },
-      { label: 'Networking & Firewall', pct: 92 },
-      { label: 'Cybersecurity & Audits', pct: 90 },
-      { label: 'Web Development', pct: 88 },
-      { label: 'Cloud & M365', pct: 86 },
-      { label: 'ITSM & Automation', pct: 85 }
+      { label: 'Multi-Site IT & Hardware', pct: 95 },
+      { label: 'POS, CCTV & Store Launches', pct: 94 },
+      { label: 'M365 & Google Workspace', pct: 92 },
+      { label: 'Network & Remote Support', pct: 90 },
+      { label: 'IT Assets & Vendor Ops', pct: 90 },
+      { label: 'Web Dashboards & Power BI', pct: 88 }
     ],
     skillsList: [
-      'Windows Server & Linux', 'Active Directory & Group Policy', 'VMware / Hyper-V Virtualization',
-      'Microsoft 365, Azure & Intune', 'LAN / WAN / VPN / Firewall', 'Cybersecurity & Patch Management',
-      'Backup, DR & IT Audit Compliance', 'ITSM, Asset & Vendor Management', 'Monitoring (Zabbix / PRTG / Nagios)',
-      'HTML5 / CSS3 / Tailwind', 'JavaScript / React / Node.js', 'PHP / MySQL / REST APIs',
-      'PowerShell / Bash / Python Automation'
+      'Google Workspace Admin', 'Microsoft 365 Administrator', 'POS, EDC & Thermal Printers',
+      'DVR / Hikvision CCTV & DMB', 'ESSL Biometric & Backups', 'Hardware & System Imaging',
+      'AnyDesk / TeamViewer / UltraViewer', 'ISP & Network Troubleshooting', 'IT Asset & Vendor Procurement',
+      'Ticketing Tools & MS Outlook', 'Excel & Power BI Dashboards', 'HTML5 / CSS3 / Bootstrap',
+      'JavaScript / PHP / GitHub'
     ],
     kpis: [
-      { label: 'INFRASTRUCTURE UPTIME', value: 99.9, suffix: '%', decimals: 1, points: [99.4, 99.6, 99.8, 99.7, 99.9, 99.9, 99.9] },
-      { label: 'INCIDENTS RESOLVED', value: 10000, suffix: '+', decimals: 0, points: [8100, 8450, 8900, 9200, 9550, 9820, 10000] },
-      { label: 'AVG RESPONSE TIME', value: 3.8, prefix: '< ', suffix: ' min', decimals: 1, points: [7.2, 6.4, 5.5, 4.9, 4.3, 4.0, 3.8] },
-      { label: 'THREATS BLOCKED / MO', value: 1420, suffix: '', decimals: 0, points: [980, 1120, 1040, 1290, 1340, 1390, 1420] }
+      { label: 'OUTLETS & KITCHENS', value: 80, suffix: '+', decimals: 0, points: [25, 38, 48, 60, 68, 75, 80] },
+      { label: 'SYSTEM UPTIME', value: 99.9, suffix: '%', decimals: 1, points: [98.9, 99.2, 99.5, 99.6, 99.8, 99.9, 99.9] },
+      { label: 'REMOTE RESPONSE', value: 4.0, prefix: '< ', suffix: ' min', decimals: 1, points: [8.5, 7.2, 6.4, 5.5, 4.8, 4.3, 4.0] },
+      { label: 'CERTIFICATIONS', value: 6, suffix: '+', decimals: 0, points: [1, 2, 3, 4, 5, 5, 6] }
     ],
     pillars: [
-      { title: 'Patch Management', desc: 'Staged ring deployments ensuring critical CVEs close within 48 hours.' },
-      { title: 'Zero-Trust Access', desc: 'MFA, Conditional Access, Intune MDM, and strict RBAC across servers and apps.' },
-      { title: 'Backup & DR', desc: '3-2-1 immutable backups with quarterly bare-metal and web database recovery drills.' },
-      { title: 'Compliance & Governance', desc: 'Auditable GPO baselines, IT asset tracking, SIEM log retention, and vendor SLAs.' }
+      { title: 'CCTV & Surveillance', desc: 'Planned camera layouts, DVR setup, Hikvision user access & real-time multi-store monitoring.' },
+      { title: 'Access & Email Security', desc: 'Configured M365 & Google Workspace accounts, system permissions & secure resource access.' },
+      { title: 'Preventive Maintenance', desc: 'System imaging, software updates, ESSL biometric backups & minimal operational downtime.' },
+      { title: 'Asset & Vendor Control', desc: 'End-to-end IT inventory tracking, procurement, stock control & vendor cost optimization.' }
     ],
     caseStudies: [
       {
-        tag: 'CASE 01 // VIRTUALIZATION & CLOUD',
-        title: 'Hybrid Cloud & M365 Migration',
-        metric: '42% Lower TCO',
-        summary: 'Consolidated aging physical hosts into redundant virtualization & Azure.',
-        problem: 'Fragmented single-point-of-failure servers caused unplanned maintenance windows and rising hardware costs.',
-        action: 'Architected a dual-node VMware/Hyper-V cluster integrated with Microsoft 365 & Entra ID hybrid identity and zero-downtime cutover.',
-        result: 'Achieved 99.9% availability, 42% infrastructure cost reduction, and sub-15-minute VM recovery.'
+        tag: 'CASE 01 // MULTI-SITE INFRASTRUCTURE',
+        title: '30+ Outlets & 50+ Cloud Kitchens IT Ops',
+        metric: '80+ Active Sites',
+        summary: 'End-to-end IT infrastructure, POS, EDC, DMB displays, and new store launches.',
+        problem: 'Rapid expansion of dining outlets and cloud kitchens required standardized hardware, POS/EDC terminals, thermal printers, and zero-delay store launch setups.',
+        action: 'Managed full store IT deployments at Samosa Party Foods Pvt. Ltd. — configuring desktops, laptops, POS, payment terminals, DMB marketing screens, and ISP links.',
+        result: 'Seamless day-to-day operations across 80+ locations with reliable store-launch readiness and fast ISP escalation.'
       },
       {
-        tag: 'CASE 02 // OBSERVABILITY & SLA',
-        title: 'Enterprise Monitoring Rollout',
-        metric: '64% Faster MTTR',
-        summary: 'Unified Zabbix, PRTG, and Nagios telemetry across 120+ servers.',
-        problem: 'Reactive ticket discovery meant users noticed outages before operations received actionable diagnostics.',
-        action: 'Deployed centralized Zabbix/PRTG thresholds, SNMP traps, and automated PowerShell self-healing scripts for critical services.',
-        result: 'Cut Mean Time to Resolution by 64% and prevented recurring storage and certificate expirations.'
+        tag: 'CASE 02 // SURVEILLANCE & BIOMETRICS',
+        title: 'Hikvision CCTV & ESSL Biometric Control',
+        metric: '100% Site Visibility',
+        summary: 'Planned CCTV camera layouts, DVR configuration, and biometric attendance backups.',
+        problem: 'Multi-location outlets needed consistent surveillance coverage, controlled Hikvision access, and reliable attendance data backups.',
+        action: 'Designed CCTV layouts, optimized camera placement, configured DVR/NVR surveillance systems, managed Hikvision user access, and maintained ESSL biometric reporting & backups.',
+        result: 'Continuous surveillance uptime, secure access governance, and accurate employee attendance records.'
       },
       {
-        tag: 'CASE 03 // CYBERSECURITY & AUDITS',
-        title: 'Security Hardening & Framework',
-        metric: '0 Breaches',
-        summary: 'Company-wide Zero-Trust identity, GPO hardening, and backup resilience.',
-        problem: 'Remote workforce expansion increased phishing exposure, inconsistent patching, and lateral-movement risk.',
-        action: 'Enforced MFA, Conditional Access, Intune MDM, automated patch rings, segmented VPN zones, and immutable off-site backups.',
-        result: '100% endpoint compliance across 1,500+ users and verified disaster-recovery readiness.'
+        tag: 'CASE 03 // DATA & WEB DASHBOARDS',
+        title: 'Operational Web Dashboards & Reporting',
+        metric: 'Faster Decisions',
+        summary: 'Automated Excel, Power BI, and web dashboards for operational visibility.',
+        problem: 'Store operations and management needed consolidated, accurate reporting across daily transactions, billing records, and IT performance.',
+        action: 'Built structured Excel reports, Power BI dashboards, and interactive web dashboards using HTML, CSS, Bootstrap, JavaScript, and PHP with GitHub version control.',
+        result: 'Improved reporting accuracy, automated routine summaries, and enabled real-time data-driven decisions.'
       },
       {
-        tag: 'CASE 04 // WEB DEVELOPMENT & AUTOMATION',
-        title: 'IT Asset & Self-Service Web Portal',
-        metric: '3x Faster Onboarding',
-        summary: 'Built a full-stack web portal unifying IT asset inventory, tickets, and onboarding.',
-        problem: 'Manual spreadsheets and email-based IT approvals slowed laptop provisioning, license audits, and employee onboarding.',
-        action: 'Developed a responsive web application (HTML/CSS/JS, Node/PHP & SQL REST APIs) connected to Active Directory and ITSM workflows.',
-        result: 'Cut employee IT onboarding time by 3x and achieved 100% real-time hardware & software license visibility.'
+        tag: 'CASE 04 // ASSETS, VENDORS & REMOTE OPS',
+        title: 'IT Inventory & Multi-Store Remote Support',
+        metric: 'Lower OpEx',
+        summary: 'Unified IT asset tracking, vendor procurement negotiations, and remote troubleshooting.',
+        problem: 'Hardware replacements, OS failures, and distributed store issues needed controlled procurement costs and rapid remote fixes.',
+        action: 'Maintained IT asset inventory and stock levels, negotiated pricing with vendors, standardized OS system imaging, and resolved tickets via AnyDesk, TeamViewer & UltraViewer.',
+        result: 'Reduced hardware downtime, optimized procurement costs, and maintained high user satisfaction.'
       }
     ],
     timeline: [
-      { year: '2016', role: 'IT Support Executive', desc: 'Frontline hardware, OS, endpoint support, and IT asset lifecycle operations.' },
-      { year: '2018', role: 'IT Executive (Network & Systems)', desc: 'Managed core Windows/Linux servers, Active Directory, VPNs, firewall rules, and web hosting.' },
-      { year: '2021', role: 'IT Operations & Web Systems Lead', desc: 'Led VMware/Hyper-V consolidation, Microsoft 365/Azure adoption, and internal web portals.' },
-      { year: '2023', role: 'Senior IT Executive', desc: 'Leading enterprise IT operations, vendor/asset governance, ITSM SLAs, 120+ servers, and web platforms.' },
-      { year: '2025', role: 'IT Security, Web & Automation Architect', desc: 'Driving Zero-Trust security, company-wide observability, and modern web engineering.' }
+      { year: '2014 – 2019', role: 'Education & ADHN Diploma', desc: '10th (Matric) from ML Academy, Laheriasarai, Darbhanga (2014) & Advance Diploma in Hardware & Networking (ADHN) from Computics Infosystem (2017–2019).' },
+      { year: 'Nov 2020 – Apr 2023', role: 'IT Executive • Neha Health Care (Darbhanga)', desc: 'Managed billing software, accurate transaction records, daily/weekly/monthly Excel operational reports, cross-team data accuracy, and desktop/printer support.' },
+      { year: 'Apr 2023 – Nov 2024', role: 'IT Executive • Code Sparrow (Janakpuri, New Delhi)', desc: 'Multi-store IT support, laptop/printer/DVR/CCTV setup, hardware & network troubleshooting, IT asset stock tracking, and vendor procurement coordination.' },
+      { year: 'Nov 2024 – Present', role: 'Senior IT Executive • Samosa Party Foods Pvt. Ltd. (Gurugram)', desc: 'Managing IT across 30+ dining outlets & 50+ cloud kitchens — POS, EDC, DMB displays, Hikvision CCTV, ESSL biometrics, M365/Google Workspace, ISP ops, vendor procurement & web dashboards.' }
     ],
     leadStats: [
-      { val: '12+', label: 'Engineers Mentored' },
-      { val: '99.4%', label: 'ITSM SLA Met' },
-      { val: '45+', label: 'Ops & Security Drills' }
+      { val: '80+', label: 'Outlets & Kitchens' },
+      { val: '6+', label: 'IT & Web Certificates' },
+      { val: '5+ Yrs', label: 'Hands-On IT Exp' }
     ]
   },
   hi: {
@@ -252,36 +252,36 @@ const CONTENT = {
     statusOnline: 'सभी सिस्टम ऑनलाइन',
     demoLabel: 'डेमो टेलीमेट्री • सैंपल डेटा',
     scrollHint: 'शुरू करने के लिए स्क्रॉल करें',
-    heroRole: 'सीनियर आईटी एग्जीक्यूटिव और वेब डेवलपर',
-    tagline: 'Main enterprise IT operations ko online, surakshit rakhta hoon aur scalable web platforms build karta hoon.',
+    heroRole: 'सीनियर आईटी एग्जीक्यूटिव और वेब डैशबोर्ड डेवलपर',
+    tagline: '30+ आउटलेट्स और 50+ क्लाउड किचन का IT इंफ्रास्ट्रक्चर, POS/CCTV, M365 और वेब डैशबोर्ड संचालन।',
     ch01Label: '01 / कमांड इनिशियलाइज़ेशन',
     ch02Label: '02 / ऑपरेटर प्रोफ़ाइल',
     ch03Label: '03 / इन्फ्रास्ट्रक्चर',
     ch04Label: '04 / क्षमताएं',
     ch05Label: '05 / नेटवर्क और कौशल',
     ch06Label: '06 / कमांड सेंटर',
-    ch07Label: '07 / सुरक्षा और केस स्टडी',
-    ch08Label: '08 / सफ़र, टीम और संपर्क',
-    aboutLead: '8 वर्षों से एंटरप्राइज आईटी ऑपरेशंस, मज़बूत नेटवर्क, साइबर सुरक्षा और वेब डेवलपमेंट का नेतृत्व।',
-    aboutBody: 'बरे-मेटल सर्वर, Active Directory और IT एसेट व वेंडर प्रबंधन से लेकर हाइब्रिड Azure क्लस्टर, ज़ीरो-ट्रस्ट सुरक्षा और रिस्पॉन्सिव वेब एप्लिकेशन तक — 1,500+ यूज़र्स और 10,000+ हल किए गए टिकट्स के साथ निर्बाध संचालन।',
+    ch07Label: '07 / नियंत्रण और केस स्टडी',
+    ch08Label: '08 / सफ़र, सर्टिफिकेट्स और संपर्क',
+    aboutLead: 'Senior IT Executive • 5+ वर्ष IT ऑप्स व वेब डैशबोर्ड।',
+    aboutBody: 'मैं Mohammad Khalid (MD Khalid) हूँ। हार्डवेयर व सॉफ्टवेयर कॉन्फ़िगरेशन, POS, EDC, Hikvision CCTV, DMB डिस्प्ले, Google Workspace, Microsoft 365, IT एसेट व वेंडर प्रोक्योरमेंट, और Power BI / वेब डैशबोर्ड के साथ 30+ डाइनिंग आउटलेट्स और 50+ क्लाउड किचन का निर्बाध संचालन।',
     statYears: 'वर्षों का अनुभव',
-    statUptime: 'कोर अपटाइम',
-    statUsers: 'यूज़र्स सपोर्टेड',
-    statServers: 'सर्वर मैनेज्ड',
+    statUptime: 'डाइनिंग आउटलेट्स',
+    statUsers: 'क्लाउड किचन',
+    statServers: 'सिस्टम अपटाइम',
     currRoleLbl: 'वर्तमान भूमिका',
-    currRoleVal: 'Senior IT Executive',
+    currRoleVal: 'Senior IT Executive • Samosa Party',
     currFocusLbl: 'मुख्य फ़ोकस',
-    currFocusVal: 'IT Ops, Security व Web Dev',
+    currFocusVal: 'Multi-Site IT, CCTV, POS व Web Dashboards',
     currLocLbl: 'स्थान',
-    currLocVal: 'Delhi, India',
-    currAvailLbl: 'उपलब्धता',
-    currAvailVal: 'लीडरशिप व वेब प्रोजेक्ट्स',
+    currLocVal: 'Sector 22, Gurugram (122015)',
+    currAvailLbl: 'सर्टिफ़िकेट्स',
+    currAvailVal: 'M365, Google Workspace, Data व Web',
     infra1Title: 'डिज़ाइन',
-    infra1Desc: 'फ़ॉल्ट-टॉलरेंट नेटवर्क टोपोलॉजी, रीडंडेंट फेलओवर और स्केलेबल वेब आर्किटेक्चर।',
+    infra1Desc: 'मल्टी-साइट रिटेल व क्लाउड किचन IT आर्किटेक्चर, Hikvision CCTV लेआउट, POS/EDC नेटवर्क और इंटरैक्टिव वेब डैशबोर्ड।',
     infra2Title: 'डिप्लॉय',
-    infra2Desc: 'Windows Server, Linux, M365, Azure और फुल-स्टैक वेब पोर्टल का ऑटोमेटेड डिप्लॉयमेंट।',
+    infra2Desc: 'नए स्टोर IT लॉन्च — डेस्कटॉप, लैपटॉप, थर्मल प्रिंटर, स्कैनर, DMB डिस्प्ले, ESSL बायोमेट्रिक्स और M365 / Google Workspace।',
     infra3Title: 'डिफ़ेंड',
-    infra3Desc: 'निरंतर पैचिंग, फ़ायरवॉल सेगमेंटेशन, IT ऑडिट कम्प्लायंस और इम्यूटेबल बैकअप सुरक्षा।',
+    infra3Desc: 'सिस्टम इमेजिंग, प्रिवेंटिव मेंटेनेंस, यूज़र एक्सेस व परमिशन, ISP समन्वय, एसेट ट्रैकिंग और बैकअप प्रबंधन।',
     capHeadingA: 'कोर',
     capHeadingB: 'सिस्टम्स',
     skillsHeadingA: 'ऑपरेशनल',
@@ -289,18 +289,18 @@ const CONTENT = {
     ccHeadingA: 'NOC',
     ccHeadingB: 'मॉनिटरिंग',
     ccBadge: 'लाइव मॉनिटरिंग • सैंपल डेटा',
-    sampleMetricsNote: '* डैशबोर्ड मेट्रिक्स और स्पार्कलाइन सैंपल डेटा दर्शाते हैं (CONTENT से संपादित करें)।',
-    secBadge: 'ज़ीरो-ट्रस्ट पेरिमीटर सक्रिय',
-    secHeadingA: 'गहन',
-    secHeadingB: 'सुरक्षा',
+    sampleMetricsNote: '* डैशबोर्ड मेट्रिक्स 30+ आउटलेट्स और 50+ क्लाउड किचन के ऑपरेशनल अनुभव पर आधारित हैं।',
+    secBadge: 'मल्टी-साइट ऑपरेशंस सुरक्षित',
+    secHeadingA: 'नियंत्रण और',
+    secHeadingB: 'विश्वसनीयता',
     journeyHeadingA: 'करियर',
     journeyHeadingB: 'टाइमलाइन',
-    leadTag: 'ITSM, वेंडर और टीम लीडरशिप',
-    leadHeading: 'दबाव में भी शांत और ज़िम्मेदार आईटी टीम व वेंडर डिलीवरी का नेतृत्व।',
-    leadBody: 'स्पष्ट रनबुक्स, IT एसेट गवर्नेंस, पोस्ट-मॉर्टम और SLA ओनरशिप के साथ आईटी टीम को सशक्त बनाना।',
-    contactEyebrow: 'सीधा संपर्क • दिल्ली, भारत',
-    contactHeadline: 'आइए मज़बूत IT और वेब सिस्टम बनाएं।',
-    contactSub: 'Senior IT Executive लीडरशिप, एंटरप्राइज इन्फ्रास्ट्रक्चर, साइबर सुरक्षा और वेब डेवलपमेंट के लिए संपर्क करें।',
+    leadTag: 'सर्टिफ़िकेट्स, शिक्षा और वेंडर ऑप्स',
+    leadHeading: 'ADHN प्रमाणित • 6+ प्रोफेशनल IT और वेब सर्टिफ़िकेट्स • वेंडर व प्रोक्योरमेंट लीड।',
+    leadBody: 'Microsoft 365 Admin, Google Workspace, Data Analytics, Website Development, Hardware & Networking (ADHN), और CCTV Installation में प्रमाणित — वेंडर समन्वय, लागत बचत और नए स्टोर IT लॉन्च का सफल नेतृत्व।',
+    contactEyebrow: 'सीधा संपर्क • सेक्टर 22, गुरुग्राम (122015)',
+    contactHeadline: 'आइए मज़बूत IT और वेब डैशबोर्ड बनाएं।',
+    contactSub: 'Senior IT Executive भूमिकाओं, मल्टी-साइट रिटेल व एंटरप्राइज IT ऑपरेशंस, एसेट/वेंडर मैनेजमेंट और वेब डैशबोर्ड प्रोजेक्ट्स के लिए संपर्क करें।',
     btnEmail: 'ईमेल',
     btnPhone: 'फ़ोन',
     btnCV: 'CV डाउनलोड',
@@ -308,7 +308,7 @@ const CONTENT = {
     formEmail: 'ईमेल',
     formMsg: 'संदेश',
     formSubmit: 'संदेश भेजें',
-    footerCopy: '© 2026 MD Khalid — Senior IT Executive & Web Developer • Delhi, India. सर्वाधिकार सुरक्षित।',
+    footerCopy: '© 2026 Mohammad Khalid (MD Khalid) — Senior IT Executive • Sector 22, Gurugram, India. सर्वाधिकार सुरक्षित।',
     backToTop: 'ऊपर जाएं',
     chapters: [
       { id: '#ch-hero', num: '01', name: 'प्रारंभ', img: 'hero' },
@@ -317,136 +317,135 @@ const CONTENT = {
       { id: '#ch-capabilities', num: '04', name: 'क्षमताएं', img: 'cloud' },
       { id: '#ch-skills', num: '05', name: 'नेटवर्क व कौशल', img: 'network' },
       { id: '#ch-command', num: '06', name: 'कमांड सेंटर', img: 'commandCenter' },
-      { id: '#ch-security', num: '07', name: 'सुरक्षा व केस', img: 'security' },
+      { id: '#ch-security', num: '07', name: 'नियंत्रण व केस', img: 'security' },
       { id: '#ch-contact', num: '08', name: 'सफ़र व संपर्क', img: 'contact' }
     ],
     capabilities: [
       {
-        title: 'सर्वर और वर्चुअलाइज़ेशन',
-        desc: 'VMware ESXi और Hyper-V पर उच्च-उपलब्धता वाले Windows Server व Linux क्लस्टर।',
-        img: 'cloud',
-        tags: ['Windows Server', 'Linux', 'VMware', 'Hyper-V'],
+        title: 'मल्टी-साइट आउटलेट व किचन IT',
+        desc: '30+ डाइनिंग आउटलेट्स और 50+ क्लाउड किचन का एंड-टू-एंड IT संचालन तथा नए स्टोर IT लॉन्च सेटअप।',
+        img: 'serverRoom',
+        tags: ['30+ Outlets', '50+ Kitchens', 'New Store Setup', 'ISP Ops'],
         svg: '<rect x="5" y="6" width="26" height="8" rx="2" class="draw-path"/><rect x="5" y="18" width="26" height="8" rx="2" class="draw-path"/><circle cx="10" cy="10" r="1"/><circle cx="10" cy="22" r="1"/>'
       },
       {
-        title: 'नेटवर्किंग और फ़ायरवॉल',
-        desc: 'सुरक्षित LAN/WAN टोपोलॉजी, IPSec VPN और नेक्स्ट-जेन फ़ायरवॉल प्रबंधन।',
-        img: 'network',
-        tags: ['LAN / WAN', 'VPN', 'Firewall', 'VLAN'],
+        title: 'POS, EDC, प्रिंटर और DMB',
+        desc: 'POS सिस्टम, EDC पेमेंट मशीन, थर्मल प्रिंटर, स्कैनर और DMB डिजिटल डिस्प्ले का इंस्टॉलेशन व सपोर्ट।',
+        img: 'commandCenter',
+        tags: ['POS Systems', 'EDC Machines', 'Thermal Printers', 'DMB Displays'],
         svg: '<circle cx="18" cy="8" r="3" class="draw-path"/><circle cx="8" cy="26" r="3" class="draw-path"/><circle cx="28" cy="26" r="3" class="draw-path"/><path d="M18 11v6m0 0l-8 6m8-6l8 6" class="draw-path"/>'
       },
       {
-        title: 'साइबर सुरक्षा व कम्प्लायंस',
-        desc: 'ऑटोमेटेड पैचिंग, Active Directory GPO, EDR, IT ऑडिट और ज़ीरो-ट्रस्ट एक्सेस नियंत्रण।',
+        title: 'CCTV, Hikvision और बायोमेट्रिक',
+        desc: 'CCTV कैमरा लेआउट प्लानिंग, DVR/NVR सेटअप, Hikvision यूज़र एक्सेस और ESSL बायोमेट्रिक बैकअप प्रबंधन।',
         img: 'security',
-        tags: ['Zero-Trust', 'Patching', 'AD / GPO', 'EDR / Audits'],
+        tags: ['Hikvision CCTV', 'DVR / NVR', 'ESSL Biometric', 'Surveillance'],
         svg: '<path d="M18 4L7 8v9c0 7.5 4.8 13.6 11 15 6.2-1.4 11-7.5 11-15V8L18 4z" class="draw-path"/><path d="M13 18l3.5 3.5L24 14" class="draw-path"/>'
       },
       {
-        title: 'क्लाउड और Microsoft 365',
-        desc: 'हाइब्रिड Entra ID, Exchange Online गवर्नेंस, Intune MDM और Azure वर्चुअल इंफ्रास्ट्रक्चर।',
+        title: 'Google Workspace व M365 एडमिन',
+        desc: 'Google Workspace, Microsoft 365, MS Office, Outlook, यूज़र अकाउंट और सुरक्षित सिस्टम परमिशन का प्रबंधन।',
         img: 'cloud',
-        tags: ['Microsoft 365', 'Azure', 'Entra ID', 'Intune MDM'],
+        tags: ['Google Workspace', 'Microsoft 365', 'Outlook / Office', 'Access Control'],
         svg: '<path d="M10 26h17a5 5 0 0 0 .8-9.9A7 7 0 0 0 14 14a5.5 5.5 0 0 0-4 12z" class="draw-path"/>'
       },
       {
-        title: 'मॉनिटरिंग व ऑब्ज़र्वेबिलिटी',
-        desc: 'Zabbix, PRTG और Nagios के माध्यम से रीयल-टाइम अलर्टिंग और अपटाइम ट्रैकिंग।',
-        img: 'commandCenter',
-        tags: ['Zabbix', 'PRTG', 'Nagios', 'SNMP'],
+        title: 'हार्डवेयर, इमेजिंग व रिमोट सपोर्ट',
+        desc: 'डेस्कटॉप, लैपटॉप व प्रिंटर ट्रबलशूटिंग, OS सिस्टम इमेजिंग और AnyDesk, TeamViewer, UltraViewer व RDP से त्वरित समाधान।',
+        img: 'network',
+        tags: ['System Imaging', 'AnyDesk / RDP', 'TeamViewer', 'UltraViewer'],
         svg: '<path d="M4 22h6l4-10 5 14 4-8 3 4h6" class="draw-path"/>'
       },
       {
-        title: 'ITSM, एसेट और ऑटोमेशन',
-        desc: 'ITIL हेल्पडेस्क नेतृत्व, IT एसेट व वेंडर प्रबंधन, तथा PowerShell, Bash व Python ऑटोमेशन।',
-        img: 'serverRoom',
-        tags: ['ITSM / SLA', 'Asset Mgmt', 'Vendor Ops', 'PowerShell'],
+        title: 'IT एसेट, वेंडर और टिकटिंग',
+        desc: 'IT एसेट इन्वेंट्री, स्टॉक ट्रैकिंग, वेंडर प्रोक्योरमेंट, लागत वार्ता, ISP समन्वय और टिकटिंग टूल्स।',
+        img: 'team',
+        tags: ['Asset Inventory', 'Procurement', 'Vendor Costing', 'Ticketing Tools'],
         svg: '<path d="M9 11l6 6-6 6M19 23h8" class="draw-path"/><rect x="4" y="5" width="28" height="26" rx="4" class="draw-path"/>'
       },
       {
-        title: 'फुल-स्टैक वेब डेवलपमेंट',
-        desc: 'रिस्पॉन्सिव कंपनी वेबसाइट्स, आंतरिक IT पोर्टल, REST API और कस्टम डैशबोर्ड का निर्माण।',
-        img: 'network',
-        tags: ['HTML / CSS / JS', 'React / Node', 'PHP / SQL', 'REST APIs'],
+        title: 'डेटा विज़ुअलाइज़ेशन व वेब डैशबोर्ड',
+        desc: 'Excel, Power BI रिपोर्टिंग, इंटरैक्टिव वेब डैशबोर्ड और HTML, CSS, Bootstrap, JavaScript, PHP व GitHub डेवलपमेंट।',
+        img: 'cloud',
+        tags: ['Power BI & Excel', 'HTML / CSS / JS', 'Bootstrap / PHP', 'GitHub'],
         svg: '<path d="M13 12l-6 6 6 6M23 12l6 6-6 6M20 9l-4 18" class="draw-path"/>'
       }
     ],
     rings: [
-      { label: 'IT Infra & Servers', pct: 95 },
-      { label: 'Networking & Firewall', pct: 92 },
-      { label: 'Cybersecurity & Audits', pct: 90 },
-      { label: 'Web Development', pct: 88 },
-      { label: 'Cloud & M365', pct: 86 },
-      { label: 'ITSM & Automation', pct: 85 }
+      { label: 'Multi-Site IT & Hardware', pct: 95 },
+      { label: 'POS, CCTV & Store Launches', pct: 94 },
+      { label: 'M365 & Google Workspace', pct: 92 },
+      { label: 'Network & Remote Support', pct: 90 },
+      { label: 'IT Assets & Vendor Ops', pct: 90 },
+      { label: 'Web Dashboards & Power BI', pct: 88 }
     ],
     skillsList: [
-      'Windows Server & Linux', 'Active Directory & Group Policy', 'VMware / Hyper-V Virtualization',
-      'Microsoft 365, Azure & Intune', 'LAN / WAN / VPN / Firewall', 'Cybersecurity & Patch Management',
-      'Backup, DR & IT Audit Compliance', 'ITSM, Asset & Vendor Management', 'Monitoring (Zabbix / PRTG / Nagios)',
-      'HTML5 / CSS3 / Tailwind', 'JavaScript / React / Node.js', 'PHP / MySQL / REST APIs',
-      'PowerShell / Bash / Python Automation'
+      'Google Workspace Admin', 'Microsoft 365 Administrator', 'POS, EDC & Thermal Printers',
+      'DVR / Hikvision CCTV & DMB', 'ESSL Biometric & Backups', 'Hardware & System Imaging',
+      'AnyDesk / TeamViewer / UltraViewer', 'ISP & Network Troubleshooting', 'IT Asset & Vendor Procurement',
+      'Ticketing Tools & MS Outlook', 'Excel & Power BI Dashboards', 'HTML5 / CSS3 / Bootstrap',
+      'JavaScript / PHP / GitHub'
     ],
     kpis: [
-      { label: 'इन्फ्रास्ट्रक्चर अपटाइम', value: 99.9, suffix: '%', decimals: 1, points: [99.4, 99.6, 99.8, 99.7, 99.9, 99.9, 99.9] },
-      { label: 'हल किए गए टिकट', value: 10000, suffix: '+', decimals: 0, points: [8100, 8450, 8900, 9200, 9550, 9820, 10000] },
-      { label: 'औसत प्रतिक्रिया समय', value: 3.8, prefix: '< ', suffix: ' min', decimals: 1, points: [7.2, 6.4, 5.5, 4.9, 4.3, 4.0, 3.8] },
-      { label: 'खतरे रोके गए / माह', value: 1420, suffix: '', decimals: 0, points: [980, 1120, 1040, 1290, 1340, 1390, 1420] }
+      { label: 'आउटलेट्स व किचन', value: 80, suffix: '+', decimals: 0, points: [25, 38, 48, 60, 68, 75, 80] },
+      { label: 'सिस्टम अपटाइम', value: 99.9, suffix: '%', decimals: 1, points: [98.9, 99.2, 99.5, 99.6, 99.8, 99.9, 99.9] },
+      { label: 'रिमोट प्रतिक्रिया समय', value: 4.0, prefix: '< ', suffix: ' min', decimals: 1, points: [8.5, 7.2, 6.4, 5.5, 4.8, 4.3, 4.0] },
+      { label: 'प्रोफेशनल सर्टिफ़िकेट्स', value: 6, suffix: '+', decimals: 0, points: [1, 2, 3, 4, 5, 5, 6] }
     ],
     pillars: [
-      { title: 'पैच प्रबंधन', desc: '48 घंटों में क्रिटिकल CVE पैच करने की स्टेज्ड पाइपलाइन।' },
-      { title: 'ज़ीरो-ट्रस्ट एक्सेस', desc: 'MFA, Conditional Access, Intune MDM और सख्त RBAC नीतियां।' },
-      { title: 'बैकअप व DR', desc: '3-2-1 इम्यूटेबल बैकअप और त्रैमासिक रिकवरी ड्रिल्स।' },
-      { title: 'कम्प्लायंस व गवर्नेंस', desc: 'ऑडिटेबल GPO बेसलाइन, IT एसेट ट्रैकिंग, SIEM लॉगिंग और वेंडर SLA।' }
+      { title: 'CCTV व सर्विलांस', desc: 'कैमरा लेआउट प्लानिंग, DVR सेटअप, Hikvision यूज़र एक्सेस और रीयल-टाइम मॉनिटरिंग।' },
+      { title: 'एक्सेस व ईमेल सुरक्षा', desc: 'M365 व Google Workspace अकाउंट्स, सिस्टम परमिशन और सुरक्षित संसाधन नियंत्रण।' },
+      { title: 'प्रिवेंटिव मेंटेनेंस', desc: 'सिस्टम इमेजिंग, सॉफ्टवेयर अपडेट्स, ESSL बायोमेट्रिक बैकअप और न्यूनतम डाउनटाइम।' },
+      { title: 'एसेट व वेंडर नियंत्रण', desc: 'IT इन्वेंट्री ट्रैकिंग, प्रोक्योरमेंट, स्टॉक नियंत्रण और वेंडर लागत बचत।' }
     ],
     caseStudies: [
       {
-        tag: 'केस 01 // वर्चुअलाइज़ेशन व क्लाउड',
-        title: 'हाइब्रिड क्लाउड व M365 माइग्रेशन',
-        metric: '42% कम लागत',
-        summary: 'पुराने सर्वरों को VMware/Hyper-V क्लस्टर और Azure में माइग्रेट किया।',
-        problem: 'बिखरे हुए सिंगल-पॉइंट-ऑफ़-फेल्योर सर्वर रखरखाव और लागत बढ़ा रहे थे।',
-        action: 'Microsoft 365 और Entra ID हाइब्रिड आइडेंटिटी के साथ रीडंडेंट क्लस्टर डिज़ाइन किया।',
-        result: '99.9% उपलब्धता, 42% लागत बचत और 15 मिनट से कम में रिकवरी हासिल हुई।'
+        tag: 'केस 01 // मल्टी-साइट इन्फ्रास्ट्रक्चर',
+        title: '30+ आउटलेट्स व 50+ क्लाउड किचन IT',
+        metric: '80+ सक्रिय साइट्स',
+        summary: 'POS, EDC, DMB डिस्प्ले, नेटवर्क और नए स्टोर IT लॉन्च का संपूर्ण संचालन।',
+        problem: 'तेजी से बढ़ते डाइनिंग आउटलेट्स और क्लाउड किचन के लिए मानकीकृत हार्डवेयर और बिना देरी स्टोर लॉन्च की आवश्यकता थी।',
+        action: 'Samosa Party Foods Pvt. Ltd. में डेस्कटॉप, लैपटॉप, POS, पेमेंट टर्मिनल, DMB स्क्रीन और ISP लिंक के साथ पूर्ण स्टोर IT डिप्लॉय किया।',
+        result: '80+ लोकेशंस पर सुचारू दैनिक संचालन और तेज़ ISP समस्या समाधान सुनिश्चित हुआ।'
       },
       {
-        tag: 'केस 02 // मॉनिटरिंग व SLA',
-        title: 'एंटरप्राइज मॉनिटरिंग रोलआउट',
-        metric: '64% तेज़ MTTR',
-        summary: '120+ सर्वरों पर Zabbix, PRTG और Nagios टेलीमेट्री लागू की।',
-        problem: 'समस्याओं का पता यूज़र्स के टिकट बनाने के बाद ही चलता था।',
-        action: 'केंद्रीकृत अलर्टिंग और PowerShell ऑटो-हीलिंग स्क्रिप्ट्स लागू कीं।',
-        result: 'MTTR में 64% की कमी और बार-बार होने वाली रुकावटें समाप्त हुईं।'
+        tag: 'केस 02 // सर्विलांस व बायोमेट्रिक्स',
+        title: 'Hikvision CCTV व ESSL बायोमेट्रिक नियंत्रण',
+        metric: '100% साइट विज़िबिलिटी',
+        summary: 'CCTV लेआउट डिज़ाइन, DVR सेटअप और बायोमेट्रिक डेटा बैकअप प्रबंधन।',
+        problem: 'मल्टी-लोकेशन आउटलेट्स में स्पष्ट कैमरा कवरेज, नियंत्रित Hikvision एक्सेस और सुरक्षित अटेंडेंस बैकअप ज़रूरी था।',
+        action: 'कैमरा प्लेसमेंट प्लान किया, DVR/NVR सिस्टम कॉन्फ़िगर किए, Hikvision एक्सेस मैनेज किया और ESSL रिपोर्ट व बैकअप बनाए।',
+        result: 'निरंतर सर्विलांस अपटाइम, सुरक्षित एक्सेस और सटीक अटेंडेंस रिकॉर्ड प्राप्त हुआ।'
       },
       {
-        tag: 'केस 03 // साइबर सुरक्षा व ऑडिट',
-        title: 'सिक्योरिटी हार्डनिंग फ्रेमवर्क',
-        metric: '0 सुरक्षा उल्लंघन',
-        summary: 'कंपनी-व्यापी ज़ीरो-ट्रस्ट आइडेंटिटी और बैकअप सुरक्षा लागू की।',
-        problem: 'रिमोट वर्क से फ़िशिंग और अनियंत्रित पैचिंग का जोखिम बढ़ा था।',
-        action: 'MFA, Intune MDM, ऑटोमेटेड पैच रिंग्स, सेगमेंटेड VPN और ऑफ़-साइट बैकअप लागू किए।',
-        result: '1,500+ यूज़र्स पर 100% एंडपॉइंट अनुपालन प्राप्त हुआ।'
+        tag: 'केस 03 // डेटा व वेब डैशबोर्ड',
+        title: 'ऑपरेशनल वेब डैशबोर्ड व रिपोर्टिंग',
+        metric: 'त्वरित निर्णय',
+        summary: 'दैनिक संचालन के लिए Excel, Power BI और इंटरैक्टिव वेब डैशबोर्ड।',
+        problem: 'प्रबंधन को दैनिक लेनदेन, बिलिंग रिकॉर्ड और IT प्रदर्शन की सटीक रिपोर्टिंग की आवश्यकता थी।',
+        action: 'HTML, CSS, Bootstrap, JavaScript, PHP और GitHub के साथ वेब डैशबोर्ड तथा Excel/Power BI रिपोर्ट्स तैयार कीं।',
+        result: 'रिपोर्टिंग सटीकता बढ़ी और ऑपरेशनल निर्णयों में तेज़ी आई।'
       },
       {
-        tag: 'केस 04 // वेब डेवलपमेंट व ऑटोमेशन',
-        title: 'IT एसेट व सेल्फ़-सर्विस वेब पोर्टल',
-        metric: '3x तेज़ ऑनबोर्डिंग',
-        summary: 'IT एसेट इन्वेंट्री, टिकटिंग और ऑनबोर्डिंग के लिए फुल-स्टैक वेब पोर्टल बनाया।',
-        problem: 'मैन्युअल स्प्रेडशीट और ईमेल अप्रूवल से लैपटॉप व लाइसेंस प्रबंधन धीमा था।',
-        action: 'Active Directory और ITSM वर्कफ़्लो से जुड़ा HTML/CSS/JS, Node/PHP व SQL आधारित वेब ऐप विकसित किया।',
-        result: 'कर्मचारी IT ऑनबोर्डिंग 3 गुना तेज़ हुई और 100% रीयल-टाइम एसेट विज़िबिलिटी मिली।'
+        tag: 'केस 04 // एसेट, वेंडर व रिमोट ऑप्स',
+        title: 'IT इन्वेंट्री व मल्टी-स्टोर रिमोट सपोर्ट',
+        metric: 'लागत में बचत',
+        summary: 'एसेट ट्रैकिंग, वेंडर प्रोक्योरमेंट वार्ता और रिमोट ट्रबलशूटिंग।',
+        problem: 'हार्डवेयर रिप्लेसमेंट और दूरस्थ स्टोर समस्याओं के लिए नियंत्रित लागत और तेज़ रिमोट सपोर्ट आवश्यक था।',
+        action: 'IT इन्वेंट्री व स्टॉक बनाए रखा, वेंडर मूल्य वार्ता की, सिस्टम इमेजिंग लागू की और AnyDesk/TeamViewer/UltraViewer से सपोर्ट दिया।',
+        result: 'डाउनटाइम कम हुआ, प्रोक्योरमेंट लागत घटी और यूज़र संतुष्टि बढ़ी।'
       }
     ],
     timeline: [
-      { year: '2016', role: 'IT Support Executive', desc: 'एंटरप्राइज हार्डवेयर, OS, एंडपॉइंट सपोर्ट और IT एसेट संचालन की शुरुआत।' },
-      { year: '2018', role: 'IT Executive (Network & Systems)', desc: 'Windows/Linux सर्वर, Active Directory, VPN, फ़ायरवॉल और वेब होस्टिंग प्रबंधन।' },
-      { year: '2021', role: 'IT Operations & Web Systems Lead', desc: 'VMware/Hyper-V, Microsoft 365 / Azure माइग्रेशन और आंतरिक वेब पोर्टल्स का नेतृत्व।' },
-      { year: '2023', role: 'Senior IT Executive', desc: 'IT ऑपरेशंस, वेंडर/एसेट गवर्नेंस, ITSM SLA, 120+ सर्वर और वेब प्लेटफॉर्म्स का नेतृत्व।' },
-      { year: '2025', role: 'IT Security, Web & Automation Architect', desc: 'ज़ीरो-ट्रस्ट सुरक्षा, कंपनी-व्यापी मॉनिटरिंग और आधुनिक वेब इंजीनियरिंग।' }
+      { year: '2014 – 2019', role: 'शिक्षा और ADHN डिप्लोमा', desc: 'ML Academy, लहरियासराय, दरभंगा से 10वीं (2014) और Computics Infosystem से Advance Diploma in Hardware & Networking (2017–2019)।' },
+      { year: 'नवंबर 2020 – अप्रैल 2023', role: 'IT Executive • Neha Health Care (दरभंगा)', desc: 'बिलिंग सॉफ्टवेयर प्रबंधन, सटीक डेटा एंट्री, दैनिक/साप्ताहिक/मासिक Excel रिपोर्ट्स और कंप्यूटर व प्रिंटर सपोर्ट।' },
+      { year: 'अप्रैल 2023 – नवंबर 2024', role: 'IT Executive • Code Sparrow (जनकपुरी, नई दिल्ली)', desc: 'मल्टी-स्टोर IT सपोर्ट, लैपटॉप/प्रिंटर/DVR/CCTV सेटअप, हार्डवेयर व नेटवर्क ट्रबलशूटिंग और वेंडर समन्वय।' },
+      { year: 'नवंबर 2024 – वर्तमान', role: 'Senior IT Executive • Samosa Party Foods Pvt. Ltd. (गुरुग्राम)', desc: '30+ आउटलेट्स व 50+ क्लाउड किचन का IT संचालन — POS, EDC, DMB, Hikvision CCTV, ESSL बायोमेट्रिक्स, M365/Google Workspace व वेब डैशबोर्ड।' }
     ],
     leadStats: [
-      { val: '12+', label: 'इंजीनियर्स प्रशिक्षित' },
-      { val: '99.4%', label: 'ITSM SLA पूर्ण' },
-      { val: '45+', label: 'सुरक्षा प्रशिक्षण सत्र' }
+      { val: '80+', label: 'आउटलेट्स व किचन' },
+      { val: '6+', label: 'IT व वेब सर्टिफ़िकेट्स' },
+      { val: '5+ Yrs', label: 'प्रत्यक्ष IT अनुभव' }
     ]
   }
 };
@@ -742,7 +741,7 @@ function renderCapabilities(langData) {
         <span class="cap-num">0${idx + 1}</span>
       </div>
       <div class="cap-media media-frame rim-light">
-        <img src="${ASSETS.images[cap.img]}" alt="${cap.title}" decoding="async">
+        <img src="${ASSETS.images[cap.img]}" width="960" height="1720" alt="${cap.title} — Mohammad Khalid (MD Khalid)" loading="lazy" decoding="async">
       </div>
       <h3>${cap.title}</h3>
       <p>${cap.desc}</p>
@@ -1792,14 +1791,14 @@ function initTerminal() {
   if (!stream || !output || !form || !input) return;
 
   const sampleLogs = [
-    { cls: 'log-ok', msg: '[OK] AD & Entra ID sync complete across DC-01 & DC-02' },
-    { cls: 'log-ok', msg: '[OK] Backup verified: 3-2-1 immutable snapshot' },
-    { cls: 'log-warn', msg: '[WARN] Patch window scheduled: 02:00 IST Ring-B' },
-    { cls: 'log-info', msg: '[INFO] Zabbix telemetry: 124/124 hosts healthy' },
-    { cls: 'log-ok', msg: '[OK] IT Portal Web API & SSL healthcheck 200 OK' },
-    { cls: 'log-ok', msg: '[OK] IPSec VPN tunnel DEL-BLR latency 11ms' },
-    { cls: 'log-ok', msg: '[OK] Intune MDM & Conditional Access policy enforced' },
-    { cls: 'log-info', msg: '[INFO] PRTG sensor check: Core Switch CPU 14%' }
+    { cls: 'log-ok', msg: '[OK] M365 & Google Workspace access policies verified' },
+    { cls: 'log-ok', msg: '[OK] Hikvision DVR/CCTV stream healthy across 30+ outlets' },
+    { cls: 'log-ok', msg: '[OK] POS, EDC & thermal printer telemetry online across 50+ kitchens' },
+    { cls: 'log-info', msg: '[INFO] DMB digital display screens synced — 100% online' },
+    { cls: 'log-ok', msg: '[OK] ESSL biometric attendance backup snapshot verified' },
+    { cls: 'log-ok', msg: '[OK] ISP primary & failover WAN latency optimal' },
+    { cls: 'log-ok', msg: '[OK] Web Dashboard & PHP/JS API healthcheck 200 OK' },
+    { cls: 'log-info', msg: '[INFO] IT Asset inventory & vendor SLA check complete' }
   ];
 
   let logPtr = 0;
@@ -1856,7 +1855,7 @@ function initTerminal() {
     if (key === 'help') {
       printOut('Commands: <span class="log-ok">whoami</span>, <span class="log-ok">skills</span>, <span class="log-ok">experience</span>, <span class="log-ok">contact</span>, <span class="log-ok">clear</span>');
     } else if (key === 'whoami') {
-      printOut('MD Khalid — Senior IT Executive &amp; Web Developer | Delhi, India | 99.9% uptime across 120+ servers, 1,500+ users &amp; web platforms.');
+      printOut('Mohammad Khalid (MD Khalid) — Senior IT Executive | Sector 22, Gurugram (Delhi NCR) | 5+ yrs exp • 30+ Dining Outlets &amp; 50+ Cloud Kitchens • POS, CCTV, M365, Google Workspace &amp; Web Dashboards.');
     } else if (key === 'skills') {
       printOut(CONTENT[currentLang].skillsList.join(' • '));
     } else if (key === 'experience') {

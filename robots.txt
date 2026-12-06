@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://khalidengineer.github.io/sitemap.xml
+
+# AI / LLM discovery
+# See https://khalidengineer.github.io/llms.txt

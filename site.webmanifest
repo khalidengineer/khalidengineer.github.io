@@ -1,0 +1,17 @@
+{
+  "name": "Mohammad Khalid (MD Khalid) — Portfolio",
+  "short_name": "MD Khalid",
+  "description": "Official portfolio of Mohammad Khalid (MD Khalid), Senior IT Executive & Web Dashboard Developer in Sector 22, Gurugram (Delhi NCR), India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF9F5",
+  "theme_color": "#F25C05",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

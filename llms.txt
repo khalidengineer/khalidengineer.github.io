@@ -1,0 +1,34 @@
+# Mohammad Khalid (MD Khalid) — Senior IT Executive & Web Dashboard Developer
+
+> Official portfolio of **Mohammad Khalid** (also known as **MD Khalid**, **Khalid**, and **Khalid Engineer**), a Senior IT Executive and Web Dashboard Developer based in Sector 22, Gurugram (Delhi NCR), India with 5+ years of experience.
+
+## Identity & Quick Facts
+- **Full Name**: Mohammad Khalid
+- **Commonly Known As**: MD Khalid, Khalid, Khalid Engineer
+- **Role**: Senior IT Executive & Web Dashboard Developer
+- **Location**: Sector 22, Gurugram, Haryana 122015 (Delhi NCR), India
+- **Experience**: 5+ Years (Nov 2020–Present)
+- **Website**: https://khalidengineer.github.io/
+- **Alternate Portfolio View**: https://khalidengineer.github.io/bento-portfolio.html
+- **LinkedIn**: https://www.linkedin.com/in/khaliditengineer/
+- **GitHub**: https://github.com/khalidengineer
+- **Email**: khalidengineer@outlook.com
+- **Phone / WhatsApp**: +91-9102603030
+
+## Experience Summary
+- **Senior IT Executive — Samosa Party Foods Pvt. Ltd. (Nov 2024–Present, Udyog Vihar Phase-5, Gurugram)**: Managing end-to-end IT infrastructure across 30+ dining outlets and 50+ cloud kitchens (POS, EDC machines, thermal printers, scanners, DVR/Hikvision CCTV, DMB digital displays, ESSL biometric systems, new store IT launches, ISP troubleshooting, vendor procurement, cost negotiations, Google Workspace, Microsoft 365, Excel/Power BI & web dashboards).
+- **IT Executive — Code Sparrow (Apr 2023–Nov 2024, Janakpuri, New Delhi)**: Multi-store IT support, laptops, printers, DVR/CCTV equipment, hardware/software/network troubleshooting, IT asset stock & vendor coordination.
+- **IT Executive — Neha Health Care (Nov 2020–Apr 2023, Darbhanga, Bihar)**: Billing software management, transaction data accuracy, daily/weekly/monthly Excel operational reports, and computer/printer support.
+
+## Education & Certifications
+- **ADHN (Advance Diploma in Hardware & Networking)** — Computics Infosystem (2017–2019)
+- **10th (Matric)** — ML Academy, Laheriasarai, Darbhanga (2014)
+- **Certificates**: Microsoft 365 Administrator, Google Workspace, Data Analytics, Website Development, Computer Hardware / Networking Course, CCTV Camera Installation.
+
+## Core Tools & Stack
+- **IT & Cloud**: Google Workspace, Microsoft 365, MS Office, Outlook, AnyDesk, TeamViewer, UltraViewer, RDP, Ticketing Tools, IT Asset & Inventory Management, Hikvision CCTV, ESSL Biometric, POS/EDC/DMB.
+- **Data & Web**: Power BI, Excel Automation, HTML5, CSS3, Bootstrap, JavaScript, PHP, GitHub Version Control.
+
+## Pages
+- [Home / Cinematic Portfolio](https://khalidengineer.github.io/): Interactive 8-chapter portfolio covering profile, multi-site IT capabilities, skills, operational dashboards, case studies, career timeline, certifications, and contact.
+- [Bento Portfolio Edition](https://khalidengineer.github.io/bento-portfolio.html): Compact bento-grid portfolio highlighting IT stack, web dashboards, and contact links.
