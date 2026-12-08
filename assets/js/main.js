@@ -670,14 +670,11 @@ function initMediaFallbacks() {
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   const isSlow3G = Boolean(conn && /3g/i.test(conn.effectiveType || ''));
 
-  // Defer Hero ambient video hydration slightly so critical text & poster paint first
+  // Hydrate and play Hero ambient video right away so top video displays immediately
   const heroVid = document.getElementById('hero-video');
   if (heroVid && !isSlow3G) {
-    const idleFn = window.requestIdleCallback || ((cb) => setTimeout(cb, 250));
-    idleFn(() => {
-      hydrateVideo(heroVid);
-      heroVid.play().catch(() => {});
-    });
+    hydrateVideo(heroVid);
+    heroVid.play().catch(() => {});
   }
 
   // Lazy-hydrate and play/pause all videos only when near viewport (saves MBs on slow mobile)
@@ -1462,29 +1459,22 @@ const webglController = {
 };
 
 /* =========================================================================
-   MODULE: cursor (Dot + Ring + Particle Trail + Spotlight + Follow Image + 3D Tilt)
+   MODULE: cursor (Heading Sparks + Spotlight + Follow Image + 3D Tilt)
+   Note: Multiplayer cursor swarm overlay lives in assets/js/cursor-swarm.js
 ========================================================================= */
 function initCursor() {
   if (!FEATURES.cursor || liteMode.active || !window.gsap) return;
-  const isFine = window.matchMedia('(pointer: fine)').matches;
-  if (isFine) document.body.classList.add('has-custom-cursor');
 
-  const dot = isFine ? document.getElementById('cursor-dot') : null;
-  const ring = isFine ? document.getElementById('cursor-ring') : null;
   const spotlight = document.getElementById('cursor-spotlight');
-  const followBox = isFine ? document.getElementById('mouse-follow-img') : null;
-  const followImg = isFine ? document.getElementById('mouse-follow-el') : null;
-  const followCap = isFine ? document.getElementById('mouse-follow-cap') : null;
+  const followBox = document.getElementById('mouse-follow-img');
+  const followImg = document.getElementById('mouse-follow-el');
+  const followCap = document.getElementById('mouse-follow-cap');
 
-  const xDot = dot ? window.gsap.quickTo(dot, 'x', { duration: 0.08, ease: 'power3.out' }) : null;
-  const yDot = dot ? window.gsap.quickTo(dot, 'y', { duration: 0.08, ease: 'power3.out' }) : null;
-  const xRing = ring ? window.gsap.quickTo(ring, 'x', { duration: 0.28, ease: 'power3.out' }) : null;
-  const yRing = ring ? window.gsap.quickTo(ring, 'y', { duration: 0.28, ease: 'power3.out' }) : null;
   const xFol = followBox ? window.gsap.quickTo(followBox, 'x', { duration: 0.32, ease: 'power3.out' }) : null;
   const yFol = followBox ? window.gsap.quickTo(followBox, 'y', { duration: 0.32, ease: 'power3.out' }) : null;
   const rFol = followBox ? window.gsap.quickTo(followBox, 'rotation', { duration: 0.35, ease: 'power2.out' }) : null;
 
-  // Universal Cursor & Touch Particle Trail + Heading Reveal Spark Emitter (PC + Mobile)
+  // Heading Reveal Spark Emitter & Touch Trail
   const pCanvas = document.getElementById('mouse-particles');
   const pCtx = pCanvas?.getContext('2d');
   const sparks = [];
@@ -1553,7 +1543,7 @@ function initCursor() {
   requestAnimationFrame(tickSparks);
 
   let prevX = 0;
-  const emitMoveAt = (x, y, targetEl, countBase = 2) => {
+  const emitTouchAt = (x, y, targetEl, countBase = 2) => {
     if (spotlight) {
       spotlight.style.setProperty('--gx', `${x}px`);
       spotlight.style.setProperty('--gy', `${y}px`);
@@ -1562,47 +1552,59 @@ function initCursor() {
     spawnSparks(x, y, onHeading ? 4 : countBase, !!onHeading);
   };
 
-  window.addEventListener('pointerdown', (e) => spawnSparks(e.clientX, e.clientY, 14, true), { passive: true });
+  const placeFollowBox = (clientX, clientY, dx = 0) => {
+    if (!xFol || !yFol || !rFol || !followBox) return;
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 720;
+    const boxW = followBox.offsetWidth || 200;
+    const boxH = followBox.offsetHeight || 150;
+    const tx = Math.max(12, Math.min(vw - boxW - 12, clientX + (vw < 640 ? -boxW / 2 : 24)));
+    const ty = Math.max(12, Math.min(vh - boxH - 12, clientY - (vw < 640 ? boxH + 18 : 56)));
+    xFol(tx);
+    yFol(ty);
+    rFol(Math.max(-8, Math.min(8, dx * 0.35)));
+  };
+
+  let touchFollowTimer = 0;
   window.addEventListener('touchstart', (e) => {
     const t = e.touches && e.touches[0];
-    if (t) emitMoveAt(t.clientX, t.clientY, e.target, 8);
+    if (!t) return;
+    emitTouchAt(t.clientX, t.clientY, e.target, 8);
+    const followTarget = e.target?.closest?.('[data-follow-img]');
+    if (followTarget && followBox) {
+      const src = followTarget.getAttribute('data-follow-img');
+      const lbl = followTarget.getAttribute('data-follow-label') || '';
+      if (followImg && src) followImg.src = src;
+      if (followCap) followCap.textContent = lbl;
+      followBox.classList.add('is-visible');
+      placeFollowBox(t.clientX, t.clientY, 0);
+      clearTimeout(touchFollowTimer);
+      touchFollowTimer = setTimeout(() => followBox.classList.remove('is-visible'), 1800);
+    }
   }, { passive: true });
   window.addEventListener('touchmove', (e) => {
     const t = e.touches && e.touches[0];
-    if (t) emitMoveAt(t.clientX, t.clientY, e.target, 2);
+    if (t) {
+      emitTouchAt(t.clientX, t.clientY, e.target, 2);
+      if (followBox?.classList.contains('is-visible')) {
+        placeFollowBox(t.clientX, t.clientY, 0);
+      }
+    }
   }, { passive: true });
 
   window.addEventListener('pointermove', (e) => {
     const dx = e.clientX - prevX;
     prevX = e.clientX;
-    if (isFine && dot && ring) {
-      dot.style.opacity = '1';
-      ring.style.opacity = '1';
-      xDot(e.clientX);
-      yDot(e.clientY);
-      xRing(e.clientX);
-      yRing(e.clientY);
+    if (spotlight) {
+      spotlight.style.setProperty('--gx', `${e.clientX}px`);
+      spotlight.style.setProperty('--gy', `${e.clientY}px`);
     }
-    emitMoveAt(e.clientX, e.clientY, e.target, 2);
-    if (xFol && yFol && rFol && followBox?.classList.contains('is-visible')) {
-      xFol(e.clientX + 24);
-      yFol(e.clientY - 56);
-      rFol(Math.max(-8, Math.min(8, dx * 0.35)));
+    if (followBox?.classList.contains('is-visible')) {
+      placeFollowBox(e.clientX, e.clientY, dx);
     }
   }, { passive: true });
 
-  if (!isFine) return;
-
   document.addEventListener('pointerover', (e) => {
-    const target = e.target.closest('[data-cursor]');
-    if (target) {
-      ring.textContent = target.getAttribute('data-cursor').toUpperCase();
-      ring.classList.add('is-label');
-    } else {
-      ring.textContent = '';
-      ring.classList.remove('is-label');
-    }
-
     const followTarget = e.target.closest('[data-follow-img]');
     if (followTarget && followBox) {
       const src = followTarget.getAttribute('data-follow-img');
@@ -1620,10 +1622,9 @@ function initCursor() {
     }
   });
 
-  // 3D Mouse Tilt on interactive cards (delegated so i18n re-renders keep working)
+  // 3D Tilt on interactive cards across all devices
   const tiltSelector = '.stat-card, .currently-card, .kpi-card, .pillar-card, .case-card, .timeline-card, .lead-stat';
   document.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
     const card = e.target.closest(tiltSelector);
     if (!card) return;
     const r = card.getBoundingClientRect();
@@ -2438,7 +2439,7 @@ function initSectionsChoreography() {
 
   heroTl
     .to('#hero-video', { scale: 1.15, ease: 'power2.inOut' }, 0)
-    .to('#hero-scrim', { opacity: 0.96, ease: 'none' }, 0)
+    .to('#hero-scrim', { opacity: 0.72, ease: 'none' }, 0)
     .to('#hero-title-fill', { clipPath: 'inset(0 0% 0 0)', ease: 'power2.inOut' }, 0.05)
     .to('.hero-title', { scale: 1.05, y: -22, ease: 'power1.inOut' }, 0.05)
     .to('#letterbox-top', { scaleY: 0, ease: 'power2.inOut' }, 0.15)
@@ -3455,7 +3456,6 @@ function initWebDevMarquee() {
   if (liteMode.active) return;
   document.querySelectorAll('#sec-webdev .webdev-tile').forEach((tile) => {
     tile.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
       const r = tile.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width;
       const py = (e.clientY - r.top) / r.height;

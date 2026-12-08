@@ -156,7 +156,7 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 240px;
+      width: min(240px, 52vw);
       aspect-ratio: 4 / 3;
       border-radius: 14px;
       overflow: hidden;
@@ -198,8 +198,11 @@
       text-overflow: ellipsis;
     }
 
-    @media (pointer: coarse), (max-width: 900px) {
-      .mouse-follow-img { display: none; }
+    @media (max-width: 640px) {
+      .page-shell { width: calc(100% - 24px); padding-block: 16px 36px; gap: 16px; }
+      .bento-card { padding: 18px; border-radius: 16px; }
+      .project-row { padding: 14px; gap: 10px; }
+      .top-bar { gap: 10px; }
     }
 
     /* Layout Container */
@@ -835,7 +838,6 @@
     (function () {
       'use strict';
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const isFine = window.matchMedia('(pointer: fine)').matches;
 
       // GSAP Entrance Animations
       window.addEventListener('DOMContentLoaded', () => {
@@ -964,11 +966,22 @@
       let fx = null;
       let fy = null;
       let frot = null;
-      if (isFine && followBox && window.gsap) {
+      if (followBox && window.gsap) {
         fx = window.gsap.quickTo(followBox, 'x', { duration: 0.32, ease: 'power3.out' });
         fy = window.gsap.quickTo(followBox, 'y', { duration: 0.32, ease: 'power3.out' });
         frot = window.gsap.quickTo(followBox, 'rotation', { duration: 0.35, ease: 'power2.out' });
       }
+
+      const placeFollow = (cx, cy, dx = 0) => {
+        if (!fx || !fy || !frot || !followBox) return;
+        const vw = window.innerWidth || 1280;
+        const vh = window.innerHeight || 720;
+        const bw = followBox.offsetWidth || 210;
+        const bh = followBox.offsetHeight || 160;
+        fx(Math.max(12, Math.min(vw - bw - 12, cx + (vw < 640 ? -bw / 2 : 24))));
+        fy(Math.max(12, Math.min(vh - bh - 12, cy - (vw < 640 ? bh + 16 : 60))));
+        frot(Math.max(-8, Math.min(8, dx * 0.35)));
+      };
 
       window.addEventListener('pointermove', (e) => {
         const dx = e.clientX - lastMouseX;
@@ -980,20 +993,41 @@
           spotlight.style.setProperty('--gy', `${e.clientY}px`);
         }
 
-        if (e.pointerType === 'mouse') {
+        if (e.pointerType !== 'mouse') {
           spawnParticles(e.clientX, e.clientY, 2, false);
         }
 
-        if (fx && fy && followBox.classList.contains('is-visible')) {
-          fx(e.clientX + 24);
-          fy(e.clientY - 60);
-          frot(Math.max(-8, Math.min(8, dx * 0.35)));
+        if (followBox?.classList.contains('is-visible')) {
+          placeFollow(e.clientX, e.clientY, dx);
+        }
+      }, { passive: true });
+
+      let touchPreviewTimer = 0;
+      window.addEventListener('touchstart', (e) => {
+        const t = e.touches && e.touches[0];
+        if (!t) return;
+        lastMouseX = Math.round(t.clientX);
+        lastMouseY = Math.round(t.clientY);
+        if (spotlight) {
+          spotlight.style.setProperty('--gx', `${t.clientX}px`);
+          spotlight.style.setProperty('--gy', `${t.clientY}px`);
+        }
+        const row = e.target?.closest?.('[data-follow-img]');
+        if (row && followBox) {
+          const src = row.getAttribute('data-follow-img');
+          const lbl = row.getAttribute('data-follow-label') || '';
+          if (followImg && src) followImg.src = src;
+          if (followCap) followCap.textContent = lbl;
+          followBox.classList.add('is-visible');
+          placeFollow(t.clientX, t.clientY, 0);
+          clearTimeout(touchPreviewTimer);
+          touchPreviewTimer = setTimeout(() => followBox.classList.remove('is-visible'), 1800);
         }
       }, { passive: true });
 
       document.querySelectorAll('[data-follow-img]').forEach((el) => {
         el.addEventListener('pointerenter', () => {
-          if (!isFine || !followBox) return;
+          if (!followBox) return;
           const src = el.getAttribute('data-follow-img');
           const lbl = el.getAttribute('data-follow-label') || '';
           if (followImg && src) followImg.src = src;
@@ -1010,7 +1044,6 @@
       // =======================================================================
       document.querySelectorAll('.bento-card, .stack-tile').forEach((card) => {
         card.addEventListener('pointermove', (e) => {
-          if (e.pointerType !== 'mouse') return;
           const r = card.getBoundingClientRect();
           const px = (e.clientX - r.left) / r.width;
           const py = (e.clientY - r.top) / r.height;
@@ -1029,5 +1062,6 @@
       });
     })();
   </script>
+  <script src="assets/js/cursor-swarm.js" defer></script>
 </body>
 </html>
