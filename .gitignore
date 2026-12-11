@@ -1,0 +1,13 @@
+# Local development & sensitive files (never publish to GitHub Pages)
+node_modules/
+.env
+.env.*
+*.map
+*.bak
+*.tmp
+*.log
+*.sql
+.DS_Store
+Thumbs.db
+static name/
+backup/

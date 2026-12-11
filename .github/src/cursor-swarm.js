@@ -139,6 +139,101 @@
     return false;
   }
 
+  function isLiteOrReduced() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('lite') === '1' || localStorage.getItem('khalid_lite') === '1') return true;
+    } catch (_) {}
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  class CursorCycleManager {
+    constructor(gapMs = 120000, activeMs = 120000) {
+      this.gapMs = gapMs;
+      this.activeMs = activeMs;
+      this.pageLoaded = document.readyState === 'complete';
+      this.bottomReached = false;
+      this.initialCompleted = false;
+      this.paused = false;
+      this.phase = 'initial_active'; // initial_active | reading_gap | active
+      this.phaseEndsAt = 0;
+      this.timerId = 0;
+      this.listeners = new Set();
+
+      if (!this.pageLoaded) {
+        window.addEventListener('load', () => {
+          this.pageLoaded = true;
+          this.emit();
+        }, { once: true });
+      }
+    }
+
+    isPaused() {
+      return this.paused;
+    }
+
+    getState() {
+      return {
+        phase: this.phase,
+        paused: this.paused,
+        pageLoaded: this.pageLoaded,
+        bottomReached: this.bottomReached,
+        initialCompleted: this.initialCompleted,
+        gapMs: this.gapMs,
+        activeMs: this.activeMs,
+        remainingMs: this.phaseEndsAt ? Math.max(0, this.phaseEndsAt - Date.now()) : 0
+      };
+    }
+
+    onCycleChange(fn) {
+      if (typeof fn !== 'function') return () => {};
+      this.listeners.add(fn);
+      return () => this.listeners.delete(fn);
+    }
+
+    emit() {
+      const state = this.getState();
+      this.listeners.forEach((fn) => {
+        try { fn(state); } catch (_) {}
+      });
+      try {
+        window.dispatchEvent(new CustomEvent('khalid:cursor-state', { detail: state }));
+      } catch (_) {}
+    }
+
+    startReadingGap() {
+      clearTimeout(this.timerId);
+      this.initialCompleted = true;
+      this.bottomReached = true;
+      this.paused = true;
+      this.phase = 'reading_gap';
+      this.phaseEndsAt = Date.now() + this.gapMs;
+      document.body?.classList.add('cursor-reading-gap');
+      document.body?.classList.remove('has-attractive-cursor');
+      this.emit();
+
+      this.timerId = setTimeout(() => {
+        this.startActiveWindow();
+      }, this.gapMs);
+    }
+
+    startActiveWindow() {
+      clearTimeout(this.timerId);
+      this.paused = false;
+      this.phase = 'active';
+      this.phaseEndsAt = Date.now() + this.activeMs;
+      document.body?.classList.remove('cursor-reading-gap');
+      this.emit();
+
+      this.timerId = setTimeout(() => {
+        this.startReadingGap();
+      }, this.activeMs);
+    }
+  }
+
+  const cursorCycle = window.__khalidCursorCycle || new CursorCycleManager(120000, 120000);
+  window.__khalidCursorCycle = cursorCycle;
+
   function waitForPreloader() {
     const preloader = document.getElementById('preloader');
     if (!preloader || preloader.classList.contains('is-done')) {
@@ -156,7 +251,7 @@
         if (preloader.classList.contains('is-done')) done();
       });
       observer.observe(preloader, { attributes: true, attributeFilter: ['class'] });
-      setTimeout(done, 2000);
+      setTimeout(done, 3200);
     });
   }
 
@@ -413,13 +508,24 @@
       this.onLeave = this.onLeave.bind(this);
       this.onTouchMove = this.onTouchMove.bind(this);
       this.onTouchEnd = this.onTouchEnd.bind(this);
+      this.onCycleState = this.onCycleState.bind(this);
       this.touchHideTimer = 0;
       this.tick = this.tick.bind(this);
+    }
+
+    onCycleState(state) {
+      if (state.paused) {
+        this.visible = false;
+        this.ptrEl.style.opacity = '0';
+        this.ringEl.style.opacity = '0';
+        document.body.classList.remove('has-attractive-cursor');
+      }
     }
 
     start() {
       injectLightDomStyles();
       document.body.appendChild(this.host);
+      cursorCycle.onCycleChange(this.onCycleState);
       window.addEventListener('pointermove', this.onMove, { passive: true });
       window.addEventListener('pointerdown', this.onDown, { passive: true });
       window.addEventListener('pointerup', this.onUp, { passive: true });
@@ -433,6 +539,13 @@
     }
 
     updateAt(x, y, isMouse) {
+      if (cursorCycle.isPaused()) {
+        this.visible = false;
+        this.ptrEl.style.opacity = '0';
+        this.ringEl.style.opacity = '0';
+        document.body.classList.remove('has-attractive-cursor');
+        return;
+      }
       clearTimeout(this.touchHideTimer);
       if (!this.visible) {
         this.visible = true;
@@ -479,6 +592,7 @@
     }
 
     onOver(e) {
+      if (cursorCycle.isPaused()) return;
       const target = e.target;
       if (!target || !target.closest) return;
 
@@ -507,7 +621,7 @@
     }
 
     onDown(e) {
-      if (this.isTextInput) return;
+      if (cursorCycle.isPaused() || this.isTextInput) return;
       const isMouse = !e.pointerType || e.pointerType === 'mouse';
       if (!this.visible) {
         this.updateAt(e.clientX, e.clientY, isMouse);
@@ -539,7 +653,7 @@
 
     tick(now) {
       this.rafId = requestAnimationFrame(this.tick);
-      if (!this.visible || document.hidden) return;
+      if (cursorCycle.isPaused() || !this.visible || document.hidden) return;
       const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTs) / 1000));
       this.lastTs = now;
 
@@ -741,6 +855,10 @@
       this.lastBlockedDir = 0;
       this.jumpBypassUntil = 0;
       this.lastTouchGateY = null;
+      this.paused = false;
+      this.completedInitialPass = false;
+      this.atBottomSince = 0;
+      this.startedAt = performance.now();
 
       injectLightDomStyles();
 
@@ -875,13 +993,38 @@
       this.onTouchStartGate = this.onTouchStartGate.bind(this);
       this.onTouchMoveGate = this.onTouchMoveGate.bind(this);
       this.onVisibility = this.onVisibility.bind(this);
+      this.onCycleState = this.onCycleState.bind(this);
       this.tick = this.tick.bind(this);
+    }
+
+    onCycleState(state) {
+      this.paused = Boolean(state.paused);
+      if (this.paused) {
+        this.host.style.transition = 'opacity 0.35s ease';
+        this.host.style.opacity = '0';
+        this.ovSvg.innerHTML = '';
+        this.badgesEl.innerHTML = '';
+        this.flashes = [];
+      } else {
+        this.mode = 'flocking';
+        this.host.style.transition = 'opacity 0.35s ease';
+        this.host.style.opacity = '1';
+        this.lastTs = performance.now();
+      }
+    }
+
+    completeFullScrollPass() {
+      if (this.completedInitialPass) return;
+      this.completedInitialPass = true;
+      this.goLive();
+      cursorCycle.startReadingGap();
     }
 
     start() {
       if (this.running) return;
       this.running = true;
       document.body.appendChild(this.host);
+      cursorCycle.onCycleChange(this.onCycleState);
 
       this.tasks = collectBuildTargets();
       this.mode = this.tasks.length ? 'building' : 'flocking';
@@ -960,6 +1103,7 @@
     }
 
     onPointerDown(e) {
+      if (cursorCycle.isPaused()) return;
       const cx = e.clientX;
       const cy = e.clientY;
       this.mouse = { x: cx, y: cy };
@@ -1317,20 +1461,22 @@
       }
 
       // 1. Reset tasks that scrolled completely offscreen so scrolling up OR down rebuilds them
-      for (const t of this.tasks) {
-        if (!t.el.isConnected) continue;
-        const r = t.el.getBoundingClientRect();
-        if (r.bottom < -90 || r.top > vh + 90) {
-          if (t.state !== 'pending') {
-            for (const a of this.agents) {
-              if (a.task === t) {
-                a.task = null;
-                a.taskPhase = 'idle';
-                a.press = 0;
-                this.setAgentShape(a, 'arrow');
+      if (!this.completedInitialPass) {
+        for (const t of this.tasks) {
+          if (!t.el.isConnected) continue;
+          const r = t.el.getBoundingClientRect();
+          if (r.bottom < -90 || r.top > vh + 90) {
+            if (t.state !== 'pending') {
+              for (const a of this.agents) {
+                if (a.task === t) {
+                  a.task = null;
+                  a.taskPhase = 'idle';
+                  a.press = 0;
+                  this.setAgentShape(a, 'arrow');
+                }
               }
+              this.resetTaskToPending(t);
             }
-            this.resetTaskToPending(t);
           }
         }
       }
@@ -1495,6 +1641,32 @@
 
       this.ovSvg.innerHTML = ovMarkup;
       this.badgesEl.innerHTML = badgeMarkup;
+
+      // Check if full website is loaded AND top-to-bottom scroll pass reached the bottom
+      if (!this.completedInitialPass) {
+        const docH = document.documentElement.scrollHeight;
+        const maxScroll = Math.max(0, docH - vh);
+        const atBottom = maxScroll < 80 || (curScrollY + vh >= docH - 72);
+        if (atBottom) {
+          cursorCycle.bottomReached = true;
+          if (!this.atBottomSince) this.atBottomSince = performance.now();
+          let pendingVisible = 0;
+          for (const t of this.tasks) {
+            if (!t.el.isConnected || t.state === 'done') continue;
+            const r = t.el.getBoundingClientRect();
+            if (r.width >= 4 && r.bottom >= 0 && r.top <= vh) {
+              pendingVisible++;
+            }
+          }
+          const elapsedAtBottom = performance.now() - this.atBottomSince;
+          const minWait = maxScroll < 80 ? 2000 : 500;
+          if (cursorCycle.pageLoaded && elapsedAtBottom >= minWait && (pendingVisible === 0 || elapsedAtBottom >= 2400)) {
+            this.completeFullScrollPass();
+          }
+        } else {
+          this.atBottomSince = 0;
+        }
+      }
     }
 
     stepBoids(dt, list) {
@@ -1632,7 +1804,7 @@
     tick(now) {
       if (!this.running) return;
       this.rafId = requestAnimationFrame(this.tick);
-      if (document.hidden) return;
+      if (this.paused || cursorCycle.isPaused() || document.hidden) return;
 
       const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTs) / 1000));
       this.lastTs = now;
@@ -1650,6 +1822,17 @@
           }
         }
         this.stepBoids(dt, this.agents);
+        if (!this.completedInitialPass && cursorCycle.pageLoaded) {
+          const vh = window.innerHeight || 800;
+          const docH = document.documentElement.scrollHeight;
+          const maxScroll = Math.max(0, docH - vh);
+          if (maxScroll < 80 || ((window.scrollY || 0) + vh >= docH - 72)) {
+            if (!this.atBottomSince) this.atBottomSince = performance.now();
+            if (performance.now() - this.atBottomSince >= 1800) {
+              this.completeFullScrollPass();
+            }
+          }
+        }
       }
 
       this.renderAgents();
@@ -1657,7 +1840,28 @@
   }
 
   async function initSwarm() {
-    if (shouldDisable()) return;
+    if (isLiteOrReduced()) return;
+
+    // Fallback watcher if SwarmBuilderEngine is disabled via ?swarm=off
+    if (shouldDisable()) {
+      const watchFallbackBottom = () => {
+        if (cursorCycle.initialCompleted) return;
+        const vh = window.innerHeight || 800;
+        const docH = document.documentElement.scrollHeight;
+        const maxScroll = Math.max(0, docH - vh);
+        if (maxScroll < 80 || (window.scrollY + vh >= docH - 72)) {
+          if (cursorCycle.pageLoaded) {
+            setTimeout(() => {
+              if (!cursorCycle.initialCompleted) cursorCycle.startReadingGap();
+            }, maxScroll < 80 ? 2200 : 800);
+          }
+        }
+      };
+      window.addEventListener('scroll', watchFallbackBottom, { passive: true });
+      window.addEventListener('load', watchFallbackBottom, { once: true });
+      return;
+    }
+
     if (document.readyState === 'loading') {
       await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
     }

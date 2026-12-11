@@ -1,0 +1,76 @@
+{
+  "target": "https://khalidengineer.github.io/ (via Cloudflare Custom Domain CNAME proxy)",
+  "ssl_tls": {
+    "mode": "Full (strict)",
+    "always_use_https": true,
+    "min_tls_version": "TLS 1.2",
+    "automatic_https_rewrites": true,
+    "hsts": {
+      "enabled": true,
+      "max_age_seconds": 31536000,
+      "include_subdomains": true,
+      "preload": true
+    }
+  },
+  "bot_management": {
+    "bot_fight_mode": true,
+    "ai_labyrinth_or_block_ai_bots": "Block AI Scrapers and Crawlers (Preserve Verified Search Bots: Googlebot, Bingbot)"
+  },
+  "scrape_shield": {
+    "hotlink_protection": true,
+    "email_obfuscation": false,
+    "server_side_excludes": true
+  },
+  "waf_custom_rules": [
+    {
+      "name": "Block Sensitive Probes & Non-Public Paths",
+      "expression": "(http.request.uri.path contains \"/.git\") or (http.request.uri.path contains \"/.env\") or (http.request.uri.path contains \"/.github\") or (ends_with(http.request.uri.path, \".map\")) or (ends_with(http.request.uri.path, \".bak\")) or (ends_with(http.request.uri.path, \".sql\")) or (http.request.uri.path contains \"wp-login\") or (http.request.uri.path contains \"xmlrpc.php\")",
+      "action": "block"
+    },
+    {
+      "name": "Allowlist Verified Search Engines",
+      "expression": "(cf.client.bot) and (http.user_agent contains \"Googlebot\" or http.user_agent contains \"Bingbot\" or http.user_agent contains \"DuckDuckBot\" or http.user_agent contains \"Applebot\")",
+      "action": "skip",
+      "skip_products": ["rate_limiting", "bic", "security_level"]
+    },
+    {
+      "name": "Challenge AI & Automated Cloning Tools",
+      "expression": "(not cf.client.bot) and (http.user_agent matches \"(?i)(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-Web|anthropic-ai|Google-Extended|Bytespider|CCBot|Amazonbot|Applebot-Extended|Meta-ExternalAgent|PerplexityBot|HTTrack|WebCopier|SiteSucker|Scrapy|python-requests|curl/|wget/)\")",
+      "action": "block"
+    },
+    {
+      "name": "Restrict HTTP Methods",
+      "expression": "not (http.request.method in {\"GET\" \"HEAD\" \"OPTIONS\"})",
+      "action": "block"
+    }
+  ],
+  "rate_limiting_rules": [
+    {
+      "name": "Limit Bulk Asset Harvesting",
+      "expression": "(starts_with(http.request.uri.path, \"/assets/\"))",
+      "characteristics": ["ip.src"],
+      "requests_per_period": 60,
+      "period_seconds": 10,
+      "mitigation_timeout_seconds": 60,
+      "action": "managed_challenge"
+    },
+    {
+      "name": "Limit Repeated Page Scraping",
+      "expression": "(http.request.uri.path eq \"/\") or (http.request.uri.path eq \"/bento-portfolio.html\")",
+      "characteristics": ["ip.src"],
+      "requests_per_period": 30,
+      "period_seconds": 10,
+      "mitigation_timeout_seconds": 60,
+      "action": "managed_challenge"
+    }
+  ],
+  "transform_rules_response_headers": {
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://khalidengineer.github.io; media-src 'self' blob:; connect-src 'self' https://formsubmit.co https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; upgrade-insecure-requests",
+    "X-Frame-Options": "DENY",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-site"
+  }
+}

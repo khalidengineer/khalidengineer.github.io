@@ -157,10 +157,6 @@ body.is-lite #webgl-stage {
 }
 
 /* Preloader */
-html.no-js #preloader {
-  display: none;
-}
-
 #preloader {
   position: fixed;
   inset: 0;
@@ -731,6 +727,13 @@ body.is-lite #mouse-particles,
 body.is-lite .cursor-spotlight,
 body.is-lite .mouse-follow-img {
   display: none !important;
+}
+
+body.cursor-reading-gap #mouse-particles,
+body.cursor-reading-gap .cursor-spotlight,
+body.cursor-reading-gap .mouse-follow-img {
+  opacity: 0 !important;
+  transition: opacity 0.35s ease;
 }
 
 .glass-card {

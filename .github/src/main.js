@@ -1,6 +1,28 @@
 (function () {
 'use strict';
 
+const navEntry = typeof performance !== 'undefined' && performance.getEntriesByType
+  ? performance.getEntriesByType('navigation')[0]
+  : null;
+const isPageReload = Boolean(navEntry && navEntry.type === 'reload');
+const shouldForceTop = isPageReload || !window.location.hash;
+
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+if (shouldForceTop) {
+  window.scrollTo(0, 0);
+}
+window.addEventListener('beforeunload', () => {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+});
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted || shouldForceTop) {
+    window.scrollTo(0, 0);
+  }
+});
+
 /* =========================================================================
    MODULE: config (ASSETS, FEATURES, CONTENT)
 ========================================================================= */
@@ -717,8 +739,7 @@ function initMediaFallbacks() {
 function runPreloader() {
   const preloader = document.getElementById('preloader');
   if (!preloader) return Promise.resolve();
-  const alreadyBooted = storage.get(sessionStorage, 'khalid_booted') === '1';
-  if (!FEATURES.preloader || alreadyBooted || liteMode.active) {
+  if (!FEATURES.preloader || liteMode.active) {
     preloader.classList.add('is-done');
     preloader.setAttribute('aria-hidden', 'true');
     return Promise.resolve();
@@ -756,7 +777,6 @@ function runPreloader() {
       setProg(base + bonus);
       if ((progress >= 100 && elapsed > 850) || elapsed > 1300) {
         setProg(100);
-        storage.set(sessionStorage, 'khalid_booted', '1');
         setTimeout(() => {
           if (window.gsap) {
             window.gsap.to(preloader, {
@@ -822,7 +842,7 @@ function renderCapabilities(langData) {
   if (!liteMode.active) {
     track.querySelectorAll('.cap-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
+        if (e.pointerType !== 'mouse' || (window.__khalidCursorCycle && window.__khalidCursorCycle.isPaused())) return;
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width;
         const y = (e.clientY - r.top) / r.height;
@@ -1465,6 +1485,8 @@ const webglController = {
 function initCursor() {
   if (!FEATURES.cursor || liteMode.active || !window.gsap) return;
 
+  const isCursorPaused = () => Boolean(window.__khalidCursorCycle && window.__khalidCursorCycle.isPaused());
+
   const spotlight = document.getElementById('cursor-spotlight');
   const followBox = document.getElementById('mouse-follow-img');
   const followImg = document.getElementById('mouse-follow-el');
@@ -1490,6 +1512,7 @@ function initCursor() {
   window.addEventListener('resize', resizeSparks);
 
   const spawnSparks = (x, y, count = 2, burst = false) => {
+    if (isCursorPaused()) return;
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
       const spd = burst ? (1.1 + Math.random() * 3.8) : (0.35 + Math.random() * 1.4);
@@ -1508,7 +1531,7 @@ function initCursor() {
 
   window.__spawnSparks = spawnSparks;
   window.__emitHeadingParticles = (el, total = 22) => {
-    if (!el || !pCtx) return;
+    if (!el || !pCtx || isCursorPaused()) return;
     const r = el.getBoundingClientRect();
     if (r.width <= 0 || r.bottom < 0 || r.top > window.innerHeight) return;
     const minX = Math.max(12, r.left);
@@ -1521,21 +1544,43 @@ function initCursor() {
     }
   };
 
+  const resetAllCursorEffects = () => {
+    sparks.length = 0;
+    if (pCtx) pCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    if (spotlight) {
+      spotlight.style.setProperty('--gx', '-999px');
+      spotlight.style.setProperty('--gy', '-999px');
+    }
+    followBox?.classList.remove('is-visible');
+    document.querySelectorAll('.stat-card, .currently-card, .kpi-card, .pillar-card, .case-card, .timeline-card, .lead-stat').forEach((card) => {
+      window.gsap.set(card, { rotateX: 0, rotateY: 0 });
+    });
+    document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+      window.gsap.set(btn, { x: 0, y: 0 });
+    });
+  };
+
+  window.addEventListener('khalid:cursor-state', (e) => {
+    if (e.detail && e.detail.paused) resetAllCursorEffects();
+  });
+
   const tickSparks = () => {
     if (pCtx) {
       pCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vx *= 0.96;
-        s.vy *= 0.96;
-        s.life -= s.decay;
-        if (s.life <= 0) { sparks.splice(i, 1); continue; }
-        pCtx.beginPath();
-        pCtx.arc(s.x, s.y, s.sz * s.life, 0, Math.PI * 2);
-        pCtx.fillStyle = `rgba(${s.rgb}, ${s.life * 0.86})`;
-        pCtx.fill();
+      if (!isCursorPaused()) {
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vx *= 0.96;
+          s.vy *= 0.96;
+          s.life -= s.decay;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          pCtx.beginPath();
+          pCtx.arc(s.x, s.y, s.sz * s.life, 0, Math.PI * 2);
+          pCtx.fillStyle = `rgba(${s.rgb}, ${s.life * 0.86})`;
+          pCtx.fill();
+        }
       }
     }
     requestAnimationFrame(tickSparks);
@@ -1544,6 +1589,7 @@ function initCursor() {
 
   let prevX = 0;
   const emitTouchAt = (x, y, targetEl, countBase = 2) => {
+    if (isCursorPaused()) return;
     if (spotlight) {
       spotlight.style.setProperty('--gx', `${x}px`);
       spotlight.style.setProperty('--gy', `${y}px`);
@@ -1567,6 +1613,7 @@ function initCursor() {
 
   let touchFollowTimer = 0;
   window.addEventListener('touchstart', (e) => {
+    if (isCursorPaused()) return;
     const t = e.touches && e.touches[0];
     if (!t) return;
     emitTouchAt(t.clientX, t.clientY, e.target, 8);
@@ -1583,6 +1630,7 @@ function initCursor() {
     }
   }, { passive: true });
   window.addEventListener('touchmove', (e) => {
+    if (isCursorPaused()) return;
     const t = e.touches && e.touches[0];
     if (t) {
       emitTouchAt(t.clientX, t.clientY, e.target, 2);
@@ -1593,6 +1641,7 @@ function initCursor() {
   }, { passive: true });
 
   window.addEventListener('pointermove', (e) => {
+    if (isCursorPaused()) return;
     const dx = e.clientX - prevX;
     prevX = e.clientX;
     if (spotlight) {
@@ -1605,6 +1654,7 @@ function initCursor() {
   }, { passive: true });
 
   document.addEventListener('pointerover', (e) => {
+    if (isCursorPaused()) return;
     const followTarget = e.target.closest('[data-follow-img]');
     if (followTarget && followBox) {
       const src = followTarget.getAttribute('data-follow-img');
@@ -1625,6 +1675,7 @@ function initCursor() {
   // 3D Tilt on interactive cards across all devices
   const tiltSelector = '.stat-card, .currently-card, .kpi-card, .pillar-card, .case-card, .timeline-card, .lead-stat';
   document.addEventListener('pointermove', (e) => {
+    if (isCursorPaused()) return;
     const card = e.target.closest(tiltSelector);
     if (!card) return;
     const r = card.getBoundingClientRect();
@@ -1659,6 +1710,7 @@ function initCursor() {
 
   document.querySelectorAll('[data-magnetic]').forEach((btn) => {
     btn.addEventListener('pointermove', (e) => {
+      if (isCursorPaused()) return;
       const r = btn.getBoundingClientRect();
       const dx = (e.clientX - (r.left + r.width / 2)) * 0.26;
       const dy = (e.clientY - (r.top + r.height / 2)) * 0.26;
@@ -2683,7 +2735,7 @@ function initSectionsChoreography() {
     });
 
     portraitBox.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse' || (window.__khalidCursorCycle && window.__khalidCursorCycle.isPaused())) return;
       const r = portraitBox.getBoundingClientRect();
       const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
       const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
@@ -3456,6 +3508,7 @@ function initWebDevMarquee() {
   if (liteMode.active) return;
   document.querySelectorAll('#sec-webdev .webdev-tile').forEach((tile) => {
     tile.addEventListener('pointermove', (e) => {
+      if (window.__khalidCursorCycle && window.__khalidCursorCycle.isPaused()) return;
       const r = tile.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width;
       const py = (e.clientY - r.top) / r.height;
@@ -3471,6 +3524,7 @@ function initWebDevMarquee() {
    BOOT SEQUENCE
 ========================================================================= */
 window.addEventListener('DOMContentLoaded', async () => {
+  if (shouldForceTop) window.scrollTo(0, 0);
   document.documentElement.classList.remove('no-js');
   liteMode.detect();
   initMediaFallbacks();
@@ -3485,9 +3539,22 @@ window.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('sound-toggle')?.addEventListener('click', () => soundEngine.toggle());
 
   await runPreloader();
+  if (shouldForceTop) window.scrollTo(0, 0);
   initScrollSystem();
+  if (shouldForceTop && lenisInstance) lenisInstance.scrollTo(0, { immediate: true });
   initCursor();
   webglController.init();
   initSectionsChoreography();
+  if (shouldForceTop) {
+    window.scrollTo(0, 0);
+    if (lenisInstance) lenisInstance.scrollTo(0, { immediate: true });
+  }
 });
+
+window.addEventListener('load', () => {
+  if (shouldForceTop) {
+    window.scrollTo(0, 0);
+    if (lenisInstance) lenisInstance.scrollTo(0, { immediate: true });
+  }
+}, { once: true });
 })();
