@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="winStartTL" x1="3" y1="3" x2="15" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#58CEFF"/>
+      <stop offset="100%" stop-color="#1E96F2"/>
+    </linearGradient>
+    <linearGradient id="winStartTR" x1="17" y1="3" x2="29" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#35B2FC"/>
+      <stop offset="100%" stop-color="#0E7EE6"/>
+    </linearGradient>
+    <linearGradient id="winStartBL" x1="3" y1="17" x2="15" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#229BF6"/>
+      <stop offset="100%" stop-color="#066AD4"/>
+    </linearGradient>
+    <linearGradient id="winStartBR" x1="17" y1="17" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1282EB"/>
+      <stop offset="100%" stop-color="#0056BE"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="12.2" height="12.2" rx="1" fill="url(#winStartTL)"/>
+  <rect x="16.8" y="3" width="12.2" height="12.2" rx="1" fill="url(#winStartTR)"/>
+  <rect x="3" y="16.8" width="12.2" height="12.2" rx="1" fill="url(#winStartBL)"/>
+  <rect x="16.8" y="16.8" width="12.2" height="12.2" rx="1" fill="url(#winStartBR)"/>
+</svg>

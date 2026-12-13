@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="calcBody" x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B5868"/>
+      <stop offset="100%" stop-color="#35404E"/>
+    </linearGradient>
+    <linearGradient id="calcScreen" x1="17" y1="12" x2="47" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E8DF6"/>
+      <stop offset="100%" stop-color="#0B6CE0"/>
+    </linearGradient>
+  </defs>
+  <!-- Body -->
+  <rect x="11" y="7" width="42" height="50" rx="4.2" fill="url(#calcBody)"/>
+  <!-- Blue screen -->
+  <rect x="16" y="12" width="32" height="10.5" rx="1.8" fill="url(#calcScreen)"/>
+  <!-- Row 1 buttons -->
+  <rect x="16" y="26.5" width="6.5" height="5.8" rx="1.2" fill="#E6ECF2"/>
+  <rect x="24.5" y="26.5" width="6.5" height="5.8" rx="1.2" fill="#E6ECF2"/>
+  <rect x="33" y="26.5" width="6.5" height="5.8" rx="1.2" fill="#E6ECF2"/>
+  <rect x="41.5" y="26.5" width="6.5" height="5.8" rx="1.2" fill="#7C8A9A"/>
+  <!-- Row 2 buttons -->
+  <rect x="16" y="34" width="6.5" height="5.8" rx="1.2" fill="#FFFFFF"/>
+  <rect x="24.5" y="34" width="6.5" height="5.8" rx="1.2" fill="#FFFFFF"/>
+  <rect x="33" y="34" width="6.5" height="5.8" rx="1.2" fill="#FFFFFF"/>
+  <rect x="41.5" y="34" width="6.5" height="5.8" rx="1.2" fill="#7C8A9A"/>
+  <!-- Row 3 buttons -->
+  <rect x="16" y="41.5" width="6.5" height="5.8" rx="1.2" fill="#FFFFFF"/>
+  <rect x="24.5" y="41.5" width="6.5" height="5.8" rx="1.2" fill="#FFFFFF"/>
+  <rect x="33" y="41.5" width="6.5" height="5.8" rx="1.2" fill="#FFFFFF"/>
+  <!-- Row 4 buttons -->
+  <rect x="16" y="49" width="6.5" height="5" rx="1.2" fill="#E6ECF2"/>
+  <rect x="24.5" y="49" width="6.5" height="5" rx="1.2" fill="#FFFFFF"/>
+  <rect x="33" y="49" width="6.5" height="5" rx="1.2" fill="#E6ECF2"/>
+  <!-- Tall blue = button spanning rows 3-4 -->
+  <rect x="41.5" y="41.5" width="6.5" height="12.5" rx="1.4" fill="#1C8DF7"/>
+</svg>

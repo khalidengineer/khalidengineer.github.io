@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+:root {
+  --desktop-sky: #77BDEB;
+  --desktop-light-blue: #9BD2F5;
+  --desktop-cyan: #29B7F4;
+  --desktop-electric-blue: #0879F7;
+  --desktop-royal-blue: #0758E8;
+  --desktop-deep-blue: #0735BC;
+  --desktop-shadow-blue: #001A65;
+
+  --taskbar-bg: rgba(229, 242, 255, 0.85);
+  --taskbar-border: rgba(255, 255, 255, 0.42);
+  --taskbar-height: 52px;
+
+  --desktop-label: #FFFFFF;
+  --system-icon-color: #17202B;
+  --desktop-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.78), 0 0 3px rgba(0, 0, 0, 0.45);
+
+  --win-surface: rgba(243, 248, 253, 0.9);
+  --win-border: rgba(255, 255, 255, 0.6);
+  --win-accent: #0067C0;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--desktop-sky);
+  font-family: "Segoe UI", "Segoe UI Variable", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  user-select: none;
+}
+
+@keyframes win11-flyout-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes win11-window-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.win11-flyout-animate {
+  animation: win11-flyout-in 140ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.win11-window-animate {
+  animation: win11-window-in 130ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win11-flyout-animate,
+  .win11-window-animate {
+    animation: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Exact desktop icon coordinates for 1199x675+ landscape screens */
+.desktop-icons-canvas {
+  position: relative;
+  width: 100%;
+  height: calc(100dvh - var(--taskbar-height));
+  overflow: hidden;
+  z-index: 1;
+}
+
+.desktop-icon-tile {
+  position: absolute;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 2px 5px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: default;
+  touch-action: manipulation;
+  transition: background-color 110ms ease, border-color 110ms ease;
+}
+
+.desktop-icon-tile:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.desktop-icon-tile.is-selected {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.desktop-icon-label {
+  color: var(--desktop-label);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: center;
+  text-shadow: var(--desktop-text-shadow);
+  letter-spacing: 0.005em;
+  word-break: normal;
+}
+
+/* Taskbar styling */
+.win11-taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--taskbar-height);
+  background: var(--taskbar-bg);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border-top: 1px solid var(--taskbar-border);
+  overflow: hidden;
+  z-index: 40;
+}
+
+.taskbar-app-btn {
+  width: 44px;
+  height: 42px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background-color 110ms ease, transform 80ms ease;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0;
+  cursor: default;
+  touch-action: manipulation;
+}
+
+.taskbar-app-btn:hover {
+  background-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.taskbar-app-btn:active {
+  transform: scale(0.93);
+}
+
+.taskbar-app-btn.is-active {
+  background-color: rgba(255, 255, 255, 0.62);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.taskbar-app-btn.is-running::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: #64748B;
+  transition: width 150ms ease, background-color 150ms ease;
+}
+
+.taskbar-app-btn.is-active::after {
+  width: 16px;
+  background-color: #0067C0;
+}
+
+/* Vertical column flow for tablet, mobile, and shorter desktop browser windows */
+@media (max-width: 1023px), (max-height: 669px) {
+  .desktop-icons-canvas.is-responsive-grid {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 6px 14px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .desktop-icons-canvas.is-responsive-grid .desktop-icon-tile {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 90px;
+  }
+}
+
+@media (max-height: 669px) and (min-width: 640px) {
+  .desktop-icons-canvas.is-responsive-grid {
+    gap: 2px 18px;
+    padding: 10px 17px;
+  }
+
+  .desktop-icons-canvas.is-responsive-grid .desktop-icon-tile {
+    padding: 2px 2px 3px;
+  }
+
+  .desktop-icons-canvas.is-responsive-grid .desktop-icon-tile > div {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .desktop-icons-canvas.is-responsive-grid .desktop-icon-tile img {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .desktop-icons-canvas.is-responsive-grid .desktop-icon-label {
+    font-size: 12.5px;
+    line-height: 14px;
+    margin-top: 3px !important;
+  }
+}
+
+/* Mobile landscape & compact height support */
+@media (max-height: 450px) {
+  :root {
+    --taskbar-height: 44px;
+  }
+
+  .desktop-icons-canvas.is-responsive-grid {
+    gap: 2px 12px;
+    padding: 6px 12px;
+  }
+
+  .desktop-icons-canvas.is-responsive-grid .desktop-icon-tile {
+    width: 78px;
+    padding: 2px;
+  }
+
+  .desktop-icons-canvas.is-responsive-grid .desktop-icon-tile > div,
+  .desktop-icons-canvas.is-responsive-grid .desktop-icon-tile img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .desktop-icons-canvas.is-responsive-grid .desktop-icon-label {
+    font-size: 11.5px;
+    line-height: 13px;
+  }
+}
+
+/* Mobile portrait support (including 320px-639px) */
+@media (max-width: 639px) {
+  :root {
+    --taskbar-height: 48px;
+  }
+
+  .desktop-icons-canvas.is-responsive-grid {
+    gap: 6px 10px;
+    padding: 12px 12px;
+  }
+
+  .desktop-icons-canvas.is-responsive-grid .desktop-icon-tile {
+    width: 84px;
+  }
+
+  .taskbar-app-btn {
+    width: 31px;
+    height: 34px;
+  }
+
+  .taskbar-app-btn img,
+  .taskbar-app-btn svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  .desktop-icon-label {
+    font-size: 12px;
+    line-height: 14.5px;
+  }
+}
+
+@media (max-width: 419px) {
+  .taskbar-app-btn {
+    width: 27px;
+    height: 32px;
+  }
+
+  .taskbar-app-btn img,
+  .taskbar-app-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
+
+@media (max-width: 359px) {
+  .taskbar-app-btn {
+    width: 24px;
+    height: 30px;
+  }
+
+  .taskbar-app-btn img,
+  .taskbar-app-btn svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+}

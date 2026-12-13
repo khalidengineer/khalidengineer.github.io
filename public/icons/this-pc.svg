@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="screenGrad" x1="8" y1="10" x2="56" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4AC5FF"/>
+      <stop offset="50%" stop-color="#1384F2"/>
+      <stop offset="100%" stop-color="#0455D1"/>
+    </linearGradient>
+    <linearGradient id="bezelGrad" x1="32" y1="7" x2="32" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27323F"/>
+      <stop offset="100%" stop-color="#141B23"/>
+    </linearGradient>
+    <linearGradient id="standGrad" x1="32" y1="45" x2="32" y2="57" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#576473"/>
+      <stop offset="50%" stop-color="#8A98A8"/>
+      <stop offset="100%" stop-color="#4F5B68"/>
+    </linearGradient>
+  </defs>
+  <!-- Stand neck -->
+  <rect x="27" y="45" width="10" height="8.5" rx="1" fill="url(#standGrad)"/>
+  <!-- Stand base -->
+  <path d="M18 54.5C18 53.7 18.7 53 19.5 53H44.5C45.3 53 46 53.7 46 54.5V55.5C46 56.3 45.3 57 44.5 57H19.5C18.7 57 18 56.3 18 55.5V54.5Z" fill="#6F7D8C"/>
+  <rect x="18" y="54.8" width="28" height="2" rx="1" fill="#46515E"/>
+  <!-- Monitor outer bezel -->
+  <rect x="6" y="8" width="52" height="38" rx="3.2" fill="url(#bezelGrad)"/>
+  <!-- Display panel -->
+  <rect x="8.5" y="10.5" width="47" height="33" rx="1.4" fill="url(#screenGrad)"/>
+  <!-- Subtle glossy screen reflection -->
+  <path d="M8.5 10.5H39L20 43.5H8.5V10.5Z" fill="#FFFFFF" fill-opacity="0.12"/>
+</svg>

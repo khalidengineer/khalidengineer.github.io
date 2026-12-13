@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="skyPhoto" x1="32" y1="13" x2="32" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1993F8"/>
+      <stop offset="100%" stop-color="#0564D8"/>
+    </linearGradient>
+    <linearGradient id="mtn1" x1="25" y1="28" x2="25" y2="51" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D59C4"/>
+      <stop offset="100%" stop-color="#06378C"/>
+    </linearGradient>
+    <linearGradient id="mtn2" x1="43" y1="33" x2="43" y2="51" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0844A6"/>
+      <stop offset="100%" stop-color="#03266B"/>
+    </linearGradient>
+  </defs>
+  <!-- White frame -->
+  <rect x="6" y="10" width="52" height="44" rx="4" fill="#FFFFFF" stroke="#DCE5F0" stroke-width="1"/>
+  <!-- Inner sky -->
+  <rect x="9.5" y="13.5" width="45" height="37" rx="1.8" fill="url(#skyPhoto)"/>
+  <!-- Sun -->
+  <circle cx="44" cy="22.5" r="4.8" fill="#FFC81B"/>
+  <!-- Back right mountain -->
+  <path d="M27 50.5L41.5 34.5C42.3 33.6 43.7 33.6 44.5 34.5L54.5 46V50.5H27Z" fill="url(#mtn2)"/>
+  <!-- Front left mountain -->
+  <path d="M9.5 50.5V43L21.5 29C22.3 28 23.8 28 24.6 29L43.5 50.5H9.5Z" fill="url(#mtn1)"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sheetPaper" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <filter id="sheetShadow" x="8" y="6" width="48" height="54" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#001A4D" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <g filter="url(#sheetShadow)">
+    <path d="M12 10C12 8.3 13.3 7 15 7H39L52 20V54C52 55.7 50.7 57 49 57H15C13.3 57 12 55.7 12 54V10Z" fill="url(#sheetPaper)"/>
+  </g>
+  <!-- Folded corner -->
+  <path d="M39 7V17C39 18.7 40.3 20 42 20H52L39 7Z" fill="#CBD5E1"/>
+  <!-- Top gray title line -->
+  <rect x="19" y="20.5" width="16" height="3.2" rx="1.4" fill="#94A3B8"/>
+  <!-- 3 rising green bar chart columns -->
+  <rect x="19" y="38.5" width="6.8" height="11.5" rx="1" fill="#21A366"/>
+  <rect x="28.6" y="32" width="6.8" height="18" rx="1" fill="#107C41"/>
+  <rect x="38.2" y="25.5" width="6.8" height="24.5" rx="1" fill="#188C4B"/>
+</svg>

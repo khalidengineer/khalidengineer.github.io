@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="docPaper" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <filter id="docShadow" x="8" y="6" width="48" height="54" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#001A4D" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <g filter="url(#docShadow)">
+    <path d="M12 10C12 8.3 13.3 7 15 7H39L52 20V54C52 55.7 50.7 57 49 57H15C13.3 57 12 55.7 12 54V10Z" fill="url(#docPaper)"/>
+  </g>
+  <!-- Folded corner -->
+  <path d="M39 7V17C39 18.7 40.3 20 42 20H52L39 7Z" fill="#CBD5E1"/>
+  <!-- Blue text lines matching reference -->
+  <rect x="19" y="21" width="17" height="3.6" rx="1.5" fill="#2B7CD3"/>
+  <rect x="19" y="28.5" width="26" height="3.6" rx="1.5" fill="#2B7CD3"/>
+  <rect x="19" y="36" width="26" height="3.6" rx="1.5" fill="#2B7CD3"/>
+  <rect x="19" y="43.5" width="20" height="3.6" rx="1.5" fill="#2B7CD3"/>
+</svg>
