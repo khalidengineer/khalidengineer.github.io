@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://khalidengineer.github.io"),
+  metadataBase: new URL("https://codei7.com"),
   title: "MD Khalid — Windows 11 Desktop",
   description:
     "Interactive Windows 11 Desktop portfolio of MD Khalid, Senior IT Executive.",
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "MD Khalid — Windows 11 Desktop",
     description:
       "Interactive Windows 11 Desktop portfolio of MD Khalid, Senior IT Executive.",
-    url: "https://khalidengineer.github.io",
+    url: "https://codei7.com",
     type: "website",
   },
   other: {

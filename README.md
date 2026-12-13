@@ -1,6 +1,6 @@
 # MD Khalid — Windows 11 Desktop Portfolio
 
-Interactive Windows 11 Desktop portfolio built with Next.js, React, and Tailwind CSS, configured for static export and deployment on **GitHub Pages** (`https://khalidengineer.github.io/`).
+Interactive Windows 11 Desktop portfolio built with Next.js, React, and Tailwind CSS, configured for static export and deployment on **GitHub Pages** (`https://codei7.com/`).
 
 ## Local Development
 
