@@ -356,20 +356,6 @@ export const SpFolderWindow = React.memo(function SpFolderWindow() {
       {/* Body */}
       <div className="flex-1 min-h-0 flex flex-col sm:flex-row overflow-hidden">
         <div className="flex-1 p-4 overflow-y-auto">
-          <div className="mb-3 pb-2 border-b border-slate-100 flex items-center justify-between gap-2">
-            <div>
-              <div className="text-[13.5px] font-semibold text-[#17202B]">
-                {manifest.welcomeTitle}
-              </div>
-              <div className="text-[11.5px] text-slate-500">
-                {manifest.welcomeSubtitle}
-              </div>
-            </div>
-            <span className="text-[11.5px] text-slate-400">
-              {notes.length} {notes.length === 1 ? "item" : "items"}
-            </span>
-          </div>
-
           {creatingNote && (
             <form
               onSubmit={handleSaveNewNote}

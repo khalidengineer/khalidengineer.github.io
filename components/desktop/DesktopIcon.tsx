@@ -28,7 +28,6 @@ export const DesktopIcon = React.memo(function DesktopIcon({
     origY: number;
     dragging: boolean;
   } | null>(null);
-  const lastTapWasTouchRef = useRef(false);
   const wasMovedRef = useRef(false);
   const cleanupRef = useRef<(() => void) | null>(null);
 
@@ -38,17 +37,11 @@ export const DesktopIcon = React.memo(function DesktopIcon({
     };
   }, []);
 
-  const isTouchLikeViewport = () =>
-    typeof window !== "undefined" &&
-    (window.innerWidth < 768 ||
-      window.matchMedia?.("(pointer: coarse)").matches === true);
-
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
     e.stopPropagation();
 
     const isTouch = e.pointerType !== "mouse";
-    lastTapWasTouchRef.current = isTouch;
     wasMovedRef.current = false;
     onSelect(item.id, e.ctrlKey || e.metaKey);
 
@@ -138,15 +131,8 @@ export const DesktopIcon = React.memo(function DesktopIcon({
           wasMovedRef.current = false;
           return;
         }
-        if (lastTapWasTouchRef.current || isTouchLikeViewport()) {
-          onOpen(item.id);
-        }
-      }}
-      onDoubleClick={(e) => {
-        e.stopPropagation();
-        if (!lastTapWasTouchRef.current && !isTouchLikeViewport()) {
-          onOpen(item.id);
-        }
+        if (e.ctrlKey || e.metaKey) return;
+        onOpen(item.id);
       }}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
