@@ -12,7 +12,7 @@ export const WordResumeViewer = React.memo(function WordResumeViewer() {
       <div className="px-3 sm:px-4 py-2 bg-[#185ABD] text-white text-[12px] flex items-center justify-between gap-2 shrink-0 flex-wrap">
         <div className="flex items-center gap-2 min-w-0">
           <span className="font-medium truncate">
-            MD Khalid Resume.pdf — Saved
+            MD KHALID
           </span>
         </div>
         <div className="flex items-center gap-2">

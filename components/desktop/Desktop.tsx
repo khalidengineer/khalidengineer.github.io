@@ -113,7 +113,7 @@ const APP_META: Record<
   documents: { title: "Documents", iconName: "documents", width: 720, height: 460 },
   "file-explorer": { title: "File Explorer", iconName: "file-explorer", width: 740, height: 480 },
   photos: { title: "Photos", iconName: "photos", width: 660, height: 440 },
-  word: { title: "MD Khalid Resume.pdf - Word", iconName: "word", width: 820, height: 560 },
+  word: { title: "MD KHALID", iconName: "word", width: 820, height: 560 },
   excel: { title: "Excel", iconName: "excel", width: 720, height: 480 },
   powerpoint: { title: "PowerPoint", iconName: "powerpoint", width: 720, height: 480 },
   chrome: { title: "Google Chrome", iconName: "chrome", width: 780, height: 520 },
