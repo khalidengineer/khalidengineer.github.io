@@ -51,21 +51,11 @@ const INITIAL_DESKTOP_ICONS: DesktopIconItem[] = [
     labelGap: 6,
   },
   {
-    id: "documents",
-    label: "Documents",
-    iconName: "documents",
-    x: 17,
-    y: 221,
-    iconWidth: 58,
-    iconHeight: 52,
-    labelGap: 6,
-  },
-  {
     id: "word",
     label: "Word",
     iconName: "word",
     x: 17,
-    y: 322,
+    y: 221,
     iconWidth: 56,
     iconHeight: 56,
     labelGap: 4,
@@ -102,6 +92,16 @@ const INITIAL_DESKTOP_ICONS: DesktopIconItem[] = [
     iconHeight: 56,
     labelGap: 4,
   },
+  {
+    id: "sp",
+    label: "SP",
+    iconName: "sp-folder",
+    x: 129,
+    y: 322,
+    iconWidth: 58,
+    iconHeight: 52,
+    labelGap: 6,
+  },
 ];
 
 const APP_META: Record<
@@ -122,6 +122,7 @@ const APP_META: Record<
   mail: { title: "Mail", iconName: "mail", width: 680, height: 460 },
   "informe-ventas": { title: "Sales Report.docx - Word", iconName: "document", width: 720, height: 500 },
   "resultados-q3": { title: "Q3 Results.xlsx - Excel", iconName: "spreadsheet", width: 720, height: 480 },
+  sp: { title: "SP", iconName: "sp-folder", width: 640, height: 460 },
 };
 
 export function Desktop() {

@@ -12,7 +12,8 @@ export type DesktopAppId =
   | "mail"
   | "informe-ventas"
   | "resultados-q3"
-  | "file-explorer";
+  | "file-explorer"
+  | "sp";
 
 export interface DesktopIconItem {
   id: DesktopAppId;

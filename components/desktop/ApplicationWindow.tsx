@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Minus, Square, X, Copy } from "lucide-react";
 import { DesktopIconArtwork } from "@/components/icons/DesktopIcons";
+import { SpFolderWindow } from "./SpFolderWindow";
 import { WordResumeViewer } from "./WordResumeViewer";
 import { DesktopAppId, WindowState } from "./types";
 
@@ -224,6 +225,10 @@ const AppWindowBody = React.memo(function AppWindowBody({
     return <CalculatorWidget />;
   }
 
+  if (appId === "sp") {
+    return <SpFolderWindow />;
+  }
+
   if (appId === "chrome") {
     return (
       <div className="flex flex-col h-full">
@@ -255,6 +260,7 @@ const AppWindowBody = React.memo(function AppWindowBody({
       { id: "calculator", name: "Calculator", type: "Application", icon: "calculator" },
       { id: "photos", name: "Photos", type: "File folder", icon: "photos" },
       { id: "documents", name: "Documents", type: "File folder", icon: "documents" },
+      { id: "sp", name: "SP", type: "Protected folder", icon: "sp-folder" },
     ];
     return (
       <div className="flex h-full text-[13px]">

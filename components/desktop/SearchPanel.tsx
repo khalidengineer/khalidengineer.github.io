@@ -23,6 +23,7 @@ const SEARCHABLE_ITEMS: {
   { id: "photos", label: "Photos", category: "App", icon: "photos" },
   { id: "this-pc", label: "This PC", category: "System", icon: "this-pc" },
   { id: "documents", label: "Documents", category: "Folder", icon: "documents" },
+  { id: "sp", label: "SP", category: "Protected Folder", icon: "sp-folder" },
   { id: "recycle-bin", label: "Recycle Bin", category: "System", icon: "recycle-bin" },
 ];
 

@@ -25,6 +25,7 @@ const ICON_PATH_MAP: Record<string, string> = {
   spreadsheet: "/icons/spreadsheet.svg",
   "windows-start": "/icons/windows-start.svg",
   "file-explorer": "/icons/file-explorer.svg",
+  "sp-folder": "/icons/sp-folder.svg",
 };
 
 export function DesktopIconArtwork({

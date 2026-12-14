@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="spFolderBack" x1="6" y1="12" x2="56" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6B91A"/>
+      <stop offset="100%" stop-color="#E39D09"/>
+    </linearGradient>
+    <linearGradient id="spFolderFront" x1="8" y1="22" x2="56" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE474"/>
+      <stop offset="55%" stop-color="#FCD144"/>
+      <stop offset="100%" stop-color="#F2B81C"/>
+    </linearGradient>
+    <linearGradient id="spLockBody" x1="36" y1="34" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E78D6"/>
+      <stop offset="100%" stop-color="#0B4F9C"/>
+    </linearGradient>
+  </defs>
+  <!-- Folder back tab -->
+  <path d="M6 15.5C6 13.5 7.6 12 9.6 12H23.2C24.5 12 25.7 12.6 26.5 13.6L29.5 17.5H54.4C56.4 17.5 58 19.1 58 21.1V48.5C58 50.4 56.4 52 54.4 52H9.6C7.6 52 6 50.4 6 48.5V15.5Z" fill="url(#spFolderBack)"/>
+  <!-- Front flap -->
+  <path d="M6 23.5C6 21.8 7.3 20.5 9 20.5H55C56.7 20.5 58 21.8 58 23.5V49C58 51.2 56.2 53 54 53H10C7.8 53 6 51.2 6 49V23.5Z" fill="url(#spFolderFront)"/>
+  <!-- Bottom highlight border -->
+  <path d="M6 48.5V49.5C6 51.4 7.6 53 9.5 53H54.5C56.4 53 58 51.4 58 49.5V48.5C58 50.4 56.4 52 54.5 52H9.5C7.6 52 6 50.4 6 48.5Z" fill="#DA9D0B" fill-opacity="0.45"/>
+  <!-- Lock badge -->
+  <circle cx="47" cy="44" r="13.5" fill="#FFFFFF" fill-opacity="0.95"/>
+  <path d="M42.5 41V38.5C42.5 36.015 44.515 34 47 34C49.485 34 51.5 36.015 51.5 38.5V41" stroke="#0B4F9C" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="39.5" y="40.5" width="15" height="11.5" rx="2.6" fill="url(#spLockBody)"/>
+  <circle cx="47" cy="45.6" r="1.6" fill="#FFFFFF"/>
+  <rect x="46.2" y="46.4" width="1.6" height="2.8" rx="0.8" fill="#FFFFFF"/>
+</svg>

@@ -18,6 +18,7 @@ const PINNED_ITEMS: { id: DesktopAppId; label: string; icon: string }[] = [
   { id: "file-explorer", label: "Explorer", icon: "file-explorer" },
   { id: "documents", label: "Documents", icon: "documents" },
   { id: "this-pc", label: "This PC", icon: "this-pc" },
+  { id: "sp", label: "SP", icon: "sp-folder" },
   { id: "recycle-bin", label: "Recycle Bin", icon: "recycle-bin" },
 ];
 
